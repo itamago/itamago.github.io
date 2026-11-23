@@ -1,0 +1,3 @@
+# Local tooling of Claude Code and Python : never published by GitHub Pages
+.claude/
+__pycache__/

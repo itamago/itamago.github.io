@@ -1,0 +1,124 @@
+{
+  "name": "English",
+  "langLabel": "Language",
+  "skip": "Skip to content",
+  "home": {
+    "title": "Goban — a 3D go game for Windows · itamago",
+    "description": "Goban is a free 3D go game for Windows: play against KataGo, with two players on one computer, or online on Online-Go.com.",
+    "brandLabel": "itamago, home",
+    "navLabel": "Main navigation",
+    "nav": { "modes": "Game modes", "analysis": "Analysis", "faq": "Questions", "download": "Download" },
+    "sub": "A 3D go game for Windows",
+    "lead": "Play against KataGo, with two players on one computer, or online on Online-Go.com.",
+    "ctaSteam": "Wishlist on Steam",
+    "ctaDownload": "Download",
+    "ctaModes": "Game modes",
+    "meta": "Free · Windows 10 and 11 · No ads",
+    "heroAlt": "The go board on the tatami of a tea room, in front of shoji open onto a garden",
+    "heroCaption": "Goban 0.1, provisional screenshot, interface hidden.",
+    "factsLabel": "In short",
+    "facts": ["Free, no in-app purchases", "No ads", "No data sent to the publisher", "KataGo runs on your computer"],
+    "modes": {
+      "title": "Game modes",
+      "cards": [
+        { "label": "Offline", "title": "Against KataGo", "text": "KataGo at full strength, or its human-like profiles from 20 kyu to 9 dan, which imitate the play of a player of the chosen rank.", "note": "Computed on the graphics card or the processor." },
+        { "label": "Offline", "title": "Two players", "text": "Free board: two players on the same computer.", "note": "No account needed." },
+        { "label": "Online", "title": "On Online-Go.com", "text": "Live games and their chat, challenges to other players.", "note": "Free OGS account required. Goban is not an official OGS client." }
+      ],
+      "figAlt": "The Goban screen: the Play panel on the left to start a game, the 3D board on the right",
+      "figCaption": "Game screen: Play panel on the left, board on the right. Provisional screenshot."
+    },
+    "analysis": {
+      "title": "Analysis",
+      "items": ["Move-by-move review of the game.", "KataGo’s best moves, with their winning probability.", "Areas of influence shown on the board.", "Score estimate."],
+      "fairPlay": "Analysis is turned off during your online games, as OGS rules require. It is available for the review once the game is over.",
+      "figAlt": "Close-up of the board: the moves suggested by KataGo, each marked with its winning probability, and the areas of influence as small squares",
+      "figCaption": "Moves suggested by KataGo and areas of influence. Provisional screenshot."
+    },
+    "room": {
+      "title": "The room",
+      "text": "Games are played in a Japanese tea room in 3D.",
+      "items": ["Free camera around the board or across the room.", "Stone sound effects.", "Background music, off by default."],
+      "figAlt": "Wide view of the tea room: tatami, cushions, fusuma and a tokonoma with a bonsai, the board in the middle",
+      "figCaption": "The room, camera pulled back. Provisional screenshot."
+    },
+    "download": {
+      "title": "Download Goban",
+      "version": "version {version}",
+      "text": "Free. No ads, no in-app purchases, no subscription. Goban sends no data to its publisher.",
+      "wishlist": "Wishlist",
+      "get": "Download",
+      "soon": "Coming soon",
+      "specsLabel": "Requirements",
+      "specs": {
+        "system": ["System", "Windows 10 (22H2) or 11, 64-bit"],
+        "graphics": ["Graphics", "DirectX 12 compatible graphics card"],
+        "disk": ["Disk space", ""],
+        "languages": ["Game languages", ""],
+        "internet": ["Internet", "Optional: only to play online"]
+      },
+      "gameLanguages": { "en": "English", "fr": "French", "ja": "Japanese" }
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": [
+        { "q": "Do I need an account?", "a": "No. A free Online-Go.com account is needed only to play online. You sign in on the OGS page, in your browser: Goban never sees your password." },
+        { "q": "What data is collected?", "a": "None by itamago. Games against KataGo stay on your computer; online, only OGS receives your moves and messages. Details in the ", "link": { "doc": "privacy", "text": "privacy policy" }, "after": "." },
+        { "q": "Is the game suitable for beginners?", "a": "KataGo can play at 20 kyu. The game does not teach the rules yet." },
+        { "q": "Mac, Linux, Steam Deck?", "a": "Goban runs on Windows only. There is no Mac or Linux version, and the Steam Deck is not supported." }
+      ]
+    }
+  },
+  "footer": {
+    "tagline": "Independent studio. Publisher of Goban, a free go game for Windows.",
+    "goban": "Goban",
+    "legal": "Legal",
+    "contact": "Contact",
+    "links": { "modes": "Game modes", "download": "Download", "faq": "Questions", "releaseNotes": "Release notes", "eula": "License agreement", "privacy": "Privacy", "notices": "Third-party notices", "legalInfo": "Legal information" },
+    "trademarks": "Online-Go.com (OGS) is a third-party service, independent of itamago. Steam is a trademark of Valve Corporation; Microsoft Store, of Microsoft Corporation. Goban is neither made nor endorsed by them."
+  },
+  "legal": {
+    "title": "Legal information",
+    "description": "License agreement, privacy policy and third-party notices of Goban; legal notice and privacy of the itamago.com site.",
+    "gobanTitle": "Goban",
+    "docs": {
+      "eula": { "title": "License agreement", "desc": "Terms of use of Goban." },
+      "privacy": { "title": "Privacy policy", "desc": "Data handled by Goban and who receives it." },
+      "notices": { "title": "Third-party notices", "desc": "Software, fonts, neural networks and content included in Goban, with their licenses." },
+      "releaseNotes": { "title": "Release notes", "desc": "Changes in each version of Goban." }
+    },
+    "inEnglish": "in English",
+    "draft": "draft, not in force",
+    "noticeTitle": "Legal notice",
+    "rows": { "publisher": "Publisher", "contact": "Contact", "director": "Director of publication", "host": "Host" },
+    "hostValue": "GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States",
+    "sitePrivacyTitle": "Privacy on this site",
+    "sitePrivacy": [
+      { "text": "This site uses no cookies, no analytics and no advertising." },
+      { "text": "Fonts and images are served by itamago.com; nothing is loaded from another site." },
+      { "text": "Your choice of language is stored in your browser (local storage); it is never sent anywhere." },
+      { "text": "The host, GitHub, receives the IP address of visitors to serve the pages, under its ", "link": { "href": "https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement", "text": "privacy statement" }, "after": "." },
+      { "text": "For any question, or to exercise your rights over your data: {contact}. You may also lodge a complaint with your data protection authority; in France, the CNIL." }
+    ],
+    "trademarksTitle": "Trademarks"
+  },
+  "doc": {
+    "breadcrumb": "Legal information",
+    "docsLabel": "Documents",
+    "siteLegal": "Legal notice of this site",
+    "reference": "Reference version",
+    "translationsLabel": "Language of the document",
+    "missing": "translation in preparation",
+    "draft": "Draft, not in force: this text is awaiting legal review. It will apply from the release of Goban.",
+    "translation": "Translation. If the versions differ, the English version prevails, unless the law of your country requires the version in your language (section 14 of the agreement).",
+    "permanent": "Permanent address",
+    "plain": "Plain text",
+    "noticesTitle": "Third-party notices",
+    "licenseFile": "license text"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This address matches no page of the site.",
+    "home": "Back to the home page"
+  }
+}

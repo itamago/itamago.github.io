@@ -1,0 +1,124 @@
+{
+  "name": "日本語",
+  "langLabel": "言語",
+  "skip": "本文へ移動",
+  "home": {
+    "title": "Goban — Windows用 3D囲碁ゲーム · itamago",
+    "description": "Gobanは無料のWindows用3D囲碁ゲームです。KataGoとの対局、同じパソコンでの二人対局、Online-Go.comでのオンライン対局ができます。",
+    "brandLabel": "itamago ホーム",
+    "navLabel": "メインナビゲーション",
+    "nav": { "modes": "対局モード", "analysis": "検討", "faq": "よくある質問", "download": "ダウンロード" },
+    "sub": "Windows用 3D囲碁ゲーム",
+    "lead": "KataGoとの対局、同じパソコンでの二人対局、Online-Go.comでのオンライン対局ができます。",
+    "ctaSteam": "Steamでウィッシュリストに追加",
+    "ctaDownload": "ダウンロード",
+    "ctaModes": "対局モード",
+    "meta": "無料 · Windows 10 / 11 · 広告なし",
+    "heroAlt": "茶室の畳の上に置かれた碁盤。奥には庭に面した障子",
+    "heroCaption": "Goban 0.1（開発中の画面。インターフェースは非表示）",
+    "factsLabel": "概要",
+    "facts": ["無料・アプリ内課金なし", "広告なし", "開発元へのデータ送信なし", "KataGoはお使いのPCで動作"],
+    "modes": {
+      "title": "対局モード",
+      "cards": [
+        { "label": "オフライン", "title": "KataGoと対局", "text": "KataGoの最大棋力、または20級から九段までの人間の打ち方を再現するモデルと対局できます。", "note": "グラフィックカードまたはCPUで計算します。" },
+        { "label": "オフライン", "title": "二人で対局", "text": "同じパソコンで二人が対局できます。", "note": "アカウント不要。" },
+        { "label": "オンライン", "title": "Online-Go.comで対局", "text": "対局の観戦とチャット、他のプレイヤーへの対局申し込みができます。", "note": "無料のOGSアカウントが必要です。GobanはOGSの公式クライアントではありません。" }
+      ],
+      "figAlt": "Gobanの画面。左にPlayパネル、右に3Dの碁盤",
+      "figCaption": "対局画面：左にPlayパネル、右に碁盤（開発中の画面）"
+    },
+    "analysis": {
+      "title": "検討",
+      "items": ["対局の一手ずつの振り返り。", "KataGoの候補手と勝率。", "盤上への勢力範囲の表示。", "目数による形勢判断。"],
+      "fairPlay": "OGSの規約により、オンライン対局中は検討機能を使用できません。対局終了後の振り返りで使用できます。",
+      "figAlt": "碁盤の拡大。KataGoの候補手に勝率が表示され、勢力範囲が小さな四角で示されている",
+      "figCaption": "KataGoの候補手と勢力範囲（開発中の画面）"
+    },
+    "room": {
+      "title": "茶室",
+      "text": "対局は3Dの日本の茶室で行います。",
+      "items": ["碁盤の周りや室内を見渡せるカメラ。", "碁石の効果音。", "BGM（初期設定ではオフ）。"],
+      "figAlt": "茶室の全景。畳、座布団、襖、盆栽のある床の間、中央に碁盤",
+      "figCaption": "茶室の全景（開発中の画面）"
+    },
+    "download": {
+      "title": "Gobanをダウンロード",
+      "version": "バージョン {version}",
+      "text": "無料。広告、アプリ内課金、サブスクリプションはありません。Gobanは開発元にデータを送信しません。",
+      "wishlist": "ウィッシュリスト",
+      "get": "ダウンロード",
+      "soon": "近日公開",
+      "specsLabel": "動作環境",
+      "specs": {
+        "system": ["OS", "Windows 10（22H2）/ 11、64ビット"],
+        "graphics": ["グラフィック", "DirectX 12対応のグラフィックカード"],
+        "disk": ["ストレージ", ""],
+        "languages": ["対応言語", ""],
+        "internet": ["インターネット", "オンライン対局時のみ必要"]
+      },
+      "gameLanguages": { "en": "英語", "fr": "フランス語", "ja": "日本語" }
+    },
+    "faq": {
+      "title": "よくある質問",
+      "items": [
+        { "q": "アカウントは必要ですか？", "a": "いいえ。無料のOnline-Go.comアカウントはオンライン対局にのみ必要です。ログインはブラウザ上のOGSのページで行うため、Gobanがパスワードを見ることはありません。" },
+        { "q": "どのようなデータが収集されますか？", "a": "itamagoは一切収集しません。KataGoとの対局はお使いのPC内に保存されます。オンラインではOGSのみが着手とメッセージを受け取ります。詳しくは", "link": { "doc": "privacy", "text": "プライバシーポリシー" }, "after": "をご覧ください。" },
+        { "q": "初心者でも遊べますか？", "a": "KataGoは20級の棋力で対局できます。ルールの説明はまだゲーム内にありません。" },
+        { "q": "Mac、Linux、Steam Deckには対応していますか？", "a": "GobanはWindows専用です。Mac版とLinux版はなく、Steam Deckには対応していません。" }
+      ]
+    }
+  },
+  "footer": {
+    "tagline": "インディースタジオ。Windows用無料囲碁ゲーム「Goban」の開発・発行元。",
+    "goban": "Goban",
+    "legal": "法的情報",
+    "contact": "お問い合わせ",
+    "links": { "modes": "対局モード", "download": "ダウンロード", "faq": "よくある質問", "releaseNotes": "リリースノート", "eula": "利用許諾契約", "privacy": "プライバシーポリシー", "notices": "サードパーティライセンス", "legalInfo": "運営者情報" },
+    "trademarks": "Online-Go.com（OGS）はitamagoとは無関係の第三者サービスです。SteamはValve Corporationの商標、Microsoft StoreはMicrosoft Corporationの商標です。Gobanはこれらの企業が制作・承認したものではありません。"
+  },
+  "legal": {
+    "title": "法的情報",
+    "description": "Gobanの利用許諾契約、プライバシーポリシー、サードパーティライセンス、およびitamago.comの運営者情報とプライバシー。",
+    "gobanTitle": "Goban",
+    "docs": {
+      "eula": { "title": "利用許諾契約", "desc": "Gobanの利用条件。" },
+      "privacy": { "title": "プライバシーポリシー", "desc": "Gobanが扱うデータとその送信先。" },
+      "notices": { "title": "サードパーティライセンス", "desc": "Gobanに含まれるソフトウェア、フォント、ニューラルネットワーク、コンテンツとそのライセンス。" },
+      "releaseNotes": { "title": "リリースノート", "desc": "Gobanの各バージョンの変更点。" }
+    },
+    "inEnglish": "英語",
+    "draft": "草案・未発効",
+    "noticeTitle": "運営者情報",
+    "rows": { "publisher": "運営者", "contact": "連絡先", "director": "発行責任者", "host": "ホスティング" },
+    "hostValue": "GitHub, Inc.（GitHub Pages）、88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, アメリカ合衆国",
+    "sitePrivacyTitle": "本サイトのプライバシー",
+    "sitePrivacy": [
+      { "text": "本サイトはCookie、アクセス解析、広告を使用していません。" },
+      { "text": "フォントと画像はitamago.comから配信され、他のサイトからは何も読み込みません。" },
+      { "text": "言語の選択はお使いのブラウザ（ローカルストレージ）に保存され、送信されることはありません。" },
+      { "text": "ホスティング事業者のGitHubは、ページ配信のために訪問者のIPアドレスを受け取ります。詳しくは", "link": { "href": "https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement", "text": "GitHubのプライバシーに関する声明" }, "after": "をご覧ください。" },
+      { "text": "ご質問や、ご自身のデータに関する権利の行使については {contact} までご連絡ください。" }
+    ],
+    "trademarksTitle": "商標"
+  },
+  "doc": {
+    "breadcrumb": "法的情報",
+    "docsLabel": "文書",
+    "siteLegal": "本サイトの運営者情報",
+    "reference": "正文",
+    "translationsLabel": "文書の言語",
+    "missing": "翻訳準備中",
+    "draft": "草案・未発効：本文は法的確認中です。Gobanの発売時から適用されます。",
+    "translation": "翻訳版です。内容に相違がある場合は英語版が優先されます。ただし、お住まいの国の法律が日本語版の優先を定める場合を除きます（契約第14条）。",
+    "permanent": "固定URL",
+    "plain": "テキスト",
+    "noticesTitle": "サードパーティライセンス",
+    "licenseFile": "ライセンス本文"
+  },
+  "notFound": {
+    "title": "ページが見つかりません",
+    "text": "このアドレスに該当するページはありません。",
+    "home": "ホームに戻る"
+  }
+}

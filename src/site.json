@@ -1,0 +1,18 @@
+{
+  "baseUrl": "https://www.itamago.com",
+  "langs": ["fr", "en", "ja"],
+  "defaultLang": "en",
+  "year": 2026,
+  "contact": "pacome@itamago.com",
+  "publisher": "Pacôme Danhiez",
+  "publisherAddress": null,
+  "goban": {
+    "version": null,
+    "steamUrl": null,
+    "msStoreUrl": null,
+    "diskSize": null,
+    "minSpecs": null,
+    "gameLanguages": ["en"],
+    "showFairPlay": false
+  }
+}

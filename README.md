@@ -1,39 +1,67 @@
 # itamago.com
 
-Site personnel de Pacôme Danhiez, publié depuis la racine de la branche `master` de ce dépôt sur GitHub Pages. Le domaine personnalisé est défini dans `CNAME`.
+Site du studio itamago et de son jeu Goban, publié depuis la racine de la branche `master` de ce dépôt par GitHub Pages. Le domaine personnalisé est défini dans `CNAME`.
+
+Tout ce qui est poussé sur `master` est en ligne : travailler sur une branche, vérifier l'aperçu, puis fusionner.
 
 ## Aperçu local
 
-Sans installation de dépendances :
-
 ```powershell
-node .\mockup\preview.mjs
+py -3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-Ouvrir <http://127.0.0.1:4173/> pour le site public, ou <http://127.0.0.1:4173/mockup/> pour la maquette de travail. Arrêter le serveur avec `Ctrl+C`.
+Ouvrir <http://127.0.0.1:4173/>. La racine choisit la langue du navigateur ; `/fr/`, `/en/` et `/ja/` s'ouvrent directement.
+
+## Générer le site
+
+Python 3, bibliothèque standard seulement.
+
+```powershell
+py -3 tools/sync_goban.py
+```
+
+Recopie depuis le dépôt Ease (par défaut `..\ease`, sinon `--ease <chemin>`) le contrat de licence, la politique de confidentialité, les notes de version et les licences tierces de Goban dans `content/goban/`, et les textes de licence dans `goban/licenses/`. Le bloc de relecture en tête d'un brouillon n'est jamais copié : `content/goban/drafts.json` note seulement quels textes en avaient un. Ease n'est que lu.
+
+```powershell
+py -3 tools/build.py
+```
+
+Écrit les pages à la racine du dépôt. La génération échoue si un fichier publié nomme l'employeur. Elle signale aussi les caractères que les polices du site ne couvrent pas encore.
+
+```powershell
+py -3 tools/build.py --fonts
+```
+
+Génère en plus les polices du site, à relancer quand les textes changent : des sous-ensembles de Noto Sans JP (400, 500) et de Shippori Mincho (600), lus dans `ease\projects\Goban\assets\fonts`, réduits aux caractères des pages. Chaque police est découpée en trois fichiers (latin, quelques caractères japonais présents sur toutes les pages, reste du japonais) : une page française ou anglaise ne télécharge pas le japonais. Demande `fontTools` et `brotli` (`py -3 -m pip install --user fonttools brotli`).
 
 ## Organisation
 
-- `index.html` : accueil public généré à partir de la maquette validée.
-- `mockup/index.html`, `mockup/styles.css`, `mockup/app.js`, `mockup/logo.svg` : présentation et interactions.
-- `mockup/content.js` : articles et références aux cours PDF, extraits des pages HTML existantes.
-- `post/`, `mathematiques/`, `kung-fu/`, `politique/` : pages historiques conservées à leurs adresses d’origine.
-- `images/`, `assets/`, `index.xml` : médias, documents et flux RSS existants.
+| Chemin | Contenu |
+|---|---|
+| `src/site.json` | réglages : adresse du site, contact, liens Steam et Microsoft Store, version, taille, langues du jeu, encadré de fair-play |
+| `src/i18n/fr.json`, `en.json`, `ja.json` | tous les textes du site, un fichier par langue |
+| `content/goban/` | textes de Goban recopiés d'Ease, en Markdown (`eula.en.md`, `privacy.en.md`, `release-notes.en.md`) et en texte (`notices.en.txt`) |
+| `tools/` | `sync_goban.py`, `build.py`, `md.py` (rendu Markdown et notices), `fonts.py` (polices) |
+| `assets/site/` | `site.css`, `site.js` (choix de langue), `favicon.svg`, `fonts.css` et `fonts/` (polices générées, leurs licences OFL et `NOTICE.txt`) |
+| `assets/goban/` | captures du jeu en deux largeurs, image de partage 1200×630 |
+| `index.html` | choix de la langue (redirection selon le navigateur ou le dernier choix) |
+| `fr/`, `en/`, `ja/` | page de Goban et informations légales (`legal/`) dans chaque langue |
+| `goban/eula/`, `goban/privacy/`, `goban/notices/`, `goban/release-notes/` | textes de Goban, l'anglais faisant foi ; leurs traductions relues iront dans `goban/<texte>/fr/` et `goban/<texte>/ja/` |
+| `goban/licenses/` | textes de licence des composants de Goban |
 
-## Mettre à jour le site
+Ces adresses sont permanentes : le jeu et les fiches des boutiques renvoient à `https://www.itamago.com/goban/privacy/` et `https://www.itamago.com/goban/eula/`.
 
-Après modification des pages historiques servant de sources aux articles ou aux cours :
+## Règles
 
-```powershell
-node .\mockup\build-content.mjs
-```
+- Textes factuels : le nom de la chose, puis ce qu'elle fait. Pas de slogan.
+- Couleurs du style Washi de Goban ; le vermillon est réservé au sceau 碁, au point du logotype et aux états.
+- Images : uniquement des captures du jeu, légendées. Jamais de modèle 3D ni de texture à télécharger.
+- Aucune ressource externe : pas de cookie, de mesure d'audience, de police ou de script d'un autre site (la page déclare une Content Security Policy `'self'`).
+- Une promesse n'apparaît que lorsqu'elle est vraie : l'encadré de fair-play attend `showFairPlay`, les boutons des boutiques leurs liens, la taille et la configuration minimale leurs mesures.
+- Un texte légal encore en brouillon est publié avec le bandeau « Draft, not in force » et exclu des moteurs de recherche.
 
-Après modification de la structure ou des textes de l’accueil dans `mockup/index.html` :
+## À faire
 
-```powershell
-node .\mockup\prepare-site.mjs
-```
-
-Les styles et scripts sont partagés entre l’accueil public et la maquette. Vérifier l’aperçu local, puis commiter et pousser les fichiers sur `master` pour publier.
-
-Le circuit de rédaction en Markdown reste à mettre en place ; les articles proviennent actuellement des pages HTML du site d’origine.
+- Logotype : la police Segoe UI n'existe que sous Windows ; ailleurs le mot « itamago. » s'affiche dans une police de repli.
+- Traductions japonaises à faire relire par un locuteur natif.
+- Ancien contenu (articles, cours de mathématiques, pages `post/`, `mathematiques/`, `kung-fu/`, `politique/`, `mockup/`) : toujours en ligne à ses adresses, plus relié depuis l'accueil, en attente d'une décision.

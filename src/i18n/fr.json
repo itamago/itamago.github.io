@@ -1,0 +1,124 @@
+{
+  "name": "Français",
+  "langLabel": "Langue",
+  "skip": "Aller au contenu",
+  "home": {
+    "title": "Goban — jeu de go en 3D pour Windows · itamago",
+    "description": "Goban est un jeu de go en 3D, gratuit, pour Windows : contre KataGo, à deux sur le même ordinateur, ou en ligne sur Online-Go.com.",
+    "brandLabel": "itamago, accueil",
+    "navLabel": "Navigation principale",
+    "nav": { "modes": "Modes de jeu", "analysis": "Analyse", "faq": "Questions", "download": "Télécharger" },
+    "sub": "Jeu de go en 3D pour Windows",
+    "lead": "Jouez contre KataGo, à deux sur le même ordinateur, ou en ligne sur Online-Go.com.",
+    "ctaSteam": "Liste de souhaits Steam",
+    "ctaDownload": "Télécharger",
+    "ctaModes": "Modes de jeu",
+    "meta": "Gratuit · Windows 10 et 11 · Sans publicité",
+    "heroAlt": "Le goban posé sur les tatamis d’une salle de thé, devant des shoji ouverts sur un jardin",
+    "heroCaption": "Goban 0.1, capture provisoire, interface masquée.",
+    "factsLabel": "En bref",
+    "facts": ["Gratuit, sans achat intégré", "Sans publicité", "Aucune donnée envoyée à l’éditeur", "KataGo s’exécute sur votre ordinateur"],
+    "modes": {
+      "title": "Modes de jeu",
+      "cards": [
+        { "label": "Hors ligne", "title": "Contre KataGo", "text": "KataGo à pleine force, ou ses profils humains, de 20 kyu à 9 dan, qui imitent le jeu d’un joueur du rang choisi.", "note": "Calcul sur la carte graphique ou le processeur." },
+        { "label": "Hors ligne", "title": "À deux joueurs", "text": "Plateau libre : deux joueurs sur le même ordinateur.", "note": "Aucun compte nécessaire." },
+        { "label": "En ligne", "title": "Sur Online-Go.com", "text": "Parties en direct et leur discussion, défis contre d’autres joueurs.", "note": "Compte OGS gratuit requis. Goban n’est pas un client officiel d’OGS." }
+      ],
+      "figAlt": "L’écran de Goban : le panneau Play à gauche pour lancer une partie, le goban en 3D à droite",
+      "figCaption": "Écran de jeu : panneau Play à gauche, goban à droite. Capture provisoire."
+    },
+    "analysis": {
+      "title": "Analyse",
+      "items": ["Revue de la partie coup par coup.", "Meilleurs coups de KataGo, avec leur probabilité de victoire.", "Zones d’influence affichées sur le plateau.", "Estimation du score."],
+      "fairPlay": "L’analyse est désactivée pendant vos parties en ligne, conformément aux règles d’OGS. Elle est disponible pour la revue, une fois la partie terminée.",
+      "figAlt": "Le goban vu de près : les coups conseillés par KataGo, chacun marqué de sa probabilité de victoire, et les zones d’influence en petits carrés",
+      "figCaption": "Coups proposés par KataGo et zones d’influence. Capture provisoire."
+    },
+    "room": {
+      "title": "La salle",
+      "text": "Les parties se jouent dans une salle de thé japonaise en 3D.",
+      "items": ["Caméra libre autour du goban ou dans la pièce.", "Bruitages des pierres.", "Musique d’ambiance, désactivée par défaut."],
+      "figAlt": "La salle de thé en plan large : tatamis, coussins, fusuma et tokonoma avec un bonsaï, le goban au centre",
+      "figCaption": "La salle, caméra reculée. Capture provisoire."
+    },
+    "download": {
+      "title": "Télécharger Goban",
+      "version": "version {version}",
+      "text": "Gratuit. Sans publicité, sans achat intégré, sans abonnement. Goban n’envoie aucune donnée à son éditeur.",
+      "wishlist": "Liste de souhaits",
+      "get": "Télécharger",
+      "soon": "Bientôt",
+      "specsLabel": "Configuration",
+      "specs": {
+        "system": ["Système", "Windows 10 (22H2) ou 11, 64 bits"],
+        "graphics": ["Graphismes", "Carte compatible DirectX 12"],
+        "disk": ["Espace disque", ""],
+        "languages": ["Langues du jeu", ""],
+        "internet": ["Internet", "Facultatif : seulement pour jouer en ligne"]
+      },
+      "gameLanguages": { "en": "anglais", "fr": "français", "ja": "japonais" }
+    },
+    "faq": {
+      "title": "Questions fréquentes",
+      "items": [
+        { "q": "Faut-il un compte ?", "a": "Non. Un compte Online-Go.com, gratuit, sert seulement à jouer en ligne. La connexion se fait sur la page d’OGS, dans votre navigateur : Goban ne voit jamais votre mot de passe." },
+        { "q": "Quelles données sont collectées ?", "a": "Aucune par itamago. Les parties contre KataGo restent sur votre ordinateur ; en ligne, seul OGS reçoit vos coups et vos messages. Détail dans la ", "link": { "doc": "privacy", "text": "politique de confidentialité" }, "after": "." },
+        { "q": "Le jeu convient-il aux débutants ?", "a": "KataGo peut jouer au niveau 20 kyu. Le jeu n’enseigne pas encore les règles." },
+        { "q": "Mac, Linux, Steam Deck ?", "a": "Goban fonctionne sous Windows uniquement. Il n’existe pas de version Mac ou Linux, et le Steam Deck n’est pas pris en charge." }
+      ]
+    }
+  },
+  "footer": {
+    "tagline": "Studio indépendant. Éditeur de Goban, jeu de go gratuit pour Windows.",
+    "goban": "Goban",
+    "legal": "Légal",
+    "contact": "Contact",
+    "links": { "modes": "Modes de jeu", "download": "Télécharger", "faq": "Questions", "releaseNotes": "Notes de version", "eula": "Contrat de licence", "privacy": "Confidentialité", "notices": "Licences tierces", "legalInfo": "Informations légales" },
+    "trademarks": "Online-Go.com (OGS) est un service tiers, indépendant d’itamago. Steam est une marque de Valve Corporation ; Microsoft Store, de Microsoft Corporation. Goban n’est ni produit ni approuvé par eux."
+  },
+  "legal": {
+    "title": "Informations légales",
+    "description": "Contrat de licence, confidentialité et licences tierces de Goban ; mentions légales et confidentialité du site itamago.com.",
+    "gobanTitle": "Goban",
+    "docs": {
+      "eula": { "title": "Contrat de licence", "desc": "Conditions d’utilisation de Goban." },
+      "privacy": { "title": "Politique de confidentialité", "desc": "Données traitées par Goban et leurs destinataires." },
+      "notices": { "title": "Licences tierces", "desc": "Logiciels, polices, réseaux de neurones et contenus inclus dans Goban, avec leurs licences." },
+      "releaseNotes": { "title": "Notes de version", "desc": "Changements de chaque version de Goban." }
+    },
+    "inEnglish": "en anglais",
+    "draft": "brouillon, non en vigueur",
+    "noticeTitle": "Mentions légales",
+    "rows": { "publisher": "Éditeur", "contact": "Contact", "director": "Directeur de la publication", "host": "Hébergeur" },
+    "hostValue": "GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis",
+    "sitePrivacyTitle": "Confidentialité du site",
+    "sitePrivacy": [
+      { "text": "Ce site n’utilise ni cookie, ni mesure d’audience, ni publicité." },
+      { "text": "Les polices et les images sont servies par itamago.com ; aucune ressource n’est chargée depuis un autre site." },
+      { "text": "Le choix de langue est enregistré dans votre navigateur (stockage local) ; il n’est jamais transmis." },
+      { "text": "L’hébergeur, GitHub, reçoit l’adresse IP des visiteurs pour servir les pages, selon sa ", "link": { "href": "https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement", "text": "déclaration de confidentialité" }, "after": "." },
+      { "text": "Pour toute question, ou pour exercer vos droits sur vos données : {contact}. Vous pouvez aussi saisir la CNIL." }
+    ],
+    "trademarksTitle": "Marques"
+  },
+  "doc": {
+    "breadcrumb": "Informations légales",
+    "docsLabel": "Documents",
+    "siteLegal": "Mentions légales du site",
+    "reference": "Version de référence",
+    "translationsLabel": "Langue du document",
+    "missing": "traduction en préparation",
+    "draft": "Brouillon, non en vigueur : ce texte attend sa relecture juridique. Il s’appliquera à la sortie de Goban.",
+    "translation": "Traduction. En cas de différence, la version anglaise prévaut, sauf si la loi de votre pays impose la version dans votre langue (article 14 du contrat).",
+    "permanent": "Adresse permanente",
+    "plain": "Texte brut",
+    "noticesTitle": "Licences tierces",
+    "licenseFile": "texte de la licence"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "Cette adresse ne correspond à aucune page du site.",
+    "home": "Retour à l’accueil"
+  }
+}

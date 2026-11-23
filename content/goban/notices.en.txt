@@ -1,0 +1,250 @@
+GOBAN THIRD-PARTY NOTICES
+=========================
+
+Goban 0.1.0 is built on the EaseSDK, Copyright (c) 2007-2026 Pacome Danhiez.
+
+Goban includes the third-party software, fonts, neural networks and assets
+listed below. Their license texts are in the "licenses" folder next to
+Goban.exe; each entry names its file. None of the companies, projects or
+authors named here endorses Goban.
+
+Portions of this software are copyright © 2024 The FreeType Project
+(https://freetype.org). All rights reserved.
+
+
+ENGINE
+------
+
+- Dear ImGui 1.92.8 (docking branch), with its FreeType rasterizer
+  Copyright (c) 2014-2026 Omar Cornut. MIT License.
+  licenses/Dear-ImGui-LICENSE.txt
+
+- imgui_markdown, an altered version of the original
+  Copyright (c) 2019 Juliette Foucaut and Doug Binks. zlib License.
+  licenses/imgui_markdown-LICENSE.txt
+
+- FreeType 2.13.3
+  Copyright (C) 1996-2024 The FreeType Project. FreeType License (FTL).
+  licenses/FreeType-LICENSE.txt, licenses/FreeType-FTL.txt
+
+- zlib 1.2.13
+  Copyright (C) 1995-2022 Jean-loup Gailly and Mark Adler. zlib License.
+  licenses/zlib-LICENSE.txt
+
+- miniaudio 0.11.24
+  Public domain (Unlicense) or MIT No Attribution, at the user's choice.
+  licenses/miniaudio-LICENSE.txt
+
+- DirectX-Headers 1.606.4
+  Copyright (c) Microsoft Corporation. MIT License.
+  licenses/DirectX-Headers-LICENSE.txt
+
+- TinyXML-2 4.0.1
+  Original code by Lee Thomason. zlib License.
+  licenses/tinyxml2-LICENSE.txt
+
+- ConvertUTF
+  Copyright 2001-2004 Unicode, Inc.
+  licenses/ConvertUTF-LICENSE.txt
+
+- hash_sha256
+  Copyright Iliass Mahjoub 2022-2023. Boost Software License 1.0.
+  licenses/hash_sha256-LICENSE.txt
+
+- TimelineProfiler (parts of the memory allocator)
+  Copyright (c) 2023 Simon Coenen. MIT License.
+  licenses/TimelineProfiler-LICENSE.txt
+
+- MikkTSpace
+  Copyright (C) 2011 Morten S. Mikkelsen. zlib License.
+  licenses/mikktspace-LICENSE.txt
+
+- fcpp (Frexx C Preprocessor)
+  Copyright (c) Daniel Stenberg 1993-2011. BSD license.
+  licenses/fcpp-README.txt
+
+
+FILE FORMATS
+------------
+
+- Open Asset Import Library (Assimp) 5.3.0
+  Copyright (c) 2006-2021, assimp team. BSD 3-Clause License.
+  licenses/Assimp-LICENSE.txt
+  It includes:
+  - Clipper, Copyright Angus Johnson 2010-2017. Boost Software License 1.0.
+    licenses/Assimp-clipper-LICENSE.txt
+  - Open3DGC, Copyright (c) 2013 Khaled Mammou - Advanced Micro Devices, Inc.
+    MIT License. licenses/Assimp-Open3DGC-LICENSE.txt
+  - OpenDDL-Parser, Copyright (c) 2014 Kim Kulling. MIT License.
+    licenses/Assimp-openddlparser-LICENSE.txt
+  - poly2tri, Copyright (c) 2009-2010 Poly2Tri Contributors. BSD 3-Clause
+    License. licenses/Assimp-poly2tri-LICENSE.txt
+  - pugixml, Copyright (c) 2006-2022 Arseny Kapoulkine. MIT License.
+    licenses/Assimp-pugixml-README.txt
+  - RapidJSON, Copyright (C) 2015 THL A29 Limited, a Tencent company, and
+    Milo Yip. MIT License. licenses/Assimp-rapidjson-LICENSE.txt
+  - MiniZip, Copyright (C) 1998-2010 Gilles Vollant, (C) 2007-2008 Even
+    Rouault, (C) 2009-2010 Mathias Svensson. zlib License.
+    licenses/Assimp-minizip-LICENSE.txt
+  - UTF8-CPP, Copyright 2006 Nemanja Trifunovic. Boost Software License 1.0.
+    licenses/Assimp-utf8cpp-LICENSE.txt
+  - zip (kuba--), public domain (Unlicense). licenses/Assimp-zip-UNLICENSE.txt
+
+- fastgltf 1.0.1
+  Copyright (c) 2022-2026 Sean Apeler. MIT License.
+  licenses/fastgltf-LICENSE.txt
+  It includes:
+  - simdjson 5.1.0, Copyright 2018-2025 The simdjson authors.
+    Apache License 2.0 or MIT License; used under the MIT License.
+    licenses/simdjson-LICENSE.txt
+  - simdutf 9.3.3, Copyright 2021 The simdutf authors.
+    Apache License 2.0 or MIT License; used under the MIT License.
+    licenses/simdutf-LICENSE.txt
+
+- OpenEXR 3.1.9 and Imath 3.2.0
+  Copyright (c) Contributors to the OpenEXR Project. BSD 3-Clause License.
+  licenses/OpenEXR-LICENSE.txt, licenses/Imath-LICENSE.txt
+
+- libspng 0.7.4
+  Copyright (c) 2018-2023, Randy. BSD 2-Clause License.
+  licenses/libspng-LICENSE.txt
+
+- Zstandard 1.5.6
+  Copyright (c) Meta Platforms, Inc. and affiliates. BSD License (chosen
+  from its BSD or GPLv2 dual license).
+  licenses/zstd-LICENSE.txt
+
+- stb_image
+  Copyright (c) 2017 Sean Barrett. MIT License or public domain.
+  licenses/stb-LICENSE.txt
+
+- DirectXTex (October 2025)
+  Copyright (c) Microsoft Corporation. MIT License.
+  licenses/DirectXTex-LICENSE.txt
+
+- ddspp 1.1
+  Copyright (c) 2018-2023 Emilio López. MIT License.
+  licenses/ddspp-LICENSE.txt
+
+- yyjson 0.13.0
+  Copyright (c) 2020 YaoYuan. MIT License.
+  licenses/yyjson-LICENSE.txt
+
+- JSON for Modern C++ 3.12.0 (also used by KataGo)
+  Copyright (c) 2013-2025 Niels Lohmann. MIT License.
+  licenses/nlohmann-json-LICENSE.txt
+
+
+GO ENGINE AND NEURAL NETWORKS
+-----------------------------
+
+- KataGo 1.18.2, modified to run as a library inside Goban
+  Copyright 2025 David J Wu ("lightvector") and/or other authors of the
+  content of its repository. MIT License.
+  licenses/KataGo-LICENSE.txt
+  It includes:
+  - sha2, Copyright (c) 2000-2001 Aaron D. Gifford. BSD 3-Clause License.
+    licenses/KataGo-sha2-LICENSE.txt
+  - half 2.2.0, Copyright (c) 2012-2021 Christian Rau. MIT License.
+    licenses/KataGo-half-LICENSE.txt
+  - ghc::filesystem 1.5.8, Copyright (c) 2018 Steffen Schümann. MIT License.
+    licenses/KataGo-ghc-filesystem-LICENSE.txt
+
+- KataGo neural networks
+  kata1-b18c384nbt-s9996604416-d4316597426 (main network) and
+  b18c384nbt-humanv0 (KataGo Human SL Network), from katagotraining.org.
+  Copyright 2026 David J Wu ("lightvector"). KataGo Neural Network License.
+  licenses/KataGo-Networks.md
+
+- Protocol Buffers 21.12
+  Copyright 2008 Google Inc. BSD 3-Clause License.
+  licenses/protobuf-LICENSE.txt
+
+- ONNX 1.22.0 model schema (onnx.proto, compiled into KataGo)
+  The ONNX Project (https://github.com/onnx/onnx). Apache License 2.0.
+  licenses/ONNX-LICENSE.txt
+
+- ONNX Runtime 1.24.4 and DirectML 1.15.4 (onnxruntime.dll, DirectML.dll)
+  Includes ONNX Runtime and DirectML, © Microsoft Corporation.
+  licenses/OnnxRuntime-LICENSE.txt, licenses/OnnxRuntime-ThirdPartyNotices.txt,
+  licenses/DirectML-LICENSE.txt, licenses/DirectML-LICENSE-CODE.txt,
+  licenses/DirectML-ThirdPartyNotices.txt
+
+
+FONTS
+-----
+
+The executable embeds converted font data. The OFL allows the fonts to be
+bundled, embedded and sold with the game. It forbids selling a font by itself,
+and a modified font (a subset of its glyphs included) stays under the OFL and
+cannot use a Reserved Font Name.
+
+- Noto Sans JP, Regular and Medium
+  Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name
+  'Source'. From https://github.com/notofonts/noto-cjk, unmodified.
+  SIL Open Font License 1.1. licenses/NotoSansJP-OFL.txt
+  The text of the interface: Latin, kana and kanji (player names).
+
+- Shippori Mincho, SemiBold
+  Copyright 2021 The Shippori Mincho Project Authors
+  (https://github.com/fontdasu/ShipporiMincho). From
+  https://github.com/google/fonts, unmodified.
+  SIL Open Font License 1.1. licenses/ShipporiMincho-OFL.txt
+  The section titles, the name "Goban" and the seal 碁, in the interface and
+  in the icon of the executable.
+
+- DejaVu Sans 2.37
+  Bitstream Vera Fonts, Copyright (c) 2003 by Bitstream, Inc.; Arev Fonts,
+  Copyright (c) 2006 by Tavmjong Bah; DejaVu changes are in the public domain.
+  licenses/DejaVuSans-LICENSE.txt
+
+- M PLUS 1 Code 1.002
+  Copyright 2021 The M+ FONTS Project Authors
+  (https://github.com/coz-m/MPLUS_FONTS). SIL Open Font License 1.1.
+  licenses/MPLUS1Code-OFL.txt
+
+- Font Awesome Free 5.12.0 (solid icons)
+  Font Awesome Free by Fonticons, Inc. (https://fontawesome.com). The font is
+  under the SIL Open Font License 1.1, the icons under CC BY 4.0.
+  licenses/FontAwesome5-Free-LICENSE.txt, licenses/FontAwesome5-Free-OFL.txt
+
+- Japanese glyph ranges (Joyo and Jinmeiyo kanji), from the character
+  information database of the Information-technology Promotion Agency, Japan
+  (IPA), CC BY-SA 2.1 JP.
+  licenses/JapaneseKanjiRanges-IPA-NOTICE.txt
+
+
+3D ASSETS
+---------
+
+- "Japanese Tea Room" by MikyMiky, licensed through Fab.
+  This content is licensed to you solely for use as part of Goban. You may not
+  extract, copy or use it, in whole or in part, outside of Goban.
+  The lighting environment of the room is rendered from it.
+
+- "Go Board" by andreucabre, licensed through TurboSquid (product 642413).
+  The go board and the stones are made from it. This content is licensed to
+  you solely for use as part of Goban. You may not extract, copy or use it, in
+  whole or in part, outside of Goban.
+
+
+AUDIO
+-----
+
+The three are from Freesound, dedicated to the public domain under CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/). No credit is required;
+they are credited here with thanks.
+
+- "GoStoneSounds" by billhails2 (https://freesound.org/s/588317/), cut into
+  the five sounds of the stones. CC0 1.0.
+- "Oriental flute" by t-man95 (https://freesound.org/s/553217/). CC0 1.0.
+- "Lotus music" by nemaavla (https://freesound.org/s/507957/). CC0 1.0.
+
+
+MICROSOFT VISUAL C++ RUNTIME
+----------------------------
+
+- the runtime DLLs the binaries import : vcruntime140.dll, vcruntime140_1.dll,
+  msvcp140.dll and msvcp140_1.dll 14.52
+  Copyright (c) Microsoft Corporation. Redistributed under the Microsoft
+  Visual Studio license terms.

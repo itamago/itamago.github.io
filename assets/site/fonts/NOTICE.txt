@@ -1,0 +1,9 @@
+Web fonts of itamago.com : subsets of the fonts below, cut to the characters the site uses.
+
+noto-sans-jp-*.woff2
+  Noto Sans JP 2.004, Regular and Medium. Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font
+  Name 'Source'. From https://github.com/notofonts/noto-cjk. SIL Open Font License 1.1 : NotoSansJP-OFL.txt.
+
+shippori-mincho-*.woff2
+  Shippori Mincho 3.110, SemiBold. Copyright 2021 The Shippori Mincho Project Authors
+  (https://github.com/fontdasu/ShipporiMincho). SIL Open Font License 1.1 : ShipporiMincho-OFL.txt.
