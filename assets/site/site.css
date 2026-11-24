@@ -266,9 +266,15 @@ figcaption { margin-top: 12px; font-size: 12px; line-height: 1.6; color: var(--i
 .chooser-title { --title: 44px; display: flex; align-items: center; gap: 14px; font-size: var(--title); line-height: 1; margin-bottom: 32px; }
 .chooser-links { display: grid; gap: 10px; }
 .chooser-link { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; padding: 0 20px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); text-decoration: none; box-shadow: var(--shadow-plate); }
-.chooser-link:hover { border-color: var(--border); background: var(--hollow); }
+.chooser-link:hover { border-color: var(--border); background-color: var(--hollow); }
 .chooser-name { font-size: 17px; font-weight: 500; }
 .chooser-sub { font-size: 13px; color: var(--ink-soft); }
 .nf { display: grid; gap: 28px; }
 .nf h2 { font-size: 22px; margin-bottom: 6px; }
 .nf p { color: var(--ink-soft); margin-bottom: 6px; }
+
+/* Paper : specks of ink over the paper and the large surfaces, a level or two of 255, the same on every background (tools/grain.py) */
+body, .site-header, .facts, .band, .download, .site-footer, .card, .download-card, .doc, .chooser-link {
+  background-image: url("/assets/site/grain.png");
+  background-size: 128px 128px;
+}

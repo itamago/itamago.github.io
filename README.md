@@ -41,8 +41,8 @@ Génère en plus les polices du site, à relancer quand les textes changent : de
 | `src/site.json` | réglages : adresse du site, contact, liens Steam et Microsoft Store, version, taille, langues du jeu, encadré de fair-play |
 | `src/i18n/fr.json`, `en.json`, `ja.json` | tous les textes du site, un fichier par langue |
 | `content/goban/` | textes de Goban recopiés d'Ease, en Markdown (`eula.en.md`, `privacy.en.md`, `release-notes.en.md`) et en texte (`notices.en.txt`) |
-| `tools/` | `sync_goban.py`, `build.py`, `md.py` (rendu Markdown et notices), `fonts.py` (polices), `serve.py` (aperçu local) |
-| `assets/site/` | `site.css`, `site.js` (choix de langue), `favicon.svg`, `fonts.css` et `fonts/` (polices générées, leurs licences OFL et `NOTICE.txt`) |
+| `tools/` | `sync_goban.py`, `build.py`, `md.py` (rendu Markdown et notices), `fonts.py` (polices), `serve.py` (aperçu local), `grain.py` (grain du papier) |
+| `assets/site/` | `site.css`, `site.js` (choix de langue), `favicon.svg`, `grain.png` (grain du papier), `fonts.css` et `fonts/` (polices générées, leurs licences OFL et `NOTICE.txt`) |
 | `assets/goban/` | captures du jeu en deux largeurs, image de partage 1200×630 |
 | `index.html` | choix de la langue (redirection selon le navigateur ou le dernier choix) |
 | `fr/`, `en/`, `ja/` | page de Goban et informations légales (`legal/`) dans chaque langue |
@@ -55,6 +55,7 @@ Ces adresses sont permanentes : le jeu et les fiches des boutiques renvoient à 
 
 - Textes factuels : le nom de la chose, puis ce qu'elle fait. Pas de slogan.
 - Couleurs du style Washi de Goban ; le vermillon est réservé au sceau 碁, au point du logotype et aux états.
+- Papier : un grain de points d'encre presque transparents sur le fond et les grandes surfaces (`grain.png`, écrit par `tools/grain.py`). Il fait varier chaque fond de 1,4 niveau sur 255 en moyenne, et de la même façon sur tous les fonds : à peine visible à taille réelle.
 - Ombres : seulement celles de Goban, dont les valeurs sont dans `site.css`. L'ombre douce des labels (logo, sous-titres) et des grands titres (titres en Mincho, sceau) reprend `ImGui::ShadowSoft` d'Ease ; les plaques (cartes, captures) reprennent `GobanStyle::DrawShadow`. Le texte courant n'en porte pas.
 - Images : uniquement des captures du jeu, légendées. Jamais de modèle 3D ni de texture à télécharger.
 - Aucune ressource externe : pas de cookie, de mesure d'audience, de police ou de script d'un autre site (la page déclare une Content Security Policy `'self'`).
