@@ -7,10 +7,10 @@ Tout ce qui est poussé sur `master` est en ligne : travailler sur une branche, 
 ## Aperçu local
 
 ```powershell
-py -3 -m http.server 4173 --bind 127.0.0.1
+py -3 tools/serve.py
 ```
 
-Ouvrir <http://127.0.0.1:4173/>. La racine choisit la langue du navigateur ; `/fr/`, `/en/` et `/ja/` s'ouvrent directement.
+Ouvrir <http://127.0.0.1:4173/>, accessible depuis cet ordinateur seulement. La racine choisit la langue du navigateur ; `/fr/`, `/en/` et `/ja/` s'ouvrent directement. Le serveur demande au navigateur de revérifier chaque fichier : une page régénérée s'affiche au rechargement suivant. Une adresse absente renvoie `404.html`, comme GitHub Pages.
 
 ## Générer le site
 
@@ -41,7 +41,7 @@ Génère en plus les polices du site, à relancer quand les textes changent : de
 | `src/site.json` | réglages : adresse du site, contact, liens Steam et Microsoft Store, version, taille, langues du jeu, encadré de fair-play |
 | `src/i18n/fr.json`, `en.json`, `ja.json` | tous les textes du site, un fichier par langue |
 | `content/goban/` | textes de Goban recopiés d'Ease, en Markdown (`eula.en.md`, `privacy.en.md`, `release-notes.en.md`) et en texte (`notices.en.txt`) |
-| `tools/` | `sync_goban.py`, `build.py`, `md.py` (rendu Markdown et notices), `fonts.py` (polices) |
+| `tools/` | `sync_goban.py`, `build.py`, `md.py` (rendu Markdown et notices), `fonts.py` (polices), `serve.py` (aperçu local) |
 | `assets/site/` | `site.css`, `site.js` (choix de langue), `favicon.svg`, `fonts.css` et `fonts/` (polices générées, leurs licences OFL et `NOTICE.txt`) |
 | `assets/goban/` | captures du jeu en deux largeurs, image de partage 1200×630 |
 | `index.html` | choix de la langue (redirection selon le navigateur ou le dernier choix) |

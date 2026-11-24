@@ -30,7 +30,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 24px; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 100px; }   /* The header kept on screen (75 px), then 24 px */
+@media (max-width: 600px) { html { scroll-padding-top: 84px; } }                                  /* Its 67 px on a phone, then 16 px */
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.75 var(--sans); -webkit-font-smoothing: antialiased; }
 :lang(ja) { line-height: 1.9; letter-spacing: 0.02em; }
@@ -65,7 +66,8 @@ p { margin: 0; }
 .seal-small { width: 40px; height: 40px; border-radius: 6px; font-size: 26px; }
 
 /* Header */
-.site-header { border-bottom: 1px solid var(--rule); }
+/* Kept at the top of the window : the page scrolls under it */
+.site-header { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); }
 .header-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding-block: 16px; }
 .main-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; margin-left: auto; font-size: 14px; }
 .main-nav a { text-decoration: none; padding-block: 8px; }
@@ -77,16 +79,16 @@ p { margin: 0; }
 .lang-switch a:hover { color: var(--ink); background: var(--hollow); }
 .lang-switch a[aria-current] { background: var(--ink); color: var(--surface); }
 .lang-short { display: none; }
-@media (max-width: 860px) {
-  .header-row { justify-content: space-between; }
-  .main-nav { order: 3; width: 100%; margin-left: 0; gap: 0 20px; }
-  .main-nav .nav-download { margin-left: auto; }
-}
-@media (max-width: 600px) {
-  .header-row { flex-wrap: nowrap; padding-block: 12px; }
-  .main-nav { display: none; }
+/* Narrower : one line, so that the header kept on screen stays low ; the links within the page give way, then the download button */
+@media (max-width: 900px) {
+  .header-row { flex-wrap: nowrap; gap: 16px; }
+  .main-nav a:not(.nav-download) { display: none; }
   .lang-long { display: none; }
   .lang-short { display: inline; }
+}
+@media (max-width: 600px) {
+  .header-row { padding-block: 12px; justify-content: space-between; }
+  .main-nav { display: none; }
   .lang-switch a { min-height: 36px; padding: 0 10px; }
   .brand .egg { width: 22px; height: 27px; }
   .brand .wordmark { font-size: 23px; }
