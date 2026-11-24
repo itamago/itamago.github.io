@@ -26,7 +26,7 @@ Recopie depuis le dépôt Ease (par défaut `..\ease`, sinon `--ease <chemin>`) 
 py -3 tools/build.py
 ```
 
-Écrit les pages à la racine du dépôt. La génération échoue si un fichier publié nomme l'employeur. Elle signale aussi les caractères que les polices du site ne couvrent pas encore.
+Écrit les pages à la racine du dépôt. La génération échoue si un fichier publié nomme l'employeur. Elle signale aussi les caractères que les polices du site ne couvrent pas encore. Les liens vers `site.css`, `fonts.css` et `site.js` portent une version tirée de leur contenu (`?v=…`) : relancer la génération après chaque modification de ces fichiers, pour que les navigateurs ne gardent pas l'ancienne version en cache.
 
 ```powershell
 py -3 tools/build.py --fonts
@@ -55,6 +55,7 @@ Ces adresses sont permanentes : le jeu et les fiches des boutiques renvoient à 
 
 - Textes factuels : le nom de la chose, puis ce qu'elle fait. Pas de slogan.
 - Couleurs du style Washi de Goban ; le vermillon est réservé au sceau 碁, au point du logotype et aux états.
+- Ombres : seulement celles de Goban, dont les valeurs sont dans `site.css`. L'ombre douce des labels (logo, sous-titres) et des grands titres (titres en Mincho, sceau) reprend `ImGui::ShadowSoft` d'Ease ; les plaques (cartes, captures) reprennent `GobanStyle::DrawShadow`. Le texte courant n'en porte pas.
 - Images : uniquement des captures du jeu, légendées. Jamais de modèle 3D ni de texture à télécharger.
 - Aucune ressource externe : pas de cookie, de mesure d'audience, de police ou de script d'un autre site (la page déclare une Content Security Policy `'self'`).
 - Une promesse n'apparaît que lorsqu'elle est vraie : l'encadré de fair-play attend `showFairPlay`, les boutons des boutiques leurs liens, la taille et la configuration minimale leurs mesures.

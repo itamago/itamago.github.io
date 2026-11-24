@@ -10,6 +10,7 @@ reviewed translations). Fails when any published file names the employer : Goban
 Only the standard library is used.
 """
 import codecs
+import hashlib
 import html
 import json
 import os
@@ -73,6 +74,12 @@ def e(text):
 
 def icon(name):
     return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">%s</svg>' % ICONS[name]
+
+
+def asset(url):
+    """URL of a file of the site, versioned by its content : a browser fetches it again as soon as it changes."""
+    with open(os.path.join(ROOT, *url.strip("/").split("/")), "rb") as file:
+        return "%s?v=%s" % (url, hashlib.sha256(file.read()).hexdigest()[:10])
 
 
 def write(path_rel, text):
@@ -175,9 +182,9 @@ def head(lang, title, description, path, alternates, noindex=False, chooser=Fals
             '<meta name="theme-color" content="#F7F4EE">',
             '<link rel="icon" href="/assets/site/favicon.svg" type="image/svg+xml">']
     if WITH_FONTS or os.path.isfile(fonts.CSS_OUT):
-        out.append('<link rel="stylesheet" href="/assets/site/fonts.css">')
-    out += ['<link rel="stylesheet" href="/assets/site/site.css">',
-            '<script src="/assets/site/site.js" defer></script>',
+        out.append('<link rel="stylesheet" href="%s">' % asset("/assets/site/fonts.css"))
+    out += ['<link rel="stylesheet" href="%s">' % asset("/assets/site/site.css"),
+            '<script src="%s" defer></script>' % asset("/assets/site/site.js"),
             '</head>']
     return "\n".join(out)
 
@@ -433,8 +440,8 @@ def check_sources():
             sys.exit("Refused : %s names the employer" % os.path.relpath(path, ROOT))
 
 
-def main():
-    check_sources()
+def write_site():
+    del written[:], pages_html[:]
     public = []
     write("index.html", chooser())
     write("404.html", not_found())
@@ -450,13 +457,20 @@ def main():
                 public.append(url)
     write("sitemap.xml", sitemap(public))
     write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE["baseUrl"])
+
+
+def main():
+    check_sources()
+    write_site()
+    if WITH_FONTS:
+        # The fonts cut to the characters of the pages, then the pages written again with the version of the new fonts.css
+        print("Web fonts from " + EASE_ROOT)
+        fonts.generate(pages_html, EASE_ROOT)
+        write_site()
     print("%d files written :" % len(written))
     for path in written:
         print("  " + path)
-    if WITH_FONTS:
-        print("Web fonts from " + EASE_ROOT)
-        fonts.generate(pages_html, EASE_ROOT)
-    else:
+    if not WITH_FONTS:
         gaps = fonts.missing(pages_html)
         for role, codepoints in gaps.items():
             print("Warning : the %s web fonts miss %d characters (%s) : run build.py --fonts"
