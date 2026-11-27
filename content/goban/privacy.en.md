@@ -6,7 +6,7 @@ Goban is a game of go that runs on your computer. This policy explains what data
 
 ## Who is responsible
 
-Pacôme Danhiez, the publisher of Goban. Contact: [pacome@itamago.com](mailto:pacome@itamago.com).
+Pacôme Danhiez, the publisher of Goban. Contact: [contact@itamago.com](mailto:contact@itamago.com).
 
 ## What stays on your computer
 
@@ -43,7 +43,7 @@ Goban keeps no data about you outside your computer: uninstalling Goban and dele
 
 For the data held by OGS, Steam or Microsoft, contact them.
 
-For any question about this policy, or to exercise your rights under the General Data Protection Regulation (access, rectification, erasure, objection), contact [pacome@itamago.com](mailto:pacome@itamago.com). You may also lodge a complaint with your data protection authority; in France, the CNIL.
+For any question about this policy, or to exercise your rights under the General Data Protection Regulation (access, rectification, erasure, objection), contact [contact@itamago.com](mailto:contact@itamago.com). You may also lodge a complaint with your data protection authority; in France, the CNIL.
 
 ## Changes
 

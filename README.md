@@ -54,6 +54,7 @@ Ces adresses sont permanentes : le jeu et les fiches des boutiques renvoient à 
 ## Règles
 
 - Textes factuels : le nom de la chose, puis ce qu'elle fait. Pas de slogan.
+- Une seule adresse publiée : `contact@itamago.com`, le contact de `src/site.json`. `build.py` refuse toute autre adresse en `@itamago.com`, dans n'importe quel fichier du dépôt (GitHub Pages les sert tous). `sync_goban.py` remplace par le contact celle que donnerait un texte d'Ease, et le signale.
 - Couleurs du style Washi de Goban ; le vermillon est réservé au sceau 碁, au point du logotype et aux états.
 - Papier : un grain de points d'encre presque transparents sur le fond et les grandes surfaces (`grain.png`, écrit par `tools/grain.py`). Il fait varier chaque fond de 1,4 niveau sur 255 en moyenne, et de la même façon sur tous les fonds : à peine visible à taille réelle.
 - Ombres : seulement celles de Goban, dont les valeurs sont dans `site.css`. L'ombre douce des labels (logo, sous-titres) et des grands titres (titres en Mincho, sceau) reprend `ImGui::ShadowSoft` d'Ease ; les plaques (cartes, captures) reprennent `GobanStyle::DrawShadow`. Le texte courant n'en porte pas.

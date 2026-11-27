@@ -10,7 +10,8 @@ Reads, never writes, in Ease:
 Writes content/goban/<doc>.<lang>.<ext>, and goban/licenses/* where the site serves them. The site is then built by tools/build.py.
 The review block at the top of a draft (the lines between two rows of '=') holds internal notes : it is never copied,
 and content/goban/drafts.json records which texts still had one, so that the site shows them as drafts, not in force.
-Only the standard library is used.
+Any other address at itamago.com than the contact of the site (src/site.json) becomes that contact, with a warning :
+correct it in Ease too. Only the standard library is used.
 """
 import argparse
 import glob
@@ -33,6 +34,8 @@ DOCS = {
     "THIRD_PARTY_NOTICES.txt": "notices.en.txt",
 }
 TRANSLATED = {"EULA": "eula", "PRIVACY": "privacy"}
+CONTACT    = json.load(open(os.path.join(ROOT, "src", "site.json"), encoding="utf-8"))["contact"]
+ADDRESS    = re.compile(r"[A-Za-z0-9._%+-]+@itamago\.com", re.IGNORECASE)
 
 
 RULE = re.compile(r"^={10,}\s*$")
@@ -51,6 +54,15 @@ def strip_review(text):
     sys.exit("Unclosed review block : nothing copied")
 
 
+def use_contact(text, name):
+    """The text with the contact of the site for every address at itamago.com : no other one is published."""
+    others = {found.lower() for found in ADDRESS.findall(text)} - {CONTACT.lower()}
+    if others:
+        print("  Warning : %s gives %d other address(es) at itamago.com, replaced by %s : correct the text in Ease"
+              % (name, len(others), CONTACT))
+    return ADDRESS.sub(lambda found: found.group(0) if found.group(0).lower() == CONTACT.lower() else CONTACT, text)
+
+
 def copy(source, target):
     os.makedirs(os.path.dirname(target), exist_ok=True)
     shutil.copyfile(source, target)
@@ -60,6 +72,7 @@ def copy(source, target):
 def copy_text(source, target, drafts):
     with open(source, encoding="utf-8-sig") as file:
         text, is_draft = strip_review(file.read())
+    text = use_contact(text, os.path.basename(source))
     os.makedirs(os.path.dirname(target), exist_ok=True)
     with open(target, "w", encoding="utf-8", newline="\n") as file:
         file.write(text)

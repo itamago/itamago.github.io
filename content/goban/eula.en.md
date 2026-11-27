@@ -131,4 +131,4 @@ We may update this Agreement for later versions of the Software; the version tha
 
 ## 15. Contact
 
-Pacôme Danhiez, [pacome@itamago.com](mailto:pacome@itamago.com)
+Pacôme Danhiez, [contact@itamago.com](mailto:contact@itamago.com)

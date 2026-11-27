@@ -29,8 +29,9 @@ def link_attrs(url):
     return ' href="%s"' % html.escape(url, quote=True)
 
 
-def inline(text, link_file=None):
-    """Inline Markdown of one already joined block. link_file(name) maps 'licenses/x' paths to URLs."""
+def inline(text, link_file=None, autolink=True):
+    """Inline Markdown of one already joined block. link_file(name) maps 'licenses/x' paths to URLs.
+    autolink : bare URLs and addresses become links ; never inside the text of a link, which would nest them."""
     slots = []
 
     def keep(fragment):
@@ -38,10 +39,11 @@ def inline(text, link_file=None):
         return "\x00%d\x00" % (len(slots) - 1)
 
     text = RE_CODE.sub(lambda m: keep("<code>%s</code>" % html.escape(m.group(1))), text)
-    text = RE_LINK.sub(lambda m: keep("<a%s>%s</a>" % (link_attrs(m.group(2)), inline(m.group(1)))), text)
-    text = RE_URL.sub(lambda m: keep("<a%s>%s</a>" % (link_attrs(m.group(1)), html.escape(m.group(1)))), text)
-    text = RE_MAIL.sub(lambda m: keep("<a%s>%s</a>" % (link_attrs("mailto:" + m.group(1)), html.escape(m.group(1)))), text)
-    if link_file:
+    text = RE_LINK.sub(lambda m: keep("<a%s>%s</a>" % (link_attrs(m.group(2)), inline(m.group(1), autolink=False))), text)
+    if autolink:
+        text = RE_URL.sub(lambda m: keep("<a%s>%s</a>" % (link_attrs(m.group(1)), html.escape(m.group(1)))), text)
+        text = RE_MAIL.sub(lambda m: keep("<a%s>%s</a>" % (link_attrs("mailto:" + m.group(1)), html.escape(m.group(1)))), text)
+    if link_file and autolink:
         text = re.sub(r"\blicenses/([\w.\-]+\w)", lambda m: keep('<a href="%s">licenses/%s</a>' % (html.escape(link_file(m.group(1)), quote=True), html.escape(m.group(1)))), text)
     text = html.escape(text, quote=False)
     text = RE_BOLD.sub(r"<strong>\1</strong>", text)

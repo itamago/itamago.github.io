@@ -28,6 +28,7 @@ LANGS    = SITE["langs"]
 T        = {lang: json.load(open(os.path.join(ROOT, "src", "i18n", lang + ".json"), encoding="utf-8")) for lang in LANGS}
 DRAFTS   = json.load(open(os.path.join(CONTENT, "drafts.json"), encoding="utf-8")) if os.path.isfile(os.path.join(CONTENT, "drafts.json")) else {}
 LOCALES  = {"fr": "fr_FR", "en": "en_US", "ja": "ja_JP"}
+ADDRESS   = re.compile(r"[A-Za-z0-9._%+-]+@itamago\.com", re.IGNORECASE)          # Only the contact of the site is published
 FORBIDDEN = re.compile(codecs.decode("avagraqb", "rot13"), re.IGNORECASE)  # the employer's name, encoded : this file is published too
 
 # The texts of Goban : key in i18n, URL slug, file stem in content/goban, renderer
@@ -82,9 +83,18 @@ def asset(url):
         return "%s?v=%s" % (url, hashlib.sha256(file.read()).hexdigest()[:10])
 
 
-def write(path_rel, text):
+def refusal(text):
+    """Why a published text is refused : it names the employer, or gives another address at itamago.com than the contact."""
     if FORBIDDEN.search(text):
-        sys.exit("Refused : %s names the employer" % path_rel)
+        return "names the employer"
+    if {found.lower() for found in ADDRESS.findall(text)} - {SITE["contact"].lower()}:
+        return "gives another address at itamago.com than %s" % SITE["contact"]
+    return None
+
+
+def write(path_rel, text):
+    if refusal(text):
+        sys.exit("Refused : %s %s" % (path_rel, refusal(text)))
     path = os.path.join(ROOT, *path_rel.split("/"))
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as file:
@@ -425,19 +435,17 @@ def sitemap(paths):
 # ----------------------------------------------------------------------------------------------------------------------
 
 def check_sources():
-    """The employer's name must appear in nothing the site publishes, sources included (GitHub Pages serves them)."""
-    paths = [os.path.join(ROOT, "README.md")]
-    for folder in ["content", "src", "tools", os.path.join("goban", "licenses"), os.path.join("assets", "site")]:
-        for base, folders, files in os.walk(os.path.join(ROOT, folder)):
-            folders[:] = [name for name in folders if name != "__pycache__"]
-            paths += [os.path.join(base, name) for name in files]
-    for path in paths:
-        try:
-            text = open(path, encoding="utf-8").read()
-        except (UnicodeDecodeError, OSError):
-            continue
-        if FORBIDDEN.search(text):
-            sys.exit("Refused : %s names the employer" % os.path.relpath(path, ROOT))
+    """Every text file of the repository, since GitHub Pages serves them all (.nojekyll) : the old pages, the sources, the tools."""
+    for base, folders, files in os.walk(ROOT):
+        folders[:] = [name for name in folders if name not in (".git", ".claude", "__pycache__")]
+        for name in files:
+            path = os.path.join(base, name)
+            try:
+                text = open(path, encoding="utf-8").read()
+            except (UnicodeDecodeError, OSError):
+                continue
+            if refusal(text):
+                sys.exit("Refused : %s %s" % (os.path.relpath(path, ROOT), refusal(text)))
 
 
 def write_site():
