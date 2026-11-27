@@ -20,7 +20,7 @@ Python 3, bibliothèque standard seulement.
 py -3 tools/sync_goban.py
 ```
 
-Recopie depuis le dépôt Ease (par défaut `..\ease`, sinon `--ease <chemin>`) le contrat de licence, la politique de confidentialité, les notes de version et les licences tierces de Goban dans `content/goban/`, et les textes de licence dans `goban/licenses/`. Le bloc de relecture en tête d'un brouillon n'est jamais copié : `content/goban/drafts.json` note seulement quels textes en avaient un. Ease n'est que lu.
+Recopie depuis le dépôt Ease (par défaut `..\ease`, sinon `--ease <chemin>`) le contrat de licence, la politique de confidentialité, les notes de version et les licences tierces de Goban dans `content/goban/`, et les textes de licence dans `goban/licenses/`. Les traductions viennent avec eux : dans Ease, elles portent le nom du texte anglais avec la langue avant l'extension (`EULA.fr.txt`, `PRIVACY.ja.md`, `RELEASE_NOTES.fr.md`). Une traduction qu'Ease n'a plus est retirée de `content/goban/`, et `build.py` retire sa page. Le bloc de relecture en tête d'un brouillon n'est jamais copié : `content/goban/drafts.json` note seulement quels textes en avaient un. Ease n'est que lu.
 
 ```powershell
 py -3 tools/build.py
@@ -40,13 +40,13 @@ Génère en plus les polices du site, à relancer quand les textes changent : de
 |---|---|
 | `src/site.json` | réglages : adresse du site, contact, liens Steam et Microsoft Store, version, taille, langues du jeu, encadré de fair-play |
 | `src/i18n/fr.json`, `en.json`, `ja.json` | tous les textes du site, un fichier par langue |
-| `content/goban/` | textes de Goban recopiés d'Ease, en Markdown (`eula.en.md`, `privacy.en.md`, `release-notes.en.md`) et en texte (`notices.en.txt`) |
+| `content/goban/` | textes de Goban recopiés d'Ease, en Markdown (`eula.en.md`, `privacy.en.md`, `release-notes.en.md`) et en texte (`notices.en.txt`), avec leurs traductions (`eula.fr.md`, `eula.ja.md`…) |
 | `tools/` | `sync_goban.py`, `build.py`, `md.py` (rendu Markdown et notices), `fonts.py` (polices), `serve.py` (aperçu local), `grain.py` (grain du papier) |
 | `assets/site/` | `site.css`, `site.js` (choix de langue), `favicon.svg`, `grain.png` (grain du papier), `fonts.css` et `fonts/` (polices générées, leurs licences OFL et `NOTICE.txt`) |
 | `assets/goban/` | captures du jeu en deux largeurs, image de partage 1200×630 |
 | `index.html` | choix de la langue (redirection selon le navigateur ou le dernier choix) |
 | `fr/`, `en/`, `ja/` | page de Goban et informations légales (`legal/`) dans chaque langue |
-| `goban/eula/`, `goban/privacy/`, `goban/notices/`, `goban/release-notes/` | textes de Goban, l'anglais faisant foi ; leurs traductions relues iront dans `goban/<texte>/fr/` et `goban/<texte>/ja/` |
+| `goban/eula/`, `goban/privacy/`, `goban/notices/`, `goban/release-notes/` | textes de Goban en anglais, la version originale ; leurs traductions dans `goban/<texte>/fr/` et `goban/<texte>/ja/` (pas de traduction des licences tierces) |
 | `goban/licenses/` | textes de licence des composants de Goban |
 
 Ces adresses sont permanentes : le jeu et les fiches des boutiques renvoient à `https://www.itamago.com/goban/privacy/` et `https://www.itamago.com/goban/eula/`.
@@ -61,7 +61,8 @@ Ces adresses sont permanentes : le jeu et les fiches des boutiques renvoient à 
 - Images : uniquement des captures du jeu, légendées. Jamais de modèle 3D ni de texture à télécharger.
 - Aucune ressource externe : pas de cookie, de mesure d'audience, de police ou de script d'un autre site (la page déclare une Content Security Policy `'self'`).
 - Une promesse n'apparaît que lorsqu'elle est vraie : l'encadré de fair-play attend `showFairPlay`, les boutons des boutiques leurs liens, la taille et la configuration minimale leurs mesures.
-- Un texte légal encore en brouillon est publié avec le bandeau « Draft, not in force » et exclu des moteurs de recherche.
+- Un texte légal encore en brouillon, ou sa traduction, est publié avec le bandeau « Draft, not in force » et exclu des moteurs de recherche.
+- Une traduction porte un bandeau qui le dit. Celui du contrat de licence reprend son article 14 : la version anglaise prévaut, sauf si la loi du pays impose la version dans sa langue. Les autres textes n'ont pas cette clause : leur bandeau dit seulement que l'original est en anglais.
 
 ## À faire
 

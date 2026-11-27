@@ -111,6 +111,7 @@
     "missing": "traduction en préparation",
     "draft": "Brouillon, non en vigueur : ce texte attend sa relecture juridique. Il s’appliquera à la sortie de Goban.",
     "translation": "Traduction. En cas de différence, la version anglaise prévaut, sauf si la loi de votre pays impose la version dans votre langue (article 14 du contrat).",
+    "translationOriginal": "Traduction. Le texte original est la version anglaise.",
     "permanent": "Adresse permanente",
     "plain": "Texte brut",
     "noticesTitle": "Licences tierces",

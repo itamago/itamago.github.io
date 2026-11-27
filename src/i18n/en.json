@@ -111,6 +111,7 @@
     "missing": "translation in preparation",
     "draft": "Draft, not in force: this text is awaiting legal review. It will apply from the release of Goban.",
     "translation": "Translation. If the versions differ, the English version prevails, unless the law of your country requires the version in your language (section 14 of the agreement).",
+    "translationOriginal": "Translation. The original text is the English version.",
     "permanent": "Permanent address",
     "plain": "Plain text",
     "noticesTitle": "Third-party notices",

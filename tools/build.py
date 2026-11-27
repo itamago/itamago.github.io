@@ -5,8 +5,8 @@
 
 Reads src/site.json (settings), src/i18n/<lang>.json (all the words of the site) and content/goban/* (the texts of
 Goban). Writes index.html (language choice), 404.html, sitemap.xml, robots.txt, <lang>/index.html (Goban),
-<lang>/legal/index.html, goban/<doc>/index.html (English, the reference) and goban/<doc>/<lang>/index.html (the
-reviewed translations). Fails when any published file names the employer : Goban's distribution forbids it.
+<lang>/legal/index.html, goban/<doc>/index.html (English, the original) and goban/<doc>/<lang>/index.html (the
+translations that content/goban has). Fails when any published file names the employer : Goban's distribution forbids it.
 Only the standard library is used.
 """
 import codecs
@@ -384,7 +384,8 @@ def document(doc, lang):
     if draft:
         notes += '<p class="banner banner-draft">%s</p>' % e(t["draft"])
     if lang != "en":
-        notes += '<p class="banner">%s</p>' % e(t["translation"])
+        # Only the agreement says which version prevails (its section 14) ; the other texts just name their original
+        notes += '<p class="banner">%s</p>' % e(t["translation"] if doc["key"] == "eula" else t["translationOriginal"])
 
     nav = "".join('<a href="%s"%s>%s</a>' % (doc_url_for(other, lang), ' aria-current="page"' if other is doc else "", e(T[lang]["legal"]["docs"][other["key"]]["title"])) for other in DOCS)
     nav += '<a href="/%s/legal/#notice">%s</a>' % (lang, e(t["siteLegal"]))
@@ -463,11 +464,19 @@ def write_site():
             write(url.strip("/") + "/index.html", document(doc, lang))
             if not is_draft(doc, lang):
                 public.append(url)
+        for lang in LANGS:      # The page of a translation removed from content/goban
+            stale = os.path.join(ROOT, "goban", doc["slug"], lang, "index.html")
+            if lang != "en" and lang not in doc_langs(doc) and os.path.isfile(stale):
+                os.remove(stale)
+                if not os.listdir(os.path.dirname(stale)):
+                    os.rmdir(os.path.dirname(stale))
+                print("Removed : goban/%s/%s/index.html (no translation left)" % (doc["slug"], lang))
     write("sitemap.xml", sitemap(public))
     write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE["baseUrl"])
 
 
 def main():
+    sys.stdout.reconfigure(errors="backslashreplace")   # The warnings quote Japanese characters : a console in cp1252 must not stop the build
     check_sources()
     write_site()
     if WITH_FONTS:

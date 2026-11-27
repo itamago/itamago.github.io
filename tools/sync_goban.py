@@ -4,10 +4,11 @@
 
 Reads, never writes, in Ease:
   projects/Goban/package/EULA.txt, PRIVACY.md, RELEASE_NOTES.md, THIRD_PARTY_NOTICES.txt
-  projects/Goban/package/EULA.<lang>.md, PRIVACY.<lang>.md when the translations exist (GOBAN-LEGAL-010)
+  projects/Goban/package/<name>.<lang>.<ext>, their translations when they exist : EULA.fr.txt, PRIVACY.ja.md, RELEASE_NOTES.fr.md...
   work_dir/deliverables/Goban-*/licenses/*  (the newest package : the texts package-Goban gathers)
 
 Writes content/goban/<doc>.<lang>.<ext>, and goban/licenses/* where the site serves them. The site is then built by tools/build.py.
+A translation that Ease no longer has is removed from content/goban : the site stops publishing it.
 The review block at the top of a draft (the lines between two rows of '=') holds internal notes : it is never copied,
 and content/goban/drafts.json records which texts still had one, so that the site shows them as drafts, not in force.
 Any other address at itamago.com than the contact of the site (src/site.json) becomes that contact, with a warning :
@@ -26,14 +27,14 @@ FOLDER_OUT   = os.path.join(ROOT, "content", "goban")
 DEFAULT_EASE = os.path.join(os.path.dirname(ROOT), "ease")
 LANGS        = ["en", "fr", "ja"]
 
-# Source name in projects/Goban/package -> name in content/goban (English, the reference)
+# Source name in projects/Goban/package -> name in content/goban (English, the reference). A translation has the same
+# names with its language before the extension : EULA.fr.txt -> eula.fr.md.
 DOCS = {
     "EULA.txt":                "eula.en.md",
     "PRIVACY.md":              "privacy.en.md",
     "RELEASE_NOTES.md":        "release-notes.en.md",
     "THIRD_PARTY_NOTICES.txt": "notices.en.txt",
 }
-TRANSLATED = {"EULA": "eula", "PRIVACY": "privacy"}
 CONTACT    = json.load(open(os.path.join(ROOT, "src", "site.json"), encoding="utf-8"))["contact"]
 ADDRESS    = re.compile(r"[A-Za-z0-9._%+-]+@itamago\.com", re.IGNORECASE)
 
@@ -79,6 +80,7 @@ def copy_text(source, target, drafts):
     key = os.path.basename(target).rsplit(".", 1)[0]
     drafts[key] = is_draft
     print("  %s%s" % (os.path.relpath(target, ROOT), "  (draft)" if is_draft else ""))
+    return target
 
 
 def main():
@@ -91,14 +93,19 @@ def main():
         sys.exit("Ease not found : %s (give --ease)" % folder_package)
 
     print("Goban texts from " + folder_package)
-    drafts = {}
+    drafts  = {}
+    written = set()
     for name_source, name_target in DOCS.items():
-        copy_text(os.path.join(folder_package, name_source), os.path.join(FOLDER_OUT, name_target), drafts)
-    for stem, slug in TRANSLATED.items():
+        written.add(copy_text(os.path.join(folder_package, name_source), os.path.join(FOLDER_OUT, name_target), drafts))
+        stem, ext = name_source.rsplit(".", 1)
         for lang in LANGS[1:]:
-            path = os.path.join(folder_package, "%s.%s.md" % (stem, lang))
+            path = os.path.join(folder_package, "%s.%s.%s" % (stem, lang, ext))
             if os.path.isfile(path):
-                copy_text(path, os.path.join(FOLDER_OUT, "%s.%s.md" % (slug, lang)), drafts)
+                written.add(copy_text(path, os.path.join(FOLDER_OUT, name_target.replace(".en.", ".%s." % lang)), drafts))
+    for path in glob.glob(os.path.join(FOLDER_OUT, "*.*.*")):
+        if path not in written:
+            os.remove(path)
+            print("  %s  (removed : no longer in Ease)" % os.path.relpath(path, ROOT))
     with open(os.path.join(FOLDER_OUT, "drafts.json"), "w", encoding="utf-8", newline="\n") as file:
         json.dump(drafts, file, indent=2, sort_keys=True)
         file.write("\n")
