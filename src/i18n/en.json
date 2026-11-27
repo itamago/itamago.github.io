@@ -4,43 +4,93 @@
   "skip": "Skip to content",
   "home": {
     "title": "Goban — a 3D go game for Windows · itamago",
-    "description": "Goban is a free 3D go game for Windows: play against KataGo, with two players on one computer, or online on Online-Go.com.",
+    "description": "Goban is a free 3D go game for Windows: play against KataGo, with two players on one computer, or online on Online-Go.com. The tea room follows the seasons and the time of day.",
     "brandLabel": "itamago, home",
     "navLabel": "Main navigation",
-    "nav": { "modes": "Game modes", "analysis": "Analysis", "faq": "Questions", "download": "Download" },
+    "nav": { "play": "Play", "analysis": "Analysis", "room": "The room", "faq": "Questions", "download": "Download" },
     "sub": "A 3D go game for Windows",
     "lead": "Play against KataGo, with two players on one computer, or online on Online-Go.com.",
     "ctaSteam": "Wishlist on Steam",
     "ctaDownload": "Download",
-    "ctaModes": "Game modes",
+    "ctaMore": "What Goban does",
     "meta": "Free · Windows 10 and 11 · No ads",
-    "heroAlt": "The go board on the tatami of a tea room, in front of shoji open onto a garden",
-    "heroCaption": "Goban 0.1, provisional screenshot, interface hidden.",
+    "reel": {
+      "label": "Images of Goban",
+      "note": "Screenshots of the development version of Goban.",
+      "prev": "Previous image",
+      "next": "Next image",
+      "pause": "Pause the slideshow",
+      "play": "Resume the slideshow",
+      "momentsLabel": "Choose the season and the time"
+    },
+    "shots": {
+      "spring-room": { "caption": "The room, looking onto the garden · spring, 9:30 am", "alt": "The tea room, its shoji open onto the garden and its tree, on a spring morning" },
+      "summer-garden": { "caption": "The garden · summer, 1 pm", "alt": "The garden under a blue sky: the tree, the stone basin and the wooden fences" },
+      "autumn-light": { "caption": "The room in the late afternoon · autumn, 4:50 pm", "alt": "Low autumn light on the tatami, the low console and the vase" },
+      "spring-basin": { "caption": "The stone basin and its bamboo spout · spring, 9:30 am", "alt": "The stone basin and its bamboo spout, on the gravel of the garden" },
+      "autumn-room-garden": { "caption": "The room seen from the garden · autumn, 4:50 pm", "alt": "The room seen from the garden: the round window, the alcove, the board and the cushions" },
+      "night-lantern": { "caption": "The lantern at the entrance · summer, 10 pm", "alt": "The paper lantern lit under the eaves, at night" },
+      "winter-garden": { "caption": "The room open onto the garden · winter, 10:30 am", "alt": "The shoji open onto the garden in winter, snow on the fences" },
+      "drizzle-basin": { "caption": "The stone basin in the drizzle · autumn, 3 pm", "alt": "The stone basin wet with autumn drizzle, a butterfly on its rim" },
+      "night-room": { "caption": "The room at night, the andon lit · summer, 10 pm", "alt": "The room at night, lit by the ceiling lamp and the andon" },
+      "winter-shoji": { "caption": "The room seen from the garden, after the snow · winter, 10:30 am", "alt": "The room seen from the garden in winter, snow on the wood of the shoji" },
+      "spring-tea": { "caption": "The tea bowl by the board · spring, 9:30 am", "alt": "A bowl of green tea on the tatami beside the board" },
+      "advice-wide": { "caption": "KataGo’s analysis: best moves and areas of influence", "alt": "The Advice tab: KataGo’s best moves on the board with their winning probability, and the areas of influence" }
+    },
+    "moments": {
+      "spring": { "seal": "春", "name": "Spring", "hour": "9:30 am" },
+      "summer": { "seal": "夏", "name": "Summer", "hour": "1 pm" },
+      "autumn": { "seal": "秋", "name": "Autumn", "hour": "4:50 pm" },
+      "winter": { "seal": "冬", "name": "Winter", "hour": "10:30 am" },
+      "night": { "seal": "夜", "name": "Night", "hour": "summer, 10 pm" },
+      "drizzle": { "seal": "雨", "name": "Drizzle", "hour": "autumn, 3 pm" }
+    },
     "factsLabel": "In short",
-    "facts": ["Free, no in-app purchases", "No ads", "No data sent to the publisher", "KataGo runs on your computer"],
-    "modes": {
-      "title": "Game modes",
+    "facts": ["Free, no in-app purchases", "No ads", "No data sent to the publisher", "KataGo runs on your computer", "In English, French and Japanese"],
+    "play": {
+      "title": "Play",
       "cards": [
-        { "label": "Offline", "title": "Against KataGo", "text": "KataGo at full strength, or its human-like profiles from 20 kyu to 9 dan, which imitate the play of a player of the chosen rank.", "note": "Computed on the graphics card or the processor." },
+        { "label": "Offline", "title": "Against KataGo", "text": "At full strength, or at one of KataGo’s human-like levels, from 20 kyu to 9 dan, which imitate the play of a player of that rank.", "note": "Computed on the graphics card or the processor." },
         { "label": "Offline", "title": "Two players", "text": "Free board: two players on the same computer.", "note": "No account needed." },
-        { "label": "Online", "title": "On Online-Go.com", "text": "Live games and their chat, challenges to other players.", "note": "Free OGS account required. Goban is not an official OGS client." }
+        { "label": "Online", "title": "On Online-Go.com", "text": "Live games and their chat, challenges to other players, watched games.", "note": "Free OGS account, only to play online. Goban is not an official OGS client." }
       ],
-      "figAlt": "The Goban screen: the Play panel on the left to start a game, the 3D board on the right",
-      "figCaption": "Game screen: Play panel on the left, board on the right. Provisional screenshot."
+      "items": ["Boards of 19×19, 13×13 and 9×9.", "Japanese, Chinese, Korean, AGA, New Zealand or Tromp-Taylor rules; komi; handicap of 2 to 9 stones.", "At the end of a game, KataGo proposes the dead stones; the player corrects them with a click.", "The Rules of go window explains the game, the end of a game and the counting."],
+      "figAlt": "The New game window: the opponent, the board size, the level, the colour, the rules, the komi and the handicap",
+      "figCaption": "The New game window."
     },
     "analysis": {
       "title": "Analysis",
-      "items": ["Move-by-move review of the game.", "KataGo’s best moves, with their winning probability.", "Areas of influence shown on the board.", "Score estimate."],
+      "items": ["KataGo’s best moves on the board, each with its winning probability; the sequence on hover.", "The areas of influence and the estimated score.", "The move-by-move review, with KataGo’s curve and the key moments.", "The analysis of the whole game, saved with it.", "Continue against KataGo from any position."],
       "fairPlay": "Analysis is turned off during your online games, as OGS rules require. It is available for the review once the game is over.",
-      "figAlt": "Close-up of the board: the moves suggested by KataGo, each marked with its winning probability, and the areas of influence as small squares",
-      "figCaption": "Moves suggested by KataGo and areas of influence. Provisional screenshot."
+      "figAlt": "The Advice tab: the balance of chances, the five best moves and their winning probability; on the board, the proposed moves and the areas of influence",
+      "figCaption": "Advice tab: best moves and areas of influence at move 8."
+    },
+    "games": {
+      "title": "Your games",
+      "items": ["Every game is saved in SGF, move after move, in Documents\\Goban\\Games.", "The list can be filtered (KataGo, online, imported) and searched by player or date.", "An SGF file is imported by dropping it on the window.", "Games watched on Online-Go.com can be downloaded; KataGo analyses them once they are over."],
+      "figAlt": "The Play panel: new game, the moves of the open game, the list of games with their preview",
+      "figCaption": "The Play panel."
     },
     "room": {
       "title": "The room",
-      "text": "Games are played in a Japanese tea room in 3D.",
-      "items": ["Free camera around the board or across the room.", "Stone sound effects.", "Background music, off by default."],
-      "figAlt": "Wide view of the tea room: tatami, cushions, fusuma and a tokonoma with a bonsai, the board in the middle",
-      "figCaption": "The room, camera pulled back. Provisional screenshot."
+      "text": "Games are played in a Japanese tea room in 3D, open onto a garden.",
+      "items": ["Four seasons, one after another or one held.", "A day of 6, 12 or 24 minutes, from dawn to night.", "At night, the ceiling lamp, the andon and the lanterns are lit.", "Snow in winter, drizzle in autumn.", "Free camera around the board or across the room."],
+      "grid": ["Spring, 9:30 am", "Summer, 1 pm", "Autumn, 4:50 pm", "Winter, 10:30 am", "Summer night, 10 pm", "Autumn drizzle, 3 pm"],
+      "more": "Other details change with the season and the time of day; they are not described here."
+    },
+    "visit": {
+      "title": "The visit",
+      "text": ["The Visit button lifts the camera: for 60 to 90 seconds, it walks through the room and the garden, stops on a few objects, then comes back to the board.", "The interface fades out; the focus follows the gaze. A click or a key brings you back to the board."],
+      "videoLabel": "A visit in Goban: the room on an autumn late afternoon, then the way out to the garden",
+      "caption": "A visit, autumn, 4:50 pm · 20 seconds, no sound.",
+      "pause": "Pause the video",
+      "play": "Play the video"
+    },
+    "image": {
+      "title": "Picture and sound",
+      "items": ["Three presets, Light, Balanced and Beautiful. At the first launch, Goban measures the computer and picks its own.", "Depth of field: off, during the visit, or always.", "Soft shadows of the sun, the moon and the lamps.", "The board and the stones are the same at every preset.", "Five stone sounds; two pieces of music, off by default."],
+      "figAlt": "The Graphics window: the three presets, the frame rate and the depth of field",
+      "figCaption": "The Graphics window."
     },
     "download": {
       "title": "Download Goban",
@@ -64,7 +114,8 @@
       "items": [
         { "q": "Do I need an account?", "a": "No. A free Online-Go.com account is needed only to play online. You sign in on the OGS page, in your browser: Goban never sees your password." },
         { "q": "What data is collected?", "a": "None by itamago. Games against KataGo stay on your computer; online, only OGS receives your moves and messages. Details in the ", "link": { "doc": "privacy", "text": "privacy policy" }, "after": "." },
-        { "q": "Is the game suitable for beginners?", "a": "KataGo can play at 20 kyu. The game does not teach the rules yet." },
+        { "q": "Is the game suitable for beginners?", "a": "KataGo plays from 20 kyu. The Rules of go window explains the game, the end of a game and the counting; it is not a tutorial." },
+        { "q": "Which graphics card do I need?", "a": "A DirectX 12 compatible card. The minimum requirements have not been measured yet; at the first launch, Goban picks the preset suited to the computer." },
         { "q": "Mac, Linux, Steam Deck?", "a": "Goban runs on Windows only. There is no Mac or Linux version, and the Steam Deck is not supported." }
       ]
     }
@@ -74,7 +125,7 @@
     "goban": "Goban",
     "legal": "Legal",
     "contact": "Contact",
-    "links": { "modes": "Game modes", "download": "Download", "faq": "Questions", "releaseNotes": "Release notes", "eula": "License agreement", "privacy": "Privacy", "notices": "Third-party notices", "legalInfo": "Legal information" },
+    "links": { "play": "Play", "download": "Download", "faq": "Questions", "releaseNotes": "Release notes", "eula": "License agreement", "privacy": "Privacy", "notices": "Third-party notices", "legalInfo": "Legal information" },
     "trademarks": "Online-Go.com (OGS) is a third-party service, independent of itamago. Steam is a trademark of Valve Corporation; Microsoft Store, of Microsoft Corporation. Goban is neither made nor endorsed by them."
   },
   "legal": {

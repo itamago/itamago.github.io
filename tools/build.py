@@ -2,6 +2,7 @@
 
     py -3 tools/sync_goban.py     # first, when the texts of Goban changed in Ease
     py -3 tools/build.py          # add --fonts to cut the web fonts again (fontTools ; see tools/fonts.py), --ease <path> if Ease is elsewhere
+                                  # --preview : the home page with each banner too, in _preview/<fade|seasons>/<lang>/ (local only)
 
 Reads src/site.json (settings), src/i18n/<lang>.json (all the words of the site) and content/goban/* (the texts of
 Goban). Writes index.html (language choice), 404.html, sitemap.xml, robots.txt, <lang>/index.html (Goban),
@@ -50,19 +51,39 @@ ICONS = {
     "shield": '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>',
     "chip":   '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
     "check":  '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    "globe":  '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/>',
+}
+CONTROLS = {    # Filled icons of the controls of the reel and of the video
+    "prev":  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+    "next":  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+    "pause": '<svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>',
+    "play":  '<svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',
 }
 
 # Screenshots in assets/goban : name -> (width, height, widths available)
 IMAGES = {
-    "hero":      (1880, 770,  [940, 1880]),
-    "interface": (1920, 1080, [960, 1920]),
-    "analysis":  (800,  600,  [800]),
-    "room":      (1232, 770,  [616, 1232]),
+    "advice":       (1600, 900,  [800, 1600]),
+    "games":        (600,  1139, [600]),
+    "new-game":     (800,  685,  [800]),
+    "graphics":     (1000, 761,  [1000]),
 }
+# The shots of the banner, 2.44 : 1, each in 1200 and 2000 px : frames of the visits filmed in Goban (--record-visit), and the analysis
+SHOT_SIZE = (2000, 820)
+SHOT_WIDTHS = [1200, 2000]
+# Banner A : the shots one after the other ; banner B : the same shots by moment, the visitor picking one
+REEL_FADE = ["spring-room", "summer-garden", "autumn-light", "spring-basin", "autumn-room-garden", "night-lantern",
+             "winter-garden", "drizzle-basin", "night-room", "winter-shoji", "spring-tea", "advice-wide"]
+REEL_MOMENTS = [("spring", ["spring-room", "spring-basin", "spring-tea"]), ("summer", ["summer-garden"]),
+                ("autumn", ["autumn-light", "autumn-room-garden"]), ("winter", ["winter-garden", "winter-shoji"]),
+                ("night", ["night-lantern", "night-room"]), ("drizzle", ["drizzle-basin"])]
+BANNERS = ["fade", "seasons"]
+ROOM_GRID = ["spring-room", "summer-garden", "autumn-light", "winter-shoji", "night-room", "drizzle-basin"]
+VIDEO_VISIT = ("visit-autumn-1440", 1440, 590)   # MP4 and its poster in assets/goban
 
 written     = []
 pages_html  = []      # (path, html) of every page written, for the web fonts
 WITH_FONTS  = "--fonts" in sys.argv
+WITH_PREVIEW = "--preview" in sys.argv   # The home page with each banner in _preview/<banner>/<lang>/, never published (.gitignore)
 EASE_ROOT   = sys.argv[sys.argv.index("--ease") + 1] if "--ease" in sys.argv else os.environ.get("EASE_ROOT", os.path.join(os.path.dirname(ROOT), "ease"))
 
 
@@ -141,6 +162,51 @@ def img(name, alt, sizes, css, lazy=True, priority=False):
             % (css, name, widths[-1], srcset, sizes, width, height, e(alt), attrs))
 
 
+def shot_img(name, alt, caption, current, moment=None):
+    """One shot of the reel. Only the first is loaded with the page ; site.js loads the others one step ahead (data-src)."""
+    srcset = ", ".join("/assets/goban/%s-%d.jpg %dw" % (name, w, w) for w in SHOT_WIDTHS)
+    src = "/assets/goban/%s-%d.jpg" % (name, SHOT_WIDTHS[-1])
+    sizes = "(min-width: 1280px) 1200px, (max-width: 600px) calc((100vw - 32px) * 1.525), calc(100vw - 32px)"
+    data = ' data-caption="%s"%s' % (e(caption), ' data-moment="%s"' % moment if moment else "")
+    if current:
+        return ('<img class="reel-img is-current" src="%s" srcset="%s" sizes="%s" width="%d" height="%d" alt="%s" fetchpriority="high"%s>'
+                % (src, srcset, sizes, SHOT_SIZE[0], SHOT_SIZE[1], e(alt), data))
+    return ('<img class="reel-img" data-src="%s" data-srcset="%s" sizes="%s" width="%d" height="%d" alt="%s" aria-hidden="true" decoding="async"%s>'
+            % (src, srcset, sizes, SHOT_SIZE[0], SHOT_SIZE[1], e(alt), data))
+
+
+def reel(lang, banner):
+    """The banner of the home page : fade, the shots one after the other ; seasons, the same by moment, chosen by the visitor.
+    Without JavaScript, the first shot and its caption ; site.js shows the controls and turns the shots."""
+    t = T[lang]["home"]
+    r = t["reel"]
+    toggle = ('<button type="button" class="reel-button" data-reel-toggle aria-label="%s" data-label-pause="%s" data-label-play="%s">%s%s</button>'
+              % (e(r["pause"]), e(r["pause"]), e(r["play"]), CONTROLS["pause"], CONTROLS["play"]))
+    if banner == "fade":
+        names = REEL_FADE
+        imgs = "".join(shot_img(n, t["shots"][n]["alt"], t["shots"][n]["caption"], i == 0) for i, n in enumerate(names))
+        controls = ('<span class="reel-controls" data-reel-controls hidden><span class="reel-count" data-reel-count>1 / %d</span>'
+                    '<button type="button" class="reel-button" data-reel-prev aria-label="%s">%s</button>%s'
+                    '<button type="button" class="reel-button" data-reel-next aria-label="%s">%s</button></span>'
+                    % (len(names), e(r["prev"]), CONTROLS["prev"], toggle, e(r["next"]), CONTROLS["next"]))
+        after = '<div class="reel-progress" data-reel-progress aria-hidden="true">%s</div>' % ("<span></span>" * len(names))
+    else:
+        shots = [(n, moment) for moment, members in REEL_MOMENTS for n in members]
+        imgs = "".join(shot_img(n, t["shots"][n]["alt"], t["shots"][n]["caption"], i == 0, moment) for i, (n, moment) in enumerate(shots))
+        controls = '<span class="reel-controls" data-reel-controls hidden>%s</span>' % toggle
+        buttons = "".join('<button type="button" class="moment" data-reel-moment="%s" aria-pressed="%s"><span class="seal moment-seal" aria-hidden="true">%s</span>'
+                          '<span class="moment-text"><span class="moment-name">%s</span><span class="moment-hour">%s</span></span></button>'
+                          % (moment, "true" if i == 0 else "false", e(t["moments"][moment]["seal"]), e(t["moments"][moment]["name"]), e(t["moments"][moment]["hour"]))
+                          for i, (moment, _) in enumerate(REEL_MOMENTS))
+        after = '<div class="moments" data-reel-moments role="group" aria-label="%s" hidden>%s</div>' % (e(r["momentsLabel"]), buttons)
+        names = [n for n, _ in shots]
+    first = t["shots"][names[0]]["caption"]
+    return ('<figure class="reel reel-%s" data-reel data-seconds="%d" aria-label="%s"><div class="reel-frame">%s</div>'
+            '<figcaption class="reel-bar"><span class="reel-caption" data-reel-caption aria-live="off">%s</span>%s</figcaption>%s'
+            '<p class="reel-note">%s</p></figure>'
+            % (banner, 6 if banner == "fade" else 5, e(r["label"]), imgs, e(first), controls, after, e(r["note"])))
+
+
 def rich(entry, lang, contact=None):
     """A text with an optional link ({"text", "link": {"doc" | "href", "text"}, "after"}) and a {contact} mail link."""
     def fill(text):
@@ -216,7 +282,7 @@ def header(lang, targets, on_home):
     t = T[lang]["home"]
     prefix = "" if on_home else "/%s/" % lang
     nav = "".join('<a href="%s#%s">%s</a>' % (prefix, anchor, e(t["nav"][key]))
-                  for key, anchor in [("modes", "modes"), ("analysis", "analysis"), ("faq", "faq")])
+                  for key, anchor in [("play", "play"), ("analysis", "analysis"), ("room", "room"), ("faq", "faq")])
     nav += '<a class="nav-download" href="%s#download">%s</a>' % (prefix, e(t["nav"]["download"]))
     return ('<header class="site-header"><div class="wrap header-row">'
             '<a class="brand" href="/%s/" aria-label="%s">%s<span class="wordmark">itamago<span class="dot">.</span></span></a>'
@@ -227,7 +293,7 @@ def header(lang, targets, on_home):
 def footer(lang, on_home):
     t = T[lang]["footer"]
     prefix = "" if on_home else "/%s/" % lang
-    goban = [("%s#modes" % prefix, t["links"]["modes"]), ("%s#download" % prefix, t["links"]["download"]),
+    goban = [("%s#play" % prefix, t["links"]["play"]), ("%s#download" % prefix, t["links"]["download"]),
              ("%s#faq" % prefix, t["links"]["faq"]), (doc_url_for(DOC_BY_KEY["releaseNotes"], lang), t["links"]["releaseNotes"])]
     legal = [(doc_url_for(DOC_BY_KEY["eula"], lang), t["links"]["eula"]), (doc_url_for(DOC_BY_KEY["privacy"], lang), t["links"]["privacy"]),
              (doc_url_for(DOC_BY_KEY["notices"], lang), t["links"]["notices"]), ("/%s/legal/" % lang, t["links"]["legalInfo"])]
@@ -256,45 +322,74 @@ def page(lang, title, description, path, alternates, targets, main, on_home=Fals
 # ----------------------------------------------------------------------------------------------------------------------
 # Pages
 
-def home(lang):
+def home(lang, banner=None, path=None, noindex=False):
+    """The page of Goban in one language. banner : fade or seasons (src/site.json by default) ; path : where it is written, for a preview."""
     t   = T[lang]["home"]
     cfg = SITE["goban"]
+    banner = banner or cfg.get("banner", "fade")
     seal = '<span class="seal seal-hero" aria-hidden="true">碁</span>'
     cta = ('<a class="button button-primary" href="%s">%s</a>' % (e(cfg["steamUrl"]), e(t["ctaSteam"])) if cfg["steamUrl"]
            else '<a class="button button-primary" href="#download">%s</a>' % e(t["ctaDownload"]))
     hero = ('<section class="hero wrap" aria-labelledby="title">'
             '<div class="hero-row"><div class="hero-name">%s<div><h1 id="title">Goban</h1><p class="hero-sub">%s</p></div></div>'
-            '<div class="hero-side"><p class="hero-lead">%s</p><div class="hero-actions">%s<a class="link-quiet" href="#modes">%s</a></div>'
-            '<p class="hero-meta">%s</p></div></div>'
-            '<figure class="hero-figure">%s<figcaption>%s</figcaption></figure></section>'
-            % (seal, e(t["sub"]), e(t["lead"]), cta, e(t["ctaModes"]), e(t["meta"]),
-               img("hero", t["heroAlt"], "(min-width: 1280px) 1200px, calc(100vw - 32px)", "hero-img", lazy=False, priority=True),
-               e(t["heroCaption"])))
+            '<div class="hero-side"><p class="hero-lead">%s</p><div class="hero-actions">%s<a class="link-quiet" href="#play">%s</a></div>'
+            '<p class="hero-meta">%s</p></div></div>%s</section>'
+            % (seal, e(t["sub"]), e(t["lead"]), cta, e(t["ctaMore"]), e(t["meta"]), reel(lang, banner)))
 
     facts = ('<section class="facts" aria-label="%s"><ul class="wrap facts-list">%s</ul></section>'
-             % (e(t["factsLabel"]), "".join("<li>%s%s</li>" % (icon(name), e(text)) for name, text in zip(["tag", "ban", "shield", "chip"], t["facts"]))))
+             % (e(t["factsLabel"]), "".join("<li>%s%s</li>" % (icon(name), e(text)) for name, text in zip(["tag", "ban", "shield", "chip", "globe"], t["facts"]))))
 
-    m = t["modes"]
+    p = t["play"]
     cards = "".join('<article class="card"><p class="kicker">%s</p><h3>%s</h3><p>%s</p><p class="card-note">%s</p></article>'
-                    % (e(c["label"]), e(c["title"]), e(c["text"]), e(c["note"])) for c in m["cards"])
-    modes = ('<section class="section wrap" id="modes" aria-labelledby="modes-title"><h2 id="modes-title">%s</h2>'
-             '<div class="cards">%s</div><figure class="figure-wide">%s<figcaption>%s</figcaption></figure></section>'
-             % (e(m["title"]), cards, img("interface", m["figAlt"], "(min-width: 1280px) 1200px, calc(100vw - 32px)", "shot shot-framed"), e(m["figCaption"])))
+                    % (e(c["label"]), e(c["title"]), e(c["text"]), e(c["note"])) for c in p["cards"])
+    play = ('<section class="section wrap" id="play" aria-labelledby="play-title"><h2 id="play-title">%s</h2><div class="cards">%s</div>'
+            '<div class="split split-more"><div class="split-text"><ul class="plain-list">%s</ul></div>'
+            '<figure class="split-figure split-figure-dialog">%s<figcaption>%s</figcaption></figure></div></section>'
+            % (e(p["title"]), cards, "".join("<li>%s</li>" % e(item) for item in p["items"]),
+               img("new-game", p["figAlt"], "(min-width: 960px) 460px, calc(100vw - 32px)", "shot shot-dialog"), e(p["figCaption"])))
 
     a = t["analysis"]
     fair = ('<div class="note-box">%s<p>%s</p></div>' % (icon("check"), e(a["fairPlay"]))) if cfg["showFairPlay"] else ""
-    analysis = ('<section class="band" id="analysis" aria-labelledby="analysis-title"><div class="wrap split">'
+    analysis = ('<section class="band" id="analysis" aria-labelledby="analysis-title"><div class="wrap split split-analysis">'
                 '<div class="split-text"><h2 id="analysis-title">%s</h2><ul class="plain-list">%s</ul>%s</div>'
-                '<figure class="split-figure">%s<figcaption>%s</figcaption></figure></div></section>'
+                '<figure class="split-figure split-figure-large">%s<figcaption>%s</figcaption></figure></div></section>'
                 % (e(a["title"]), "".join("<li>%s</li>" % e(item) for item in a["items"]), fair,
-                   img("analysis", a["figAlt"], "(min-width: 960px) 560px, calc(100vw - 32px)", "shot"), e(a["figCaption"])))
+                   img("advice", a["figAlt"], "(min-width: 1280px) 720px, calc(100vw - 32px)", "shot"), e(a["figCaption"])))
+
+    g = t["games"]
+    games = ('<section class="section wrap split split-games" id="games" aria-labelledby="games-title">'
+             '<figure class="split-figure split-figure-panel">%s<figcaption>%s</figcaption></figure>'
+             '<div class="split-text"><h2 id="games-title">%s</h2><ul class="plain-list">%s</ul></div></section>'
+             % (img("games", g["figAlt"], "(min-width: 960px) 340px, calc(100vw - 32px)", "shot shot-panel"), e(g["figCaption"]),
+                e(g["title"]), "".join("<li>%s</li>" % e(item) for item in g["items"])))
 
     r = t["room"]
-    room = ('<section class="section wrap split split-reverse" id="room" aria-labelledby="room-title">'
-            '<figure class="split-figure split-figure-large">%s<figcaption>%s</figcaption></figure>'
-            '<div class="split-text"><h2 id="room-title">%s</h2><p>%s</p><ul class="plain-list">%s</ul></div></section>'
-            % (img("room", r["figAlt"], "(min-width: 960px) 680px, calc(100vw - 32px)", "shot"), e(r["figCaption"]),
-               e(r["title"]), e(r["text"]), "".join("<li>%s</li>" % e(item) for item in r["items"])))
+    grid = "".join('<figure><img class="room-img" src="/assets/goban/%s-1200.jpg" width="1200" height="492" alt="%s" loading="lazy" decoding="async">'
+                   '<figcaption>%s</figcaption></figure>' % (name, e(t["shots"][name]["alt"]), e(caption))
+                   for name, caption in zip(ROOM_GRID, r["grid"]))
+    room = ('<section class="section wrap" id="room" aria-labelledby="room-title"><h2 id="room-title">%s</h2>'
+            '<div class="room-intro"><p>%s</p><ul class="plain-list">%s</ul></div>'
+            '<div class="room-grid">%s</div><p class="room-more">%s</p></section>'
+            % (e(r["title"]), e(r["text"]), "".join("<li>%s</li>" % e(item) for item in r["items"]), grid, e(r["more"])))
+
+    v = t["visit"]
+    name, width, height = VIDEO_VISIT
+    visit = ('<section class="band" id="visit" aria-labelledby="visit-title"><div class="wrap split split-visit">'
+             '<div class="split-text"><h2 id="visit-title">%s</h2>%s</div>'
+             '<figure class="split-figure split-figure-large"><div class="video-frame">'
+             '<video class="visit-video" data-visit-video controls muted loop playsinline preload="none" poster="/assets/goban/%s.jpg" width="%d" height="%d" aria-label="%s">'
+             '<source src="/assets/goban/%s.mp4" type="video/mp4"></video>'
+             '<button type="button" class="video-toggle" data-video-toggle aria-label="%s" data-label-pause="%s" data-label-play="%s" hidden>%s%s</button></div>'
+             '<figcaption>%s</figcaption></figure></div></section>'
+             % (e(v["title"]), "".join("<p>%s</p>" % e(text) for text in v["text"]), name, width, height, e(v["videoLabel"]), name,
+                e(v["play"]), e(v["pause"]), e(v["play"]), CONTROLS["pause"], CONTROLS["play"], e(v["caption"])))
+
+    i = t["image"]
+    image = ('<section class="section wrap split split-image" id="picture" aria-labelledby="picture-title">'
+             '<figure class="split-figure">%s<figcaption>%s</figcaption></figure>'
+             '<div class="split-text"><h2 id="picture-title">%s</h2><ul class="plain-list">%s</ul></div></section>'
+             % (img("graphics", i["figAlt"], "(min-width: 960px) 560px, calc(100vw - 32px)", "shot shot-dialog"), e(i["figCaption"]),
+                e(i["title"]), "".join("<li>%s</li>" % e(item) for item in i["items"])))
 
     d = t["download"]
     def store(name, url, kicker_on):
@@ -325,8 +420,8 @@ def home(lang):
 
     alternates = {l: "/%s/" % l for l in LANGS}
     alternates["x-default"] = "/"
-    return page(lang, t["title"], t["description"], "/%s/" % lang, alternates, {l: "/%s/" % l for l in LANGS},
-                hero + facts + modes + analysis + room + download + faq, on_home=True)
+    return page(lang, t["title"], t["description"], "/%s/" % lang, alternates, {l: (path or "/%s/") % l for l in LANGS},
+                hero + facts + play + analysis + games + room + visit + image + download + faq, on_home=True, noindex=noindex)
 
 
 def legal(lang):
@@ -473,6 +568,11 @@ def write_site():
                 print("Removed : goban/%s/%s/index.html (no translation left)" % (doc["slug"], lang))
     write("sitemap.xml", sitemap(public))
     write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE["baseUrl"])
+    if WITH_PREVIEW:
+        # The home page with each banner, to compare them in the local preview : never published (.gitignore), never indexed
+        for banner in BANNERS:
+            for lang in LANGS:
+                write("_preview/%s/%s/index.html" % (banner, lang), home(lang, banner, "/_preview/%s/%%s/" % banner, noindex=True))
 
 
 def main():

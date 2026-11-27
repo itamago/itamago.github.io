@@ -104,19 +104,57 @@ p { margin: 0; }
 .hero-lead { font-size: 17px; margin-bottom: 26px; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-bottom: 18px; }
 .hero-meta { font-size: 13px; color: var(--ink-soft); }
-.hero-figure { margin: 48px 0 0; }
-.hero-img { width: 100%; aspect-ratio: 1880 / 770; min-height: 260px; object-fit: cover; object-position: 48% 50%; border-radius: 14px; background: var(--rule); box-shadow: var(--shadow-plate); }
 @media (max-width: 600px) {
   .hero { padding-block: 32px 36px; }
   .hero-name { --title: 44px; gap: 14px; }
   .seal-hero { width: 56px; height: 56px; border-radius: 9px; font-size: 37px; }
   .hero-sub { font-size: 15px; margin-top: 6px; }
   .hero-actions .button { width: 100%; justify-content: center; }
-  .hero-figure { margin-top: 28px; }
-  .hero-img { aspect-ratio: 4 / 3; border-radius: 10px; }
 }
 figure { margin: 0; }
 figcaption { margin-top: 12px; font-size: 12px; line-height: 1.6; color: var(--ink-soft); }
+
+/* Banner : shots of Goban stacked, the current one shown ; they cross-fade (site.js turns them, src/site.json picks fade or seasons) */
+.reel { margin-top: 48px; }
+.reel-frame { position: relative; aspect-ratio: 2000 / 820; border-radius: 14px; overflow: hidden; background: var(--rule); box-shadow: var(--shadow-plate); }
+.reel-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.8s ease; }
+.reel-img.is-current { opacity: 1; }
+.reel .reel-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin-top: 14px; font-size: 14px; }
+.reel-controls { display: inline-flex; align-items: center; gap: 6px; }
+.reel-controls[hidden] { display: none; }
+.reel-count { min-width: 56px; text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; }
+.reel-button, .video-toggle { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--border); border-radius: 6px;
+                              background: var(--surface); color: var(--ink); cursor: pointer; }
+.reel-button:hover { background: var(--hollow); }
+.reel-button svg, .video-toggle svg { width: 18px; height: 18px; }
+.reel-button:focus-visible, .video-toggle:focus-visible, .moment:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.icon-play, .is-paused .icon-pause { display: none; }
+.is-paused .icon-play { display: block; }
+.reel-progress { display: flex; gap: 6px; margin-top: 12px; }
+.reel-progress span { flex: 1; height: 2px; border-radius: 1px; background: var(--rule); transition: background 0.6s; }
+.reel-progress span.is-current { background: var(--ink); }
+.reel-note { margin-top: 12px; font-size: 12px; color: var(--ink-soft); }
+/* Banner B : the moments under the shots, one button each */
+.moments { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.moments[hidden] { display: none; }
+.moment { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 12px; border: 1px solid var(--bars); border-radius: 8px;
+          background-color: var(--bars); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.moment:hover { border-color: var(--border); }
+.moment[aria-pressed="true"] { background-color: var(--surface); border-color: var(--ink); }
+.moment-seal { --title: 21px; width: 36px; height: 36px; border-radius: 6px; font-size: 21px; background: var(--paper); color: var(--ink); box-shadow: none; }
+.moment[aria-pressed="true"] .moment-seal { background: var(--accent); color: var(--on-accent); }
+.moment-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+.moment-name { font-size: 14px; font-weight: 500; }
+.moment-hour { font-size: 12px; color: var(--ink-soft); }
+@media (max-width: 900px) { .moments { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .reel-img, .reel-progress span { transition: none; } }
+@media (max-width: 600px) {
+  .reel { margin-top: 28px; }
+  .reel-frame { aspect-ratio: 16 / 10; border-radius: 10px; }
+  .reel .reel-bar { font-size: 13px; }
+  .moments { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .moment { min-height: 52px; padding: 8px 10px; gap: 10px; }
+}
 
 .button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 6px; font-size: 15px; font-weight: 500; text-decoration: none; }
 .button-primary { background: var(--primary); color: var(--surface); }
@@ -141,10 +179,9 @@ figcaption { margin-top: 12px; font-size: 12px; line-height: 1.6; color: var(--i
 .kicker { margin-bottom: 16px; font-size: 12px; color: var(--ink-soft); }
 .kicker:not(:lang(ja)) { text-transform: uppercase; letter-spacing: 0.08em; }
 .card .kicker { font-size: 12px; color: var(--ink-soft); }
-.figure-wide { margin-top: 56px; }
 .shot { width: 100%; border-radius: 12px; background: var(--rule); box-shadow: var(--shadow-plate); }
-.shot-framed { border: 1px solid var(--rule); }
-@media (max-width: 600px) { .card { padding: 20px 18px 22px; } .figure-wide { margin-top: 24px; } .shot { border-radius: 8px; } }
+.shot-dialog, .shot-panel { border: 1px solid var(--rule); }
+@media (max-width: 600px) { .card { padding: 20px 18px 22px; } .shot { border-radius: 8px; } }
 
 .split { display: flex; flex-wrap: wrap; align-items: center; gap: 40px 72px; }
 .split-text { flex: 1 1 360px; min-width: 0; }
@@ -153,6 +190,31 @@ figcaption { margin-top: 12px; font-size: 12px; line-height: 1.6; color: var(--i
 .split-figure-large { flex-basis: 600px; }
 .split-reverse { gap: 40px 64px; }
 @media (max-width: 860px) { .split-reverse .split-text { order: -1; } }
+.split-more { margin-top: 56px; }
+.split-figure-dialog { flex: 0 1 460px; }
+.split-figure-panel { flex: 0 1 340px; }
+.split-analysis .split-text { flex-basis: 320px; }
+.split-figure-large { flex: 2 1 600px; }
+@media (max-width: 860px) { .split-games .split-text, .split-image .split-text { order: -1; } }
+@media (max-width: 600px) { .split-more { margin-top: 32px; } .split-figure-panel { max-width: 340px; } }
+
+/* The room : six shots, a season and an hour each */
+.room-intro { display: flex; flex-wrap: wrap; gap: 20px 64px; margin-bottom: 36px; }
+.room-intro > p { flex: 1 1 340px; min-width: 0; font-size: 17px; }
+.room-intro > ul { flex: 1 1 420px; min-width: 0; }
+.room-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.room-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; background: var(--rule); box-shadow: var(--shadow-plate); }
+.room-more { margin-top: 28px; font-size: 14px; color: var(--ink-soft); }
+@media (max-width: 860px) { .room-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+
+/* The visit : a video filmed in Goban, played while it is in view (site.js) */
+.split-visit .split-text > p + p { margin-top: 16px; }
+.video-frame { position: relative; }
+.visit-video { display: block; width: 100%; height: auto; aspect-ratio: 1440 / 590; object-fit: cover; border-radius: 12px; background: var(--rule); box-shadow: var(--shadow-plate); }
+.video-toggle { position: absolute; right: 14px; bottom: 14px; border: 0; border-radius: 22px; background: rgba(247, 244, 238, 0.9); }
+.video-toggle:hover { background: var(--surface); }
+.video-toggle[hidden] { display: none; }
+@media (max-width: 600px) { .visit-video { border-radius: 8px; } }
 .plain-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
 .note-box { margin-top: 28px; padding: 16px 18px; border-radius: 8px; background: var(--hollow); display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.7; }
 .note-box .icon { stroke: var(--ink); margin-top: 2px; }
@@ -274,7 +336,7 @@ figcaption { margin-top: 12px; font-size: 12px; line-height: 1.6; color: var(--i
 .nf p { color: var(--ink-soft); margin-bottom: 6px; }
 
 /* Paper : specks of ink over the paper and the large surfaces, a level or two of 255, the same on every background (tools/grain.py) */
-body, .site-header, .facts, .band, .download, .site-footer, .card, .download-card, .doc, .chooser-link {
+body, .site-header, .facts, .band, .download, .site-footer, .card, .download-card, .doc, .chooser-link, .moment {
   background-image: url("/assets/site/grain.png");
   background-size: 128px 128px;
 }

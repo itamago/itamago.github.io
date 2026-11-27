@@ -12,7 +12,8 @@
     "msStoreUrl": null,
     "diskSize": null,
     "minSpecs": null,
-    "gameLanguages": ["en"],
+    "banner": "fade",
+    "gameLanguages": ["en", "fr", "ja"],
     "showFairPlay": false
   }
 }
