@@ -20,8 +20,7 @@
       "prev": "Image précédente",
       "next": "Image suivante",
       "pause": "Mettre le défilement en pause",
-      "play": "Reprendre le défilement",
-      "momentsLabel": "Choisir la saison et l’heure"
+      "play": "Reprendre le défilement"
     },
     "shots": {
       "spring-room": { "caption": "La salle, vue vers le jardin · printemps, 9 h 30", "alt": "La salle de thé, les shoji ouverts sur le jardin et son arbre, un matin de printemps" },
@@ -36,14 +35,6 @@
       "winter-shoji": { "caption": "La salle vue du jardin, après la neige · hiver, 10 h 30", "alt": "La salle vue du jardin en hiver, de la neige sur le bois des shoji" },
       "spring-tea": { "caption": "Le bol de thé près du goban · printemps, 9 h 30", "alt": "Un bol de thé vert posé sur le tatami près du goban" },
       "advice-wide": { "caption": "L’analyse de KataGo : meilleurs coups et zones d’influence", "alt": "L’onglet Conseils : les meilleurs coups de KataGo sur le goban, avec leur probabilité de gain, et les zones d’influence" }
-    },
-    "moments": {
-      "spring": { "seal": "春", "name": "Printemps", "hour": "9 h 30" },
-      "summer": { "seal": "夏", "name": "Été", "hour": "13 h" },
-      "autumn": { "seal": "秋", "name": "Automne", "hour": "16 h 50" },
-      "winter": { "seal": "冬", "name": "Hiver", "hour": "10 h 30" },
-      "night": { "seal": "夜", "name": "Nuit", "hour": "été, 22 h" },
-      "drizzle": { "seal": "雨", "name": "Bruine", "hour": "automne, 15 h" }
     },
     "factsLabel": "En bref",
     "facts": ["Gratuit, sans achat intégré", "Sans publicité", "Aucune donnée envoyée à l’éditeur", "KataGo s’exécute sur votre ordinateur", "En anglais, français et japonais"],
@@ -61,15 +52,20 @@
     "analysis": {
       "title": "Analyse",
       "items": ["Les meilleurs coups de KataGo sur le goban, chacun avec sa probabilité de gain ; la suite au survol.", "Les zones d’influence et le score estimé.", "La revue coup par coup, avec la courbe de KataGo et les moments clés.", "L’analyse de la partie entière, enregistrée avec elle.", "Reprendre contre KataGo depuis n’importe quelle position."],
-      "fairPlay": "L’analyse est désactivée pendant vos parties en ligne, conformément aux règles d’OGS. Elle est disponible pour la revue, une fois la partie terminée.",
+      "fairPlay": "L’analyse est réservée aux parties hors ligne. Pendant une partie sur Online-Go.com, que vous la jouiez ou que vous la regardiez, KataGo ne donne aucun conseil, comme le demandent les règles d’OGS. Une fois la partie terminée, elle peut être analysée.",
       "figAlt": "L’onglet Conseils : la balance des chances, les cinq meilleurs coups et leur probabilité de gain ; sur le goban, les coups proposés et les zones d’influence",
       "figCaption": "Onglet Conseils : meilleurs coups et zones d’influence au 8ᵉ coup. Interface en anglais."
     },
     "games": {
       "title": "Les parties",
-      "items": ["Chaque partie est enregistrée au format SGF, coup après coup, dans Documents\\Goban\\Games.", "La liste se filtre (KataGo, en ligne, importées) et se cherche par joueur ou par date.", "Un fichier SGF s’importe en le glissant sur la fenêtre.", "Les parties regardées sur Online-Go.com se téléchargent ; KataGo les analyse une fois terminées."],
+      "items": ["Chaque partie est enregistrée au format SGF, coup après coup, dans Documents\\Goban\\Games.", "Au survol, la fiche de la partie : les joueurs, la taille du goban, les règles, le komi, le handicap, le nombre de coups, et l’aperçu de la position.", "La liste se filtre (KataGo, en ligne, importées) et se cherche par joueur ou par date.", "Un fichier SGF s’importe en le glissant sur la fenêtre.", "Les parties regardées sur Online-Go.com se téléchargent ; KataGo les analyse une fois terminées."],
       "figAlt": "Le panneau Jouer : nouvelle partie, coups de la partie ouverte, liste des parties avec leur aperçu",
-      "figCaption": "Le panneau Jouer. Interface en anglais."
+      "figCaption": "Le panneau Jouer. Interface en anglais.",
+      "shots": {
+        "card": {"alt": "La fiche d’une partie de 9×9 contre KataGo 5 kyu : l’aperçu du goban, l’état, la date, les joueurs, la taille, les règles, le komi, le handicap et les 62 coups", "caption": "La fiche d’une partie, au survol."},
+        "timeline": {"alt": "La revue d’une partie : la courbe de KataGo, les moments clés en vermillon, et l’infobulle du 10ᵉ coup avec l’écart de score, la probabilité de gain et le goban", "caption": "La revue : la courbe de KataGo et un moment clé."}
+      },
+      "uiNote": "Interface en anglais."
     },
     "room": {
       "title": "La salle",

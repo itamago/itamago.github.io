@@ -34,17 +34,11 @@ py -3 tools/build.py --fonts
 
 Génère en plus les polices du site, à relancer quand les textes changent : des sous-ensembles de Noto Sans JP (400, 500) et de Shippori Mincho (600), lus dans `ease\projects\Goban\assets\fonts`, réduits aux caractères des pages. Chaque police est découpée en trois fichiers (latin, quelques caractères japonais présents sur toutes les pages, reste du japonais) : une page française ou anglaise ne télécharge pas le japonais. Demande `fontTools` et `brotli` (`py -3 -m pip install --user fonttools brotli`).
 
-```powershell
-py -3 tools/build.py --preview
-```
-
-Écrit en plus la page de Goban avec chacune des deux bannières, pour les comparer dans l'aperçu local : <http://127.0.0.1:4173/_preview/fade/fr/> (fondu enchaîné de douze images) et <http://127.0.0.1:4173/_preview/seasons/fr/> (les mêmes images par saison et par heure, au choix du visiteur). Le dossier `_preview/` est ignoré par git : il n'est jamais publié. La bannière publiée est celle de `goban.banner` dans `src/site.json` (`fade` ou `seasons`).
-
 ## Organisation
 
 | Chemin | Contenu |
 |---|---|
-| `src/site.json` | réglages : adresse du site, contact, liens Steam et Microsoft Store, version, taille, langues du jeu, bannière (`fade` ou `seasons`), encadré de fair-play |
+| `src/site.json` | réglages : adresse du site, contact, liens Steam et Microsoft Store, version, taille, langues du jeu, encadré de fair-play |
 | `src/i18n/fr.json`, `en.json`, `ja.json` | tous les textes du site, un fichier par langue |
 | `content/goban/` | textes de Goban recopiés d'Ease, en Markdown (`eula.en.md`, `privacy.en.md`, `release-notes.en.md`) et en texte (`notices.en.txt`), avec leurs traductions (`eula.fr.md`, `eula.ja.md`…) |
 | `tools/` | `sync_goban.py`, `build.py`, `md.py` (rendu Markdown et notices), `fonts.py` (polices), `serve.py` (aperçu local), `grain.py` (grain du papier) |
@@ -68,7 +62,7 @@ Ces adresses sont permanentes : le jeu et les fiches des boutiques renvoient à 
 - Mouvement : la bannière change d'image toutes les 5 ou 6 secondes et la vidéo se lit quand elle est à l'écran ; un bouton les arrête. Si le visiteur demande moins d'animations, rien ne bouge sans son clic. Sans JavaScript : la première image, et les contrôles natifs de la vidéo.
 - Petite vie de la salle (oiseaux, insectes, visiteurs du goban…) : jamais décrite. Le site dit seulement que d'autres détails changent avec la saison et l'heure.
 - Aucune ressource externe : pas de cookie, de mesure d'audience, de police ou de script d'un autre site (la page déclare une Content Security Policy `'self'`).
-- Une promesse n'apparaît que lorsqu'elle est vraie : l'encadré de fair-play attend `showFairPlay`, les boutons des boutiques leurs liens, la taille et la configuration minimale leurs mesures.
+- Une promesse n'apparaît que lorsqu'elle est vraie : les boutons des boutiques attendent leurs liens, la taille et la configuration minimale leurs mesures. L'encadré de fair-play de la section Analyse (`showFairPlay`) dit que l'analyse est réservée aux parties hors ligne : Goban coupe KataGo pendant toute partie d'OGS, jouée ou regardée, et ne l'autorise qu'une fois la partie terminée (`GobanSession::IsAnalysisAllowed`).
 - Un texte légal encore en brouillon, ou sa traduction, est publié avec le bandeau « Draft, not in force » et exclu des moteurs de recherche.
 - Une traduction porte un bandeau qui le dit. Celui du contrat de licence reprend son article 14 : la version anglaise prévaut, sauf si la loi du pays impose la version dans sa langue. Les autres textes n'ont pas cette clause : leur bandeau dit seulement que l'original est en anglais.
 

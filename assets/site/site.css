@@ -114,7 +114,7 @@ p { margin: 0; }
 figure { margin: 0; }
 figcaption { margin-top: 12px; font-size: 12px; line-height: 1.6; color: var(--ink-soft); }
 
-/* Banner : shots of Goban stacked, the current one shown ; they cross-fade (site.js turns them, src/site.json picks fade or seasons) */
+/* Banner : shots of Goban stacked, the current one shown ; they cross-fade (site.js turns them) */
 .reel { margin-top: 48px; }
 .reel-frame { position: relative; aspect-ratio: 2000 / 820; border-radius: 14px; overflow: hidden; background: var(--rule); box-shadow: var(--shadow-plate); }
 .reel-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.8s ease; }
@@ -127,33 +127,18 @@ figcaption { margin-top: 12px; font-size: 12px; line-height: 1.6; color: var(--i
                               background: var(--surface); color: var(--ink); cursor: pointer; }
 .reel-button:hover { background: var(--hollow); }
 .reel-button svg, .video-toggle svg { width: 18px; height: 18px; }
-.reel-button:focus-visible, .video-toggle:focus-visible, .moment:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.reel-button:focus-visible, .video-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .icon-play, .is-paused .icon-pause { display: none; }
 .is-paused .icon-play { display: block; }
 .reel-progress { display: flex; gap: 6px; margin-top: 12px; }
 .reel-progress span { flex: 1; height: 2px; border-radius: 1px; background: var(--rule); transition: background 0.6s; }
 .reel-progress span.is-current { background: var(--ink); }
 .reel-note { margin-top: 12px; font-size: 12px; color: var(--ink-soft); }
-/* Banner B : the moments under the shots, one button each */
-.moments { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
-.moments[hidden] { display: none; }
-.moment { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 12px; border: 1px solid var(--bars); border-radius: 8px;
-          background-color: var(--bars); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
-.moment:hover { border-color: var(--border); }
-.moment[aria-pressed="true"] { background-color: var(--surface); border-color: var(--ink); }
-.moment-seal { --title: 21px; width: 36px; height: 36px; border-radius: 6px; font-size: 21px; background: var(--paper); color: var(--ink); box-shadow: none; }
-.moment[aria-pressed="true"] .moment-seal { background: var(--accent); color: var(--on-accent); }
-.moment-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
-.moment-name { font-size: 14px; font-weight: 500; }
-.moment-hour { font-size: 12px; color: var(--ink-soft); }
-@media (max-width: 900px) { .moments { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .reel-img, .reel-progress span { transition: none; } }
 @media (max-width: 600px) {
   .reel { margin-top: 28px; }
   .reel-frame { aspect-ratio: 16 / 10; border-radius: 10px; }
   .reel .reel-bar { font-size: 13px; }
-  .moments { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .moment { min-height: 52px; padding: 8px 10px; gap: 10px; }
 }
 
 .button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 6px; font-size: 15px; font-weight: 500; text-decoration: none; }
@@ -197,6 +182,12 @@ figcaption { margin-top: 12px; font-size: 12px; line-height: 1.6; color: var(--i
 .split-figure-large { flex: 2 1 600px; }
 @media (max-width: 860px) { .split-games .split-text, .split-image .split-text { order: -1; } }
 @media (max-width: 600px) { .split-more { margin-top: 32px; } .split-figure-panel { max-width: 340px; } }
+
+/* The games : under the text, the card of a game and the review */
+.split-top { align-items: flex-start; }
+.games-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; margin-top: 36px; }
+.games-note { margin-top: 16px; font-size: 12px; color: var(--ink-soft); }
+@media (max-width: 600px) { .games-shots { grid-template-columns: minmax(0, 1fr); } }
 
 /* The room : six shots, a season and an hour each */
 .room-intro { display: flex; flex-wrap: wrap; gap: 20px 64px; margin-bottom: 36px; }
@@ -336,7 +327,7 @@ figcaption { margin-top: 12px; font-size: 12px; line-height: 1.6; color: var(--i
 .nf p { color: var(--ink-soft); margin-bottom: 6px; }
 
 /* Paper : specks of ink over the paper and the large surfaces, a level or two of 255, the same on every background (tools/grain.py) */
-body, .site-header, .facts, .band, .download, .site-footer, .card, .download-card, .doc, .chooser-link, .moment {
+body, .site-header, .facts, .band, .download, .site-footer, .card, .download-card, .doc, .chooser-link {
   background-image: url("/assets/site/grain.png");
   background-size: 128px 128px;
 }

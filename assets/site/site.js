@@ -42,7 +42,6 @@
   }
 
   // The banner : the shots one after the other, every data-seconds ; a shot is loaded one step before it shows.
-  // With moments (banner B), a moment picked by the visitor holds : only its shots then follow one another.
   function setupReel(reel) {
     var slides = Array.prototype.slice.call(reel.querySelectorAll(".reel-img"));
     var count = slides.length;
@@ -52,10 +51,8 @@
     var counter = reel.querySelector("[data-reel-count]");
     var bars = reel.querySelectorAll("[data-reel-progress] span");
     var toggle = reel.querySelector("[data-reel-toggle]");
-    var moments = Array.prototype.slice.call(reel.querySelectorAll("[data-reel-moment]"));
     var current = 0;
     var paused = prefersStill();
-    var held = null;            // the moment the visitor picked
     var timer = null;
 
     function load(i) {
@@ -66,15 +63,8 @@
       img.removeAttribute("data-srcset");
       img.removeAttribute("data-src");
     }
-    function members() {
-      if (held === null) return null;
-      return slides.map(function (img, i) { return img.getAttribute("data-moment") === held ? i : -1; }).filter(function (i) { return i >= 0; });
-    }
     function following(step) {
-      var list = members();
-      if (!list) return (current + step + count) % count;
-      var at = list.indexOf(current);
-      return list[(at + step + list.length) % list.length];
+      return (current + step + count) % count;
     }
     function show(i) {
       current = i;
@@ -87,8 +77,6 @@
       if (caption) caption.textContent = slides[current].getAttribute("data-caption");
       if (counter) counter.textContent = (current + 1) + " / " + count;
       Array.prototype.forEach.call(bars, function (bar, k) { bar.classList.toggle("is-current", k === current); });
-      var moment = slides[current].getAttribute("data-moment");
-      moments.forEach(function (button) { button.setAttribute("aria-pressed", button.getAttribute("data-reel-moment") === moment ? "true" : "false"); });
     }
     function schedule() {
       window.clearInterval(timer);
@@ -106,16 +94,13 @@
         show(following(-1));
       } else if (target.hasAttribute("data-reel-next")) {
         show(following(1));
-      } else if (target.hasAttribute("data-reel-moment")) {
-        held = target.getAttribute("data-reel-moment");
-        show(members()[0]);
       } else {
         return;
       }
       schedule();
     });
 
-    Array.prototype.forEach.call(reel.querySelectorAll("[data-reel-controls], [data-reel-moments]"), function (node) { node.hidden = false; });
+    Array.prototype.forEach.call(reel.querySelectorAll("[data-reel-controls]"), function (node) { node.hidden = false; });
     load(1);
     show(0);
     schedule();
