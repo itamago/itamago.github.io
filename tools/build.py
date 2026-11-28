@@ -59,15 +59,17 @@ CONTROLS = {    # Filled icons of the controls of the reel and of the video
     "play":  '<svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',
 }
 
-# Screenshots in assets/goban : name -> (width, height, widths available)
+# Screenshots of the interface in assets/goban : name -> widths available. Each exists in the language of each page,
+# <name>-<lang>-<width>.jpg, captured with Goban in that language ; its size is read in the file (a dialog is wider in French)
 IMAGES = {
-    "advice":       (1600, 900,  [800, 1600]),
-    "games":        (600,  1139, [600]),
-    "new-game":     (800,  685,  [800]),
-    "graphics":     (1000, 761,  [1000]),
-    "game-card-9x9": (720, 402,  [720]),
-    "review-timeline": (890, 620, [890]),
+    "advice":          [800, 1600],
+    "games":           [600],
+    "new-game":        [800],
+    "graphics":        [1000],
+    "game-card-9x9":   [720],
+    "review-timeline": [890],
 }
+LOCALIZED = set(IMAGES) | {"advice-wide"}   # advice-wide : the analysis among the shots of the banner
 # The shots of the banner, 2.44 : 1, each in 1200 and 2000 px : frames of the visits filmed in Goban (--record-visit), and the analysis
 SHOT_SIZE = (2000, 820)
 SHOT_WIDTHS = [1200, 2000]
@@ -150,16 +152,43 @@ def is_draft(doc, lang):
     return bool(DRAFTS.get("%s.%s" % (doc["stem"], lang)))
 
 
-def img(name, alt, sizes, css, lazy=True, priority=False):
-    width, height, widths = IMAGES[name]
-    srcset = ", ".join("/assets/goban/%s-%d.jpg %dw" % (name, w, w) for w in widths)
+def jpeg_size(path):
+    """Width and height of a JPEG, read in its frame header (a SOF marker ; not DHT, JPG nor DAC)."""
+    with open(path, "rb") as file:
+        data = file.read()
+    index = 2
+    while index + 9 < len(data):
+        if data[index] != 0xFF:
+            index += 1
+            continue
+        marker = data[index + 1]
+        if marker == 0xFF or marker == 0x01 or 0xD0 <= marker <= 0xD8:
+            index += 2 if marker != 0xFF else 1
+            continue
+        if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+            return int.from_bytes(data[index + 7:index + 9], "big"), int.from_bytes(data[index + 5:index + 7], "big")
+        index += 2 + int.from_bytes(data[index + 2:index + 4], "big")
+    sys.exit("No size found in %s" % path)
+
+
+def stem(name, lang):
+    """The file name of an image without its width : the interface in the language of the page."""
+    return "%s-%s" % (name, lang) if name in LOCALIZED else name
+
+
+def img(name, alt, sizes, css, lang, lazy=True, priority=False):
+    widths = IMAGES[name]
+    base = stem(name, lang)
+    width, height = jpeg_size(os.path.join(ROOT, "assets", "goban", "%s-%d.jpg" % (base, widths[-1])))
+    srcset = ", ".join("/assets/goban/%s-%d.jpg %dw" % (base, w, w) for w in widths)
     attrs = ' loading="lazy" decoding="async"' if lazy else (' fetchpriority="high"' if priority else "")
     return ('<img class="%s" src="/assets/goban/%s-%d.jpg" srcset="%s" sizes="%s" width="%d" height="%d" alt="%s"%s>'
-            % (css, name, widths[-1], srcset, sizes, width, height, e(alt), attrs))
+            % (css, base, widths[-1], srcset, sizes, width, height, e(alt), attrs))
 
 
-def shot_img(name, alt, caption, current):
+def shot_img(name, alt, caption, current, lang):
     """One shot of the reel. Only the first is loaded with the page ; site.js loads the others one step ahead (data-src)."""
+    name = stem(name, lang)
     srcset = ", ".join("/assets/goban/%s-%d.jpg %dw" % (name, w, w) for w in SHOT_WIDTHS)
     src = "/assets/goban/%s-%d.jpg" % (name, SHOT_WIDTHS[-1])
     sizes = "(min-width: 1280px) 1200px, (max-width: 600px) calc((100vw - 32px) * 1.525), calc(100vw - 32px)"
@@ -177,7 +206,7 @@ def reel(lang):
     t = T[lang]["home"]
     r = t["reel"]
     names = REEL_SHOTS
-    imgs = "".join(shot_img(n, t["shots"][n]["alt"], t["shots"][n]["caption"], i == 0) for i, n in enumerate(names))
+    imgs = "".join(shot_img(n, t["shots"][n]["alt"], t["shots"][n]["caption"], i == 0, lang) for i, n in enumerate(names))
     toggle = ('<button type="button" class="reel-button" data-reel-toggle aria-label="%s" data-label-pause="%s" data-label-play="%s">%s%s</button>'
               % (e(r["pause"]), e(r["pause"]), e(r["play"]), CONTROLS["pause"], CONTROLS["play"]))
     controls = ('<span class="reel-controls" data-reel-controls hidden><span class="reel-count" data-reel-count>1 / %d</span>'
@@ -329,7 +358,7 @@ def home(lang):
             '<div class="split split-more"><div class="split-text"><ul class="plain-list">%s</ul></div>'
             '<figure class="split-figure split-figure-dialog">%s<figcaption>%s</figcaption></figure></div></section>'
             % (e(p["title"]), cards, "".join("<li>%s</li>" % e(item) for item in p["items"]),
-               img("new-game", p["figAlt"], "(min-width: 960px) 460px, calc(100vw - 32px)", "shot shot-dialog"), e(p["figCaption"])))
+               img("new-game", p["figAlt"], "(min-width: 960px) 460px, calc(100vw - 32px)", "shot shot-dialog", lang), e(p["figCaption"])))
 
     a = t["analysis"]
     fair = ('<div class="note-box">%s<p>%s</p></div>' % (icon("check"), e(a["fairPlay"]))) if cfg["showFairPlay"] else ""
@@ -337,20 +366,19 @@ def home(lang):
                 '<div class="split-text"><h2 id="analysis-title">%s</h2><ul class="plain-list">%s</ul>%s</div>'
                 '<figure class="split-figure split-figure-large">%s<figcaption>%s</figcaption></figure></div></section>'
                 % (e(a["title"]), "".join("<li>%s</li>" % e(item) for item in a["items"]), fair,
-                   img("advice", a["figAlt"], "(min-width: 1280px) 720px, calc(100vw - 32px)", "shot"), e(a["figCaption"])))
+                   img("advice", a["figAlt"], "(min-width: 1280px) 720px, calc(100vw - 32px)", "shot", lang), e(a["figCaption"])))
 
     g = t["games"]
     items = '<h2 id="games-title">%s</h2><ul class="plain-list">%s</ul>' % (e(g["title"]), "".join("<li>%s</li>" % e(item) for item in g["items"]))
-    note = '<p class="games-note">%s</p>' % e(g["uiNote"]) if g["uiNote"] else ""
     def thumb(key, name, sizes, css="shot shot-dialog"):
-        return '<figure class="games-shot games-shot-%s">%s<figcaption>%s</figcaption></figure>' % (key, img(name, g["shots"][key]["alt"], sizes, css), e(g["shots"][key]["caption"]))
+        return '<figure class="games-shot games-shot-%s">%s<figcaption>%s</figcaption></figure>' % (key, img(name, g["shots"][key]["alt"], sizes, css, lang), e(g["shots"][key]["caption"]))
     # The Play panel on the left ; the text at the top on the right, two small captures under it
     games = ('<section class="section wrap split split-games split-top" id="games" aria-labelledby="games-title">'
              '<figure class="split-figure split-figure-panel">%s<figcaption>%s</figcaption></figure>'
-             '<div class="split-text">%s<div class="games-shots">%s%s</div>%s</div></section>'
-             % (img("games", g["figAlt"], "(min-width: 960px) 340px, calc(100vw - 32px)", "shot shot-panel"), e(g["figCaption"]), items,
+             '<div class="split-text">%s<div class="games-shots">%s%s</div></div></section>'
+             % (img("games", g["figAlt"], "(min-width: 960px) 340px, calc(100vw - 32px)", "shot shot-panel", lang), e(g["figCaption"]), items,
                 thumb("card", "game-card-9x9", "(min-width: 960px) 360px, calc(100vw - 32px)"),
-                thumb("timeline", "review-timeline", "(min-width: 960px) 360px, calc(100vw - 32px)"), note))
+                thumb("timeline", "review-timeline", "(min-width: 960px) 360px, calc(100vw - 32px)")))
 
     r = t["room"]
     grid = "".join('<figure><img class="room-img" src="/assets/goban/%s-1200.jpg" width="1200" height="492" alt="%s" loading="lazy" decoding="async">'
@@ -377,7 +405,7 @@ def home(lang):
     image = ('<section class="band" id="picture" aria-labelledby="picture-title"><div class="wrap split split-image">'
              '<figure class="split-figure">%s<figcaption>%s</figcaption></figure>'
              '<div class="split-text"><h2 id="picture-title">%s</h2><ul class="plain-list">%s</ul></div></div></section>'
-             % (img("graphics", i["figAlt"], "(min-width: 960px) 560px, calc(100vw - 32px)", "shot shot-dialog"), e(i["figCaption"]),
+             % (img("graphics", i["figAlt"], "(min-width: 960px) 560px, calc(100vw - 32px)", "shot shot-dialog", lang), e(i["figCaption"]),
                 e(i["title"]), "".join("<li>%s</li>" % e(item) for item in i["items"])))
 
     d = t["download"]

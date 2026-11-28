@@ -43,7 +43,7 @@ Génère en plus les polices du site, à relancer quand les textes changent : de
 | `content/goban/` | textes de Goban recopiés d'Ease, en Markdown (`eula.en.md`, `privacy.en.md`, `release-notes.en.md`) et en texte (`notices.en.txt`), avec leurs traductions (`eula.fr.md`, `eula.ja.md`…) |
 | `tools/` | `sync_goban.py`, `build.py`, `md.py` (rendu Markdown et notices), `fonts.py` (polices), `serve.py` (aperçu local), `grain.py` (grain du papier) |
 | `assets/site/` | `site.css`, `site.js` (choix de langue, bannière, vidéo de la visite), `favicon.svg`, `grain.png` (grain du papier), `fonts.css` et `fonts/` (polices générées, leurs licences OFL et `NOTICE.txt`) |
-| `assets/goban/` | images de Goban : les douze plans de la bannière (2,44:1, en 1200 et 2000 px), l'analyse, les fenêtres Nouvelle partie et Graphismes, le panneau des parties, la vidéo de la visite (MP4 de 20 s, sans son) et son image, l'image de partage 1200×630 |
+| `assets/goban/` | images de Goban : les douze plans de la bannière (2,44:1, en 1200 et 2000 px), l'analyse, les fenêtres Nouvelle partie et Graphismes, le panneau des parties, la fiche d'une partie et la timeline de revue, chaque capture de l'interface dans les trois langues (`<nom>-<langue>-<largeur>.jpg`), la vidéo de la visite (MP4 de 20 s, sans son) et son image, l'image de partage 1200×630 |
 | `index.html` | choix de la langue (redirection selon le navigateur ou le dernier choix) |
 | `fr/`, `en/`, `ja/` | page de Goban et informations légales (`legal/`) dans chaque langue |
 | `goban/eula/`, `goban/privacy/`, `goban/notices/`, `goban/release-notes/` | textes de Goban en anglais, la version originale ; leurs traductions dans `goban/<texte>/fr/` et `goban/<texte>/ja/` (pas de traduction des licences tierces) |
@@ -70,5 +70,4 @@ Ces adresses sont permanentes : le jeu et les fiches des boutiques renvoient à 
 
 - Logotype : la police Segoe UI n'existe que sous Windows ; ailleurs le mot « itamago. » s'affiche dans une police de repli.
 - Traductions japonaises à faire relire par un locuteur natif.
-- Captures de l'interface (analyse, nouvelle partie, graphismes, parties) en anglais sur les trois pages : à refaire en français et en japonais, le jeu étant traduit.
 - Ancien contenu (articles, cours de mathématiques, pages `post/`, `mathematiques/`, `kung-fu/`, `politique/`, `mockup/`) : toujours en ligne à ses adresses, plus relié depuis l'accueil, en attente d'une décision.

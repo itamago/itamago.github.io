@@ -64,8 +64,7 @@
       "shots": {
         "card": {"alt": "The card of a 9×9 game against KataGo 5 kyu: a preview of the board, the state, the date, the players, the size, the rules, the komi, the handicap and the 62 moves", "caption": "The card of a game, on hover."},
         "timeline": {"alt": "The review of a game: KataGo’s curve, the key moments in vermilion, and the tooltip of move 10 with the score lead, the winning probability and the board", "caption": "The review: KataGo’s curve and a key moment."}
-      },
-      "uiNote": ""
+      }
     },
     "room": {
       "title": "The room",

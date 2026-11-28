@@ -47,25 +47,24 @@
       ],
       "items": ["Gobans 19×19, 13×13 et 9×9.", "Règles japonaises, chinoises, coréennes, AGA, néo-zélandaises ou Tromp-Taylor ; komi ; handicap de 2 à 9 pierres.", "En fin de partie, KataGo propose les pierres mortes ; le joueur corrige d’un clic.", "La fenêtre Règles du go explique le jeu, la fin de partie et le décompte."],
       "figAlt": "La fenêtre de nouvelle partie : l’adversaire, la taille du goban, le niveau, la couleur, les règles, le komi et le handicap",
-      "figCaption": "La fenêtre de nouvelle partie. Interface en anglais."
+      "figCaption": "La fenêtre de nouvelle partie."
     },
     "analysis": {
       "title": "Analyse",
       "items": ["Les meilleurs coups de KataGo sur le goban, chacun avec sa probabilité de gain ; la suite au survol.", "Les zones d’influence et le score estimé.", "La revue coup par coup, avec la courbe de KataGo et les moments clés.", "L’analyse de la partie entière, enregistrée avec elle.", "Reprendre contre KataGo depuis n’importe quelle position."],
       "fairPlay": "L’analyse est réservée aux parties hors ligne. Pendant une partie sur Online-Go.com, que vous la jouiez ou que vous la regardiez, KataGo ne donne aucun conseil, comme le demandent les règles d’OGS. Une fois la partie terminée, elle peut être analysée.",
       "figAlt": "L’onglet Conseils : la balance des chances, les cinq meilleurs coups et leur probabilité de gain ; sur le goban, les coups proposés et les zones d’influence",
-      "figCaption": "Onglet Conseils : meilleurs coups et zones d’influence au 8ᵉ coup. Interface en anglais."
+      "figCaption": "Onglet Conseils : meilleurs coups et zones d’influence au 8ᵉ coup."
     },
     "games": {
       "title": "Les parties",
       "items": ["Chaque partie est enregistrée au format SGF, coup après coup, dans Documents\\Goban\\Games.", "Au survol, la fiche de la partie : les joueurs, la taille du goban, les règles, le komi, le handicap, le nombre de coups, et l’aperçu de la position.", "La liste se filtre (KataGo, en ligne, importées) et se cherche par joueur ou par date.", "Un fichier SGF s’importe en le glissant sur la fenêtre.", "Les parties regardées sur Online-Go.com se téléchargent ; KataGo les analyse une fois terminées."],
       "figAlt": "Le panneau Jouer : nouvelle partie, coups de la partie ouverte, liste des parties avec leur aperçu",
-      "figCaption": "Le panneau Jouer. Interface en anglais.",
+      "figCaption": "Le panneau Jouer.",
       "shots": {
         "card": {"alt": "La fiche d’une partie de 9×9 contre KataGo 5 kyu : l’aperçu du goban, l’état, la date, les joueurs, la taille, les règles, le komi, le handicap et les 62 coups", "caption": "La fiche d’une partie, au survol."},
         "timeline": {"alt": "La revue d’une partie : la courbe de KataGo, les moments clés en vermillon, et l’infobulle du 10ᵉ coup avec l’écart de score, la probabilité de gain et le goban", "caption": "La revue : la courbe de KataGo et un moment clé."}
-      },
-      "uiNote": "Interface en anglais."
+      }
     },
     "room": {
       "title": "La salle",
@@ -86,7 +85,7 @@
       "title": "Image et son",
       "items": ["Trois réglages, Léger, Équilibré et Magnifique. Au premier lancement, Goban mesure l’ordinateur et choisit le sien.", "Profondeur de champ : désactivée, pendant la visite, ou toujours.", "Ombres douces du soleil, de la lune et des lampes.", "Le goban et les pierres sont les mêmes à tous les réglages.", "Cinq sons de pierre ; deux musiques, coupées par défaut."],
       "figAlt": "La fenêtre Graphismes : les trois réglages, la cadence et la profondeur de champ",
-      "figCaption": "La fenêtre Graphismes. Interface en anglais."
+      "figCaption": "La fenêtre Graphismes."
     },
     "download": {
       "title": "Télécharger Goban",
