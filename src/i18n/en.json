@@ -74,7 +74,6 @@
       "title": "The room",
       "text": "Games are played in a Japanese tea room in 3D, open onto a garden.",
       "items": ["Four seasons, one after another or one held.", "A day of 6, 12 or 24 minutes, from dawn to night.", "At night, the ceiling lamp, the andon and the lanterns are lit.", "Snow in winter, drizzle in autumn.", "Free camera around the board or across the room."],
-      "grid": ["Spring, 9:30 am", "Summer, 1 pm", "Autumn, 4:50 pm", "Winter, 10:30 am", "Summer night, 10 pm", "Autumn drizzle, 3 pm"],
       "more": "Other details change with the season and the time of day; they are not described here."
     },
     "visit": {

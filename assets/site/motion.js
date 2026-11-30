@@ -9,7 +9,7 @@
 
   var GROUPS = [
     ["main section h2, .room-intro > p, .split-text > p, .card, .plain-list li, .faq details, .download-card, .facts-list li, .room-more, .reel-bar, .games-shot figcaption, .note-box", "will-reveal"],
-    ["main .shot, .room-img, .visit-video, .reel-frame", "will-reveal-image"],
+    ["main .shot, .visit-video, .reel-frame", "will-reveal-image"],
     ["main .seal-medium", "will-stamp"]
   ];
   var observer = new IntersectionObserver(function (entries) {

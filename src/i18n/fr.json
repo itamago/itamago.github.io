@@ -74,7 +74,6 @@
       "title": "La salle",
       "text": "Les parties se jouent dans une salle de thé japonaise en 3D, ouverte sur un jardin.",
       "items": ["Quatre saisons, qui se suivent ou restent fixes.", "Une journée de 6, 12 ou 24 minutes, de l’aube à la nuit.", "La nuit, le plafonnier, l’andon et les lanternes s’allument.", "Neige en hiver, bruine en automne.", "Caméra libre autour du goban ou dans la salle."],
-      "grid": ["Printemps, 9 h 30", "Été, 13 h", "Automne, 16 h 50", "Hiver, 10 h 30", "Nuit d’été, 22 h", "Bruine d’automne, 15 h"],
       "more": "D’autres détails changent avec la saison et l’heure ; ils ne sont pas décrits ici."
     },
     "visit": {
