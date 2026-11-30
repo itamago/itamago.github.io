@@ -36,6 +36,10 @@
       "spring-tea": { "caption": "The tea bowl by the board · spring, 9:30 am", "alt": "A bowl of green tea on the tatami beside the board" },
       "advice-wide": { "caption": "KataGo’s analysis: best moves and areas of influence", "alt": "The Advice tab: KataGo’s best moves on the board with their winning probability, and the areas of influence" }
     },
+    "board3d": {
+      "label": "Goban in 3D",
+      "alt": "A kaya goban drawn in 3D, on which a game is replayed stone after stone"
+    },
     "factsLabel": "In short",
     "facts": ["Free, no in-app purchases", "No ads", "No data sent to the publisher", "KataGo runs on your computer", "In English, French and Japanese"],
     "play": {

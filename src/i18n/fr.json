@@ -36,6 +36,10 @@
       "spring-tea": { "caption": "Le bol de thé près du goban · printemps, 9 h 30", "alt": "Un bol de thé vert posé sur le tatami près du goban" },
       "advice-wide": { "caption": "L’analyse de KataGo : meilleurs coups et zones d’influence", "alt": "L’onglet Conseils : les meilleurs coups de KataGo sur le goban, avec leur probabilité de gain, et les zones d’influence" }
     },
+    "board3d": {
+      "label": "Goban en 3D",
+      "alt": "Un goban en bois de kaya, dessiné en 3D, sur lequel une partie se rejoue pierre après pierre"
+    },
     "factsLabel": "En bref",
     "facts": ["Gratuit, sans achat intégré", "Sans publicité", "Aucune donnée envoyée à l’éditeur", "KataGo s’exécute sur votre ordinateur", "En anglais, français et japonais"],
     "play": {

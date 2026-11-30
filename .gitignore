@@ -1,3 +1,4 @@
-# Local tooling of Claude Code and Python : never published by GitHub Pages
+# Local tooling of Claude Code and Python, and the previews of build.py --preview : never published by GitHub Pages
 .claude/
 __pycache__/
+_preview/

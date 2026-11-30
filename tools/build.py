@@ -2,6 +2,7 @@
 
     py -3 tools/sync_goban.py     # first, when the texts of Goban changed in Ease
     py -3 tools/build.py          # add --fonts to cut the web fonts again (fontTools ; see tools/fonts.py), --ease <path> if Ease is elsewhere
+                                  # --preview : the prototype with motion and the goban in 3D too, in _preview/modern/<lang>/ (local only)
 
 Reads src/site.json (settings), src/i18n/<lang>.json (all the words of the site) and content/goban/* (the texts of
 Goban). Writes index.html (language choice), 404.html, sitemap.xml, robots.txt, <lang>/index.html (Goban),
@@ -82,6 +83,7 @@ VIDEO_VISIT = ("visit-autumn-1440", 1440, 590)   # MP4 and its poster in assets/
 written     = []
 pages_html  = []      # (path, html) of every page written, for the web fonts
 WITH_FONTS  = "--fonts" in sys.argv
+WITH_PREVIEW = "--preview" in sys.argv   # The prototype « modern » in _preview/modern/<lang>/, never published (.gitignore)
 EASE_ROOT   = sys.argv[sys.argv.index("--ease") + 1] if "--ease" in sys.argv else os.environ.get("EASE_ROOT", os.path.join(os.path.dirname(ROOT), "ease"))
 
 
@@ -241,7 +243,7 @@ def rich(entry, lang, contact=None):
 # ----------------------------------------------------------------------------------------------------------------------
 # Layout
 
-def head(lang, title, description, path, alternates, noindex=False, chooser=False):
+def head(lang, title, description, path, alternates, noindex=False, chooser=False, modern=False):
     base = SITE["baseUrl"]
     out = ['<!doctype html>',
            '<html lang="%s"%s>' % (lang, ' data-lang-chooser' if chooser else ""),
@@ -273,8 +275,13 @@ def head(lang, title, description, path, alternates, noindex=False, chooser=Fals
     if WITH_FONTS or os.path.isfile(fonts.CSS_OUT):
         out.append('<link rel="stylesheet" href="%s">' % asset("/assets/site/fonts.css"))
     out += ['<link rel="stylesheet" href="%s">' % asset("/assets/site/site.css"),
-            '<script src="%s" defer></script>' % asset("/assets/site/site.js"),
-            '</head>']
+            '<script src="%s" defer></script>' % asset("/assets/site/site.js")]
+    if modern:
+        out += ['<link rel="stylesheet" href="%s">' % asset("/assets/site/motion.css"),
+                '<script src="%s" defer></script>' % asset("/assets/site/motion.js"),
+                '<script src="%s" defer></script>' % asset("/assets/site/goban3d-model.js"),
+                '<script src="%s" defer></script>' % asset("/assets/site/goban3d.js")]
+    out.append('</head>')
     return "\n".join(out)
 
 
@@ -321,9 +328,9 @@ def footer(lang, on_home):
                e(t["contact"]), e(SITE["contact"]), e(SITE["contact"]), SITE["year"], e(SITE["publisher"]), e(t["trademarks"])))
 
 
-def page(lang, title, description, path, alternates, targets, main, on_home=False, noindex=False):
+def page(lang, title, description, path, alternates, targets, main, on_home=False, noindex=False, modern=False):
     t = T[lang]
-    return "\n".join([head(lang, title, description, path, alternates, noindex),
+    return "\n".join([head(lang, title, description, path, alternates, noindex, modern=modern),
                       '<body>',
                       '<a class="skip-link" href="#content">%s</a>' % e(t["skip"]),
                       header(lang, targets, on_home),
@@ -335,18 +342,34 @@ def page(lang, title, description, path, alternates, targets, main, on_home=Fals
 # ----------------------------------------------------------------------------------------------------------------------
 # Pages
 
-def home(lang):
-    """The page of Goban in one language."""
+def home(lang, modern=False, path=None, noindex=False):
+    """The page of Goban in one language. modern : the prototype, the goban in 3D beside the title and the banner of shots
+    in the room ; path : where it is written, for a preview."""
     t   = T[lang]["home"]
     cfg = SITE["goban"]
     seal = '<span class="seal seal-hero" aria-hidden="true">碁</span>'
     cta = ('<a class="button button-primary" href="%s">%s</a>' % (e(cfg["steamUrl"]), e(t["ctaSteam"])) if cfg["steamUrl"]
            else '<a class="button button-primary" href="#download">%s</a>' % e(t["ctaDownload"]))
-    hero = ('<section class="hero wrap" aria-labelledby="title">'
-            '<div class="hero-row"><div class="hero-name">%s<div><h1 id="title">Goban</h1><p class="hero-sub">%s</p></div></div>'
-            '<div class="hero-side"><p class="hero-lead">%s</p><div class="hero-actions">%s<a class="link-quiet" href="#play">%s</a></div>'
-            '<p class="hero-meta">%s</p></div></div>%s</section>'
-            % (seal, e(t["sub"]), e(t["lead"]), cta, e(t["ctaMore"]), e(t["meta"]), reel(lang)))
+    if modern:
+        b = t["board3d"]
+        # The images of the model (tools/goban_model.py) : the kaya, its larger version on a large canvas, the occlusion
+        textures = " ".join('%s="%s"' % (name, asset("/assets/goban/%s" % file)) for name, file in
+                            [("data-kaya", "goban3d-kaya-1024.jpg"), ("data-kaya-large", "goban3d-kaya-2048.jpg"),
+                             ("data-ao", "goban3d-ao.jpg")])
+        board = ('<figure class="board3d" aria-label="%s"><canvas data-goban3d %s role="img" aria-label="%s"></canvas>'
+                 '<img class="board3d-still" src="/assets/goban/spring-room-1200.jpg" width="1200" height="492" alt="%s"></figure>'
+                 % (e(b["label"]), textures, e(b["alt"]), e(t["shots"]["spring-room"]["alt"])))
+        hero = ('<section class="hero wrap" aria-labelledby="title"><div class="hero-stage"><div class="hero-copy">'
+                '<div class="hero-name">%s<div><h1 id="title">Goban</h1><p class="hero-sub">%s</p></div></div>'
+                '<p class="hero-lead">%s</p><div class="hero-actions">%s<a class="link-quiet" href="#play">%s</a></div>'
+                '<p class="hero-meta">%s</p></div>%s</div></section>'
+                % (seal, e(t["sub"]), e(t["lead"]), cta, e(t["ctaMore"]), e(t["meta"]), board))
+    else:
+        hero = ('<section class="hero wrap" aria-labelledby="title">'
+                '<div class="hero-row"><div class="hero-name">%s<div><h1 id="title">Goban</h1><p class="hero-sub">%s</p></div></div>'
+                '<div class="hero-side"><p class="hero-lead">%s</p><div class="hero-actions">%s<a class="link-quiet" href="#play">%s</a></div>'
+                '<p class="hero-meta">%s</p></div></div>%s</section>'
+                % (seal, e(t["sub"]), e(t["lead"]), cta, e(t["ctaMore"]), e(t["meta"]), reel(lang)))
 
     facts = ('<section class="facts" aria-label="%s"><ul class="wrap facts-list">%s</ul></section>'
              % (e(t["factsLabel"]), "".join("<li>%s%s</li>" % (icon(name), e(text)) for name, text in zip(["tag", "ban", "shield", "chip", "globe"], t["facts"]))))
@@ -386,8 +409,9 @@ def home(lang):
                    for name, caption in zip(ROOM_GRID, r["grid"]))
     room = ('<section class="band" id="room" aria-labelledby="room-title"><div class="wrap"><h2 id="room-title">%s</h2>'
             '<div class="room-intro"><p>%s</p><ul class="plain-list">%s</ul></div>'
-            '<div class="room-grid">%s</div><p class="room-more">%s</p></div></section>'
-            % (e(r["title"]), e(r["text"]), "".join("<li>%s</li>" % e(item) for item in r["items"]), grid, e(r["more"])))
+            '%s<p class="room-more">%s</p></div></section>'
+            % (e(r["title"]), e(r["text"]), "".join("<li>%s</li>" % e(item) for item in r["items"]),
+               reel(lang) if modern else '<div class="room-grid">%s</div>' % grid, e(r["more"])))
 
     v = t["visit"]
     name, width, height = VIDEO_VISIT
@@ -437,8 +461,8 @@ def home(lang):
 
     alternates = {l: "/%s/" % l for l in LANGS}
     alternates["x-default"] = "/"
-    return page(lang, t["title"], t["description"], "/%s/" % lang, alternates, {l: "/%s/" % l for l in LANGS},
-                hero + facts + play + analysis + games + room + visit + image + download + faq, on_home=True)
+    return page(lang, t["title"], t["description"], "/%s/" % lang, alternates, {l: (path or "/%s/") % l for l in LANGS},
+                hero + facts + play + analysis + games + room + visit + image + download + faq, on_home=True, noindex=noindex, modern=modern)
 
 
 def legal(lang):
@@ -585,6 +609,15 @@ def write_site():
                 print("Removed : goban/%s/%s/index.html (no translation left)" % (doc["slug"], lang))
     write("sitemap.xml", sitemap(public))
     write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE["baseUrl"])
+    if WITH_PREVIEW:
+        # The prototype, to compare it with the page in the local preview : never published (.gitignore), never indexed
+        for lang in LANGS:
+            write("_preview/modern/%s/index.html" % lang, home(lang, modern=True, path="/_preview/modern/%s/", noindex=True))
+
+
+def published_pages():
+    """The pages written, but the previews : the fonts are cut to what GitHub Pages publishes."""
+    return [(path, text) for path, text in pages_html if not path.startswith("_preview/")]
 
 
 def main():
@@ -594,13 +627,13 @@ def main():
     if WITH_FONTS:
         # The fonts cut to the characters of the pages, then the pages written again with the version of the new fonts.css
         print("Web fonts from " + EASE_ROOT)
-        fonts.generate(pages_html, EASE_ROOT)
+        fonts.generate(published_pages(), EASE_ROOT)
         write_site()
     print("%d files written :" % len(written))
     for path in written:
         print("  " + path)
     if not WITH_FONTS:
-        gaps = fonts.missing(pages_html)
+        gaps = fonts.missing(published_pages())
         for role, codepoints in gaps.items():
             print("Warning : the %s web fonts miss %d characters (%s) : run build.py --fonts"
                   % (role, len(codepoints), "".join(chr(cp) for cp in codepoints[:20])))
