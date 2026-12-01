@@ -1,4 +1,5 @@
-"""Builds the static site of itamago and Goban into the root of this repository, which GitHub Pages serves.
+"""Builds the static site of itamago and Goban into the root of this repository ; tools/publish.py gathers from it what
+GitHub Pages publishes.
 
     py -3 tools/sync_goban.py     # first, when the texts of Goban changed in Ease
     py -3 tools/build.py          # add --fonts to cut the web fonts again (fontTools ; see tools/fonts.py), --ease <path> if Ease is elsewhere
@@ -560,7 +561,7 @@ def sitemap(paths):
 # ----------------------------------------------------------------------------------------------------------------------
 
 def check_sources():
-    """Every text file of the repository, since GitHub Pages serves them all (.nojekyll) : the old pages, the sources, the tools."""
+    """Every text file of the repository, since the repository is public on GitHub : the old pages, the sources, the tools."""
     for base, folders, files in os.walk(ROOT):
         folders[:] = [name for name in folders if name not in (".git", ".claude", "__pycache__")]
         for name in files:

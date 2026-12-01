@@ -1,8 +1,8 @@
 # itamago.com
 
-Site du studio itamago et de son jeu Goban, publié depuis la racine de la branche `master` de ce dépôt par GitHub Pages. Le domaine personnalisé est défini dans `CNAME`.
+Site du studio itamago et de son jeu Goban, publié par GitHub Pages à chaque push sur `master` : le workflow `.github/workflows/pages.yml` publie seulement ce que `tools/publish.py` rassemble, les pages et les fichiers qu'elles utilisent. Le domaine personnalisé est réglé dans Settings → Pages du dépôt ; `CNAME` le rappelle.
 
-Tout ce qui est poussé sur `master` est en ligne : travailler sur une branche, vérifier l'aperçu, puis fusionner.
+Tout ce qui est poussé sur `master` est en ligne : travailler sur une branche, vérifier l'aperçu, puis fusionner. Le dépôt, lui, est public en entier sur GitHub, historique compris.
 
 ## Aperçu local
 
@@ -34,6 +34,22 @@ py -3 tools/build.py --fonts
 
 Génère en plus les polices du site, à relancer quand les textes changent : des sous-ensembles de Noto Sans JP (400, 500) et de Shippori Mincho (600), lus dans `ease\projects\Goban\assets\fonts`, réduits aux caractères des pages. Chaque police est découpée en trois fichiers (latin, quelques caractères japonais présents sur toutes les pages, reste du japonais) : une page française ou anglaise ne télécharge pas le japonais. Demande `fontTools` et `brotli` (`py -3 -m pip install --user fonttools brotli`).
 
+## Publication
+
+```powershell
+py -3 tools/publish.py
+```
+
+Rassemble dans `_site/` ce que GitHub Pages publie, comme le fait le workflow à chaque push sur `master`. Le point de départ : les pages qu'écrit `build.py`, et les anciennes pages tant que `LEGACY` vaut `True` dans `publish.py`. Ensuite, chaque fichier qu'une page nomme (liens, images et leur `srcset`, styles, scripts, vidéo, attributs `data-*` lus par les scripts), puis ce que ces fichiers nomment à leur tour, et les licences des polices. Un fichier qu'aucune page ne nomme n'est pas publié : `src/`, `tools/`, ce README, `content/goban/drafts.json`, `.gitignore`. Seuls les fichiers suivis par git sont pris. Si une page du site nomme un fichier absent, la publication s'arrête.
+
+```powershell
+py -3 tools/serve.py 4174 _site
+```
+
+Sert `_site/` en local : exactement le site publié, sur <http://127.0.0.1:4174/>.
+
+Le workflow demande, une fois, de régler Settings → Pages → Source sur « GitHub Actions ». Avec la source « Deploy from a branch », GitHub Pages servirait de nouveau tous les fichiers de `master`.
+
 ## Organisation
 
 | Chemin | Contenu |
@@ -41,7 +57,8 @@ Génère en plus les polices du site, à relancer quand les textes changent : de
 | `src/site.json` | réglages : adresse du site, contact, liens Steam et Microsoft Store, version, taille, langues du jeu, encadré de fair-play |
 | `src/i18n/fr.json`, `en.json`, `ja.json` | tous les textes du site, un fichier par langue |
 | `content/goban/` | textes de Goban recopiés d'Ease, en Markdown (`eula.en.md`, `privacy.en.md`, `release-notes.en.md`) et en texte (`notices.en.txt`), avec leurs traductions (`eula.fr.md`, `eula.ja.md`…) |
-| `tools/` | `sync_goban.py`, `build.py`, `md.py` (rendu Markdown et notices), `fonts.py` (polices), `serve.py` (aperçu local), `grain.py` (grain du papier) |
+| `tools/` | `sync_goban.py`, `build.py`, `md.py` (rendu Markdown et notices), `fonts.py` (polices), `publish.py` (fichiers publiés), `serve.py` (aperçu local), `grain.py` (grain du papier), `goban_model.py` (goban en 3D) |
+| `.github/workflows/pages.yml` | publication sur GitHub Pages à chaque push sur `master` |
 | `assets/site/` | `site.css`, `site.js` (choix de langue, bannière, vidéo de la visite), `favicon.svg`, `grain.png` (grain du papier), `fonts.css` et `fonts/` (polices générées, leurs licences OFL et `NOTICE.txt`) |
 | `assets/goban/` | images de Goban : les douze plans de la bannière (2,44:1, en 1200 et 2000 px), l'analyse, les fenêtres Nouvelle partie et Graphismes, le panneau des parties, la fiche d'une partie et la timeline de revue, chaque capture de l'interface dans les trois langues (`<nom>-<langue>-<largeur>.jpg`), la vidéo de la visite (MP4 de 20 s, sans son) et son image, l'image de partage 1200×630 |
 | `index.html` | choix de la langue (redirection selon le navigateur ou le dernier choix) |
@@ -54,7 +71,7 @@ Ces adresses sont permanentes : le jeu et les fiches des boutiques renvoient à 
 ## Règles
 
 - Textes factuels : le nom de la chose, puis ce qu'elle fait. Pas de slogan.
-- Une seule adresse publiée : `contact@itamago.com`, le contact de `src/site.json`. `build.py` refuse toute autre adresse en `@itamago.com`, dans n'importe quel fichier du dépôt (GitHub Pages les sert tous). `sync_goban.py` remplace par le contact celle que donnerait un texte d'Ease, et le signale.
+- Une seule adresse publiée : `contact@itamago.com`, le contact de `src/site.json`. `build.py` refuse toute autre adresse en `@itamago.com`, dans n'importe quel fichier du dépôt (le dépôt est public). `sync_goban.py` remplace par le contact celle que donnerait un texte d'Ease, et le signale.
 - Couleurs du style Washi de Goban ; le vermillon est réservé au sceau 碁, au point du logotype, au bouton Télécharger de l'en-tête et aux états.
 - En-tête : toujours à l'écran, il garde le bouton Télécharger à toutes les largeurs. Sur un téléphone, les liens de la page disparaissent, puis le mot « itamago. » (l'œuf reste).
 - Papier : un grain de points d'encre presque transparents sur le fond et les grandes surfaces (`grain.png`, écrit par `tools/grain.py`). Il fait varier chaque fond de 1,4 niveau sur 255 en moyenne, et de la même façon sur tous les fonds : à peine visible à taille réelle.
@@ -71,4 +88,4 @@ Ces adresses sont permanentes : le jeu et les fiches des boutiques renvoient à 
 
 - Logotype : la police Segoe UI n'existe que sous Windows ; ailleurs le mot « itamago. » s'affiche dans une police de repli.
 - Traductions japonaises à faire relire par un locuteur natif.
-- Ancien contenu (articles, cours de mathématiques, pages `post/`, `mathematiques/`, `kung-fu/`, `politique/`, `mockup/`) : toujours en ligne à ses adresses, plus relié depuis l'accueil, en attente d'une décision.
+- Ancien contenu (articles, cours de mathématiques, pages `post/`, `mathematiques/`, `kung-fu/`, `politique/`, `mockup/`) : toujours en ligne à ses adresses, plus relié depuis l'accueil, en attente d'une décision. `LEGACY = False` dans `tools/publish.py` le retire de la publication.
