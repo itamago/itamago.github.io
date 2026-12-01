@@ -254,7 +254,7 @@ figcaption { margin-top: 12px; font-size: 12px; line-height: 1.6; color: var(--i
 @media (max-width: 600px) { .faq summary { font-size: 15px; } .faq details p { font-size: 14px; } }
 
 /* Footer */
-.site-footer { background: var(--bars); border-top: 1px solid var(--rule); font-size: 14px; }
+.site-footer { position: relative; background: var(--bars); border-top: 1px solid var(--rule); font-size: 14px; }
 .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px 48px; padding-block: 56px 28px; }
 .footer-brand { flex: 1 1 280px; min-width: 0; }
 .footer-brand p { margin-top: 14px; max-width: 320px; color: var(--ink-soft); line-height: 1.7; }
@@ -265,6 +265,8 @@ figcaption { margin-top: 12px; font-size: 12px; line-height: 1.6; color: var(--i
 .footer-title:not(:lang(ja)) { text-transform: uppercase; letter-spacing: 0.14em; }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding-block: 20px 36px; border-top: 1px solid var(--border); font-size: 12px; line-height: 1.7; color: var(--ink-soft); }
 .footer-bottom .trademarks { max-width: 760px; }
+/* The commit online (tools/publish.py), in the corner of the footer : barely darker than the bars */
+.site-commit { position: absolute; right: 10px; bottom: 8px; font-size: 10px; line-height: 1; letter-spacing: 0.04em; color: var(--border); }
 
 /* Legal pages */
 .page { padding-block: 48px 96px; }

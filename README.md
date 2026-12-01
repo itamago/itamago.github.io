@@ -40,7 +40,9 @@ Génère en plus les polices du site, à relancer quand les textes changent : de
 py -3 tools/publish.py
 ```
 
-Rassemble dans `_site/` ce que GitHub Pages publie, comme le fait le workflow à chaque push sur `master`. Le point de départ : les pages qu'écrit `build.py`, et les anciennes pages tant que `LEGACY` vaut `True` dans `publish.py`. Ensuite, chaque fichier qu'une page nomme (liens, images et leur `srcset`, styles, scripts, vidéo, attributs `data-*` lus par les scripts), puis ce que ces fichiers nomment à leur tour, et les licences des polices. Un fichier qu'aucune page ne nomme n'est pas publié : `src/`, `tools/`, ce README, `content/goban/drafts.json`, `.gitignore`. Seuls les fichiers suivis par git sont pris. Si une page du site nomme un fichier absent, la publication s'arrête.
+Rassemble dans `_site/` ce que GitHub Pages publie, comme le fait le workflow à chaque push sur `master`. Le point de départ : les pages qu'écrit `build.py`, rien d'autre ; l'ancien contenu sans lien avec Goban (articles, cours de mathématiques, pages `post/`, `about/`, `mathematiques/`, `kung-fu/`, `politique/`, `mockup/`) n'est plus publié depuis le 1er décembre 2026 (`LEGACY = False` dans `publish.py`). Ensuite, chaque fichier qu'une page nomme (liens, images et leur `srcset`, styles, scripts, vidéo, attributs `data-*` lus par les scripts), puis ce que ces fichiers nomment à leur tour, et les licences des polices. Un fichier qu'aucune page ne nomme n'est pas publié : `src/`, `tools/`, ce README, `content/goban/drafts.json`, `.gitignore`. Seuls les fichiers suivis par git sont pris. Si une page du site nomme un fichier absent, la publication s'arrête.
+
+Dans les copies, `publish.py` écrit le commit publié (ses 7 premiers caractères) en bas à droite du pied de page, presque de la couleur du fond : il dit quelle version est en ligne. En local, c'est le commit extrait, suivi d'un `+` si des fichiers suivis ont changé depuis. Dans les pages du dépôt, l'emplacement reste vide.
 
 ```powershell
 py -3 tools/serve.py 4174 _site
@@ -88,4 +90,4 @@ Ces adresses sont permanentes : le jeu et les fiches des boutiques renvoient à 
 
 - Logotype : la police Segoe UI n'existe que sous Windows ; ailleurs le mot « itamago. » s'affiche dans une police de repli.
 - Traductions japonaises à faire relire par un locuteur natif.
-- Ancien contenu (articles, cours de mathématiques, pages `post/`, `mathematiques/`, `kung-fu/`, `politique/`, `mockup/`) : toujours en ligne à ses adresses, plus relié depuis l'accueil, en attente d'une décision. `LEGACY = False` dans `tools/publish.py` le retire de la publication.
+- Ancien contenu (articles, cours de mathématiques, pages `post/`, `mathematiques/`, `kung-fu/`, `politique/`, `mockup/`) : retiré du site, encore dans le dépôt.

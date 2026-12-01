@@ -9,6 +9,10 @@ style). A file that no page names stays out : the sources (src/, content/goban/d
 .gitignore. Only files of the repository are taken (git ls-files) : never a file git ignores.
 
 A page of the site that names a missing file stops the publication ; for the old pages, it is only reported.
+
+The copies of the pages of the site carry the commit published, in the corner of their footer (span.site-commit, empty
+in the repository) : the commit the workflow received, or here the commit checked out, with a + if tracked files were
+changed since.
 """
 import html
 import os
@@ -28,9 +32,9 @@ SITE_FOLDERS = ["fr/", "en/", "ja/", "goban/"]
 # Published with the fonts, which no page names : their licences (OFL) go with them
 WITH_FONTS = ["assets/site/fonts/NOTICE.txt", "assets/site/fonts/NotoSansJP-OFL.txt", "assets/site/fonts/ShipporiMincho-OFL.txt"]
 
-# The old pages (blog, courses of mathematics, the mockup of 2026) : still online at their addresses, no longer linked from
-# the site. False takes them out of the publication.
-LEGACY = True
+# The old pages (blog, courses of mathematics, the mockup of 2026), with nothing to do with Goban : out of the publication
+# since 2026-12-01. True would put them back online at their addresses.
+LEGACY = False
 LEGACY_PAGES = ["index.xml"]
 LEGACY_FOLDERS = ["about/", "categories/", "kung-fu/", "mathematiques/", "mockup/", "page/", "politique/", "post/", "tags/"]
 
@@ -42,9 +46,23 @@ JS_PATH = re.compile(r"""["'](/[A-Za-z0-9_./-]+\.[A-Za-z0-9]{2,5})(?:\?[^"']*)?[
 NAMING = {"href", "src", "srcset", "poster", "data-src", "data-srcset", "data-kaya", "data-kaya-large", "data-ao"}
 
 
+COMMIT_MARK = re.compile(r'(<span class="site-commit"[^>]*>)(</span>)')
+
+
+def git(*args):
+    return subprocess.run(["git", "-C", ROOT] + list(args), capture_output=True, check=True).stdout
+
+
 def tracked():
-    out = subprocess.run(["git", "-C", ROOT, "ls-files", "-z"], capture_output=True, check=True).stdout
-    return set(name.decode("utf-8") for name in out.split(b"\0") if name)
+    return set(name.decode("utf-8") for name in git("ls-files", "-z").split(b"\0") if name)
+
+
+def commit():
+    """The commit published, in short."""
+    if os.environ.get("GITHUB_SHA"):
+        return os.environ["GITHUB_SHA"][:7]
+    changed = git("status", "--porcelain", "--untracked-files=no").strip()
+    return git("rev-parse", "--short=7", "HEAD").decode().strip() + ("+" if changed else "")
 
 
 def candidates(name, value):
@@ -143,12 +161,20 @@ def main():
 
     if os.path.isdir(out):
         shutil.rmtree(out)
-    size = 0
+    size, stamp, stamped = 0, commit(), 0
     for name in sorted(published):
         target = os.path.join(out, name)
         os.makedirs(os.path.dirname(target), exist_ok=True)
-        shutil.copyfile(os.path.join(ROOT, name), target)
+        if name in site and name.endswith(".html"):
+            with open(os.path.join(ROOT, name), encoding="utf-8", newline="") as file:
+                text, n = COMMIT_MARK.subn(r"\g<1>%s\g<2>" % stamp, file.read())
+            with open(target, "w", encoding="utf-8", newline="") as file:
+                file.write(text)
+            stamped += n
+        else:
+            shutil.copyfile(os.path.join(ROOT, name), target)
         size += os.path.getsize(target)
+    print("Commit %s written in the footer of %d pages" % (stamp, stamped))
 
     left = sorted(files - published)
     print("%d files published into %s (%.1f MB), %d of the site%s"

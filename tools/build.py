@@ -322,7 +322,9 @@ def footer(lang, on_home):
             '<div class="footer-brand"><a class="brand brand-small" href="/%s/">%s<span class="wordmark">itamago<span class="dot">.</span></span></a><p>%s</p></div>'
             '%s%s'
             '<div class="footer-col"><p class="footer-title">%s</p><a href="mailto:%s">%s</a></div>'
-            '</div><div class="wrap footer-bottom"><span>© %d itamago · %s</span><span class="trademarks">%s</span></div></footer>'
+            '</div><div class="wrap footer-bottom"><span>© %d itamago · %s</span><span class="trademarks">%s</span></div>'
+            # The commit online, written by tools/publish.py : empty in the pages of the repository
+            '<span class="site-commit" aria-hidden="true" translate="no"></span></footer>'
             % (lang, EGG, e(t["tagline"]), column(t["goban"], goban), column(t["legal"], legal),
                e(t["contact"]), e(SITE["contact"]), e(SITE["contact"]), SITE["year"], e(SITE["publisher"]), e(t["trademarks"])))
 
