@@ -1,0 +1,36 @@
+# Publishes the site on GitHub Pages at each push to master : only what tools/publish.py gathers into _site/, the pages
+# and the files they use ; never the sources, the tools or the README. Needs Settings > Pages > Source : GitHub Actions.
+name: Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One publication at a time ; the one under way finishes
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Gather the site
+        run: python3 tools/publish.py _site
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5

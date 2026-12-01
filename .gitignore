@@ -2,3 +2,5 @@
 .claude/
 __pycache__/
 _preview/
+# The published site, gathered by tools/publish.py
+_site/
