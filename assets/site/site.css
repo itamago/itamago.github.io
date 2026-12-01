@@ -11,6 +11,7 @@
   --ink-soft: #5C564D;
   --ink-quiet: #6F685E;
   --accent: #B23A26;
+  --accent-hover: #9A3120;
   --on-accent: #FFF8F2;
   --primary: #2A2622;
   --sans: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Meiryo", system-ui, sans-serif;
@@ -72,14 +73,16 @@ p { margin: 0; }
 .main-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; margin-left: auto; font-size: 14px; }
 .main-nav a { text-decoration: none; padding-block: 8px; }
 .main-nav a:hover { text-decoration: underline; }
-.main-nav .nav-download { padding: 8px 16px; border: 1px solid var(--border); border-radius: 6px; }
-.main-nav .nav-download:hover { background: var(--bars); text-decoration: none; }
+/* The download button : the vermilion and the paper of the seal, and on screen at every width */
+.main-nav .nav-download { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 6px; background: var(--accent); color: var(--on-accent); font-weight: 500; line-height: 1.2; white-space: nowrap; }
+.main-nav .nav-download:hover { background: var(--accent-hover); color: var(--on-accent); text-decoration: none; }
 .lang-switch { display: flex; gap: 2px; padding: 3px; border-radius: 8px; background: var(--bars); font-size: 13px; }
 .lang-switch a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 11px; border-radius: 6px; color: var(--ink-soft); text-decoration: none; }
 .lang-switch a:hover { color: var(--ink); background: var(--hollow); }
 .lang-switch a[aria-current] { background: var(--ink); color: var(--surface); }
 .lang-short { display: none; }
-/* Narrower : one line, so that the header kept on screen stays low ; the links within the page give way, then the download button */
+/* Narrower : one line, so that the header kept on screen stays low ; the links within the page give way, then the wordmark beside the egg.
+   The download button stays : 22 px of egg, 142 of languages, at most 111 of button, 12 + 12 of gaps, 16 + 16 of margins = 331 px */
 @media (max-width: 900px) {
   .header-row { flex-wrap: nowrap; gap: 16px; }
   .main-nav a:not(.nav-download) { display: none; }
@@ -87,11 +90,16 @@ p { margin: 0; }
   .lang-short { display: inline; }
 }
 @media (max-width: 600px) {
-  .header-row { padding-block: 12px; justify-content: space-between; }
-  .main-nav { display: none; }
+  .header-row { padding-block: 12px; gap: 12px; }
   .lang-switch a { min-height: 36px; padding: 0 10px; }
   .brand .egg { width: 22px; height: 27px; }
   .brand .wordmark { font-size: 23px; }
+}
+@media (max-width: 440px) { .brand .wordmark { display: none; } }
+@media (max-width: 350px) {
+  .header-row { gap: 10px; }
+  .main-nav .nav-download { padding: 0 12px; }
+  .lang-switch a { padding: 0 8px; }
 }
 
 /* Hero */
