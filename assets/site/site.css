@@ -56,7 +56,7 @@ p { margin: 0; }
 .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); }
 .brand .egg { width: 27px; height: 33px; color: var(--ink); filter: var(--shadow-label-filter); }
 .wordmark { font-family: var(--logo); font-weight: 750; font-size: 27px; letter-spacing: -0.048em; line-height: 1; text-shadow: var(--shadow-label); }
-.wordmark .dot { color: var(--accent); }
+.wordmark .dot { color: var(--accent); line-height: inherit; letter-spacing: inherit; }   /* Not those of :lang(ja), which would make the header taller in Japanese */
 .brand-small .egg { width: 22px; height: 27px; }
 .brand-small .wordmark { font-size: 22px; }
 /* The seal casts the soft shadow of the title beside it (--title : its size), its kanji none : the shadows lie under the stamp */
@@ -77,12 +77,13 @@ p { margin: 0; }
 .main-nav .nav-download { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 6px; background: var(--accent); color: var(--on-accent); font-weight: 500; line-height: 1.2; white-space: nowrap; }
 .main-nav .nav-download:hover { background: var(--accent-hover); color: var(--on-accent); text-decoration: none; }
 .lang-switch { display: flex; gap: 2px; padding: 3px; border-radius: 8px; background: var(--bars); font-size: 13px; }
-.lang-switch a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 11px; border-radius: 6px; color: var(--ink-soft); text-decoration: none; }
+.lang-switch a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 11px; border-radius: 6px; color: var(--ink-soft); text-decoration: none; white-space: nowrap; }
 .lang-switch a:hover { color: var(--ink); background: var(--hollow); }
 .lang-switch a[aria-current] { background: var(--ink); color: var(--surface); }
 .lang-short { display: none; }
 /* Narrower : one line, so that the header kept on screen stays low ; the links within the page give way, then the wordmark beside the egg.
-   The download button stays : 22 px of egg, 142 of languages, at most 111 of button, 12 + 12 of gaps, 16 + 16 of margins = 331 px */
+   The download button stays : 22 px of egg, 142 of languages, at most 111 of button, 12 + 12 of gaps, 16 + 16 of margins = 331 px ;
+   the wordmark adds 96 px. Each width leaves room for the scrollbar of a computer (17 px), which the media queries count in. */
 @media (max-width: 900px) {
   .header-row { flex-wrap: nowrap; gap: 16px; }
   .main-nav a:not(.nav-download) { display: none; }
@@ -95,7 +96,7 @@ p { margin: 0; }
   .brand .egg { width: 22px; height: 27px; }
   .brand .wordmark { font-size: 23px; }
 }
-@media (max-width: 440px) { .brand .wordmark { display: none; } }
+@media (max-width: 460px) { .brand .wordmark { display: none; } }
 @media (max-width: 350px) {
   .header-row { gap: 10px; }
   .main-nav .nav-download { padding: 0 12px; }
