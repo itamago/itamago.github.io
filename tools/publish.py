@@ -12,6 +12,7 @@ A page of the site that names a missing file stops the publication ; for the old
 """
 import html
 import os
+import posixpath
 import re
 import shutil
 import subprocess
@@ -56,7 +57,9 @@ def candidates(name, value):
 
 def resolve(base, ref, files):
     """The file of the repository an address names, from the file base ; None for another site or an anchor. Raises
-    KeyError for an address of this site that names no file."""
+    KeyError for an address of this site that names no file. The paths are the ones of the web, the same on Windows and
+    on the Linux of the workflow : a backslash is no separator."""
+    ref = ref.replace("\\/", "/")     # A slash escaped in a string of a script : '<script src="\/js\/vendor\/jquery.js">'
     if not ref or ref.startswith(("#", "mailto:", "tel:", "data:", "javascript:", "about:")):
         return None
     url = urlsplit(ref)
@@ -67,8 +70,8 @@ def resolve(base, ref, files):
     if not path:
         return None
     if not path.startswith("/"):
-        path = "/" + os.path.join(os.path.dirname(base), path).replace("\\", "/")
-    path = os.path.normpath(path.lstrip("/") or ".").replace("\\", "/")
+        path = "/" + posixpath.join(posixpath.dirname(base), path)
+    path = posixpath.normpath(path.lstrip("/") or ".")
     for name in (path, path + "/index.html") if path != "." else ("index.html",):
         if name in files:
             return name
