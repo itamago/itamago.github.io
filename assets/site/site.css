@@ -185,7 +185,6 @@ figcaption { margin-top: 12px; font-size: 12px; line-height: 1.6; color: var(--i
 .split-more { margin-top: 56px; }
 .split-figure-dialog { flex: 0 1 460px; }
 .split-figure-panel { flex: 0 1 340px; }
-.split-analysis .split-text { flex-basis: 320px; }
 .split-figure-large { flex: 2 1 600px; }
 @media (max-width: 860px) { .split-games .split-text, .split-image .split-text { order: -1; } }
 @media (max-width: 600px) { .split-more { margin-top: 32px; } .split-figure-panel { max-width: 340px; } }

@@ -17,8 +17,6 @@ import json
 import os
 import re
 import sys
-from pathlib import Path
-from string import Template
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fonts  # noqa: E402
@@ -347,26 +345,52 @@ def page(lang, title, description, path, alternates, targets, main, on_home=Fals
 # ----------------------------------------------------------------------------------------------------------------------
 # Pages
 
-def previews(lang):
-    p = T[lang]["preview"]
-    tabs = []
-    for key, label in [("salle", "roomTab"), ("partie", "reviewTab"), ("lecture", "analysisTab")]:
-        state = 'aria-selected="true" tabindex="0"' if key == "salle" else 'aria-selected="false" tabindex="-1"'
-        tabs.append('<button id="preview-%s" type="button" role="tab" data-preview="%s" aria-controls="scene" %s>%s</button>'
-                    % (key, key, state, e(p[label])))
-    copy = p["scene"]
-    template = Template((Path(ROOT) / "src/inline-previews.html").read_text(encoding="utf-8"))
-    scene = template.substitute({key: e(value) for key, value in p.items() if isinstance(value, str)},
-                                messages=e(json.dumps(copy, ensure_ascii=False)), light=e(copy["light"]), room=e(copy["room"]))
-    fair = ""
-    if SITE["goban"]["showFairPlay"]:
-        fair = '<div class="preview-note" hidden><div class="note-box">%s<p>%s</p></div></div>' % (
-            icon("check"), e(T[lang]["home"]["analysis"]["fairPlay"]))
-    return ('<section class="band" id="analysis" aria-labelledby="analysis-title"><div class="wrap showcase">'
-            '<div class="preview-head"><h2 id="analysis-title">%s</h2>'
-            '<div class="preview-tabs" role="tablist" aria-labelledby="analysis-title" hidden>%s'
-            '<span class="tab-line" aria-hidden="true"></span></div></div>%s%s</div></section>'
-            % (e(p["label"]), "".join(tabs), scene, fair))
+def analysis(lang):
+    """The Analysis section : what KataGo shows, the rule of Online-Go.com, then three previews of the game (inline-previews.js)
+    in one frame : a game reviewed move by move, KataGo's advice on its last move compared with the board alone, the tea room
+    by day and by night. Without JavaScript : the advice and its caption ; the tabs and the controls stay hidden."""
+    a = T[lang]["home"]["analysis"]
+    p = a["preview"]
+    fair = ('<div class="note-box">%s<p>%s</p></div>' % (icon("check"), e(a["fairPlay"]))) if SITE["goban"]["showFairPlay"] else ""
+    tabs = "".join('<button type="button" role="tab" id="preview-tab-%s" data-view="%s" aria-controls="preview-panel" aria-selected="%s" tabindex="%d">%s</button>'
+                   % (key, key, "true" if i == 0 else "false", 0 if i == 0 else -1, e(p[label]))
+                   for i, (key, label) in enumerate([("review", "reviewTab"), ("advice", "adviceTab"), ("room", "roomTab")]))
+    # The scenes : 2000 x 1130, cropped from Goban by tools/capture_scenes.py ; on a phone the frame is narrower than they are
+    sizes = "(max-width: 600px) calc((100vw - 32px) * 1.87), (min-width: 1200px) 1120px, calc(100vw - 80px)"
+    def sources(name):
+        for width in (1200, 2000):
+            if not os.path.isfile(os.path.join(ROOT, "assets", "goban", "scenes", "%s-%d.webp" % (name, width))):
+                sys.exit("Missing scene : assets/goban/scenes/%s-%d.webp (tools/capture_scenes.py)" % (name, width))
+        return "/assets/goban/scenes/%s-1200.webp 1200w, /assets/goban/scenes/%s-2000.webp 2000w" % (name, name)
+    def scene(name, alt, extra=""):
+        return ('<img src="/assets/goban/scenes/%s-2000.webp" srcset="%s" sizes="%s" width="2000" height="1130" alt="%s" loading="lazy" decoding="async"%s>'
+                % (name, sources(name), sizes, e(alt), extra))
+    # Every scene the script may show, named in the page : publish.py takes the files a page names
+    scenes = " ".join('data-scene-%s-srcset="%s"' % (name, sources(name))
+                      for name in ["m13", "m14", "m15", "m16", "board", "advice", "influence", "day", "night"])
+    seam = ('<div class="preview-seam" hidden><span class="preview-handle" aria-hidden="true"><svg viewBox="0 0 32 18" aria-hidden="true" focusable="false">'
+            '<path d="M9 4 4 9l5 5M23 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
+            '<path d="M14 5v8m4-8v8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>'
+            '<input type="range" min="0" max="100" value="50" step="1" aria-label="%s"></div>' % e(p["compare"]))
+    stage = ('<div class="preview-stage" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab-review">'
+             '<div class="preview-picture">%s%s%s<button type="button" class="preview-stone" hidden></button></div>'
+             '<div class="preview-labels" aria-hidden="true" hidden><span></span><span></span></div></div>'
+             % (scene("advice", p["moves"]), scene("board", "", ' class="preview-layer" hidden'), seam))
+    caption = ('<span class="preview-caption" aria-live="polite"><span class="preview-title">%s</span><span class="preview-detail">%s</span></span>'
+               % (e(p["moves"]), e(p["movesDetail"])))
+    controls = ('<span class="preview-controls" hidden>'
+                '<button type="button" class="reel-button" data-preview-previous aria-label="%s">%s</button>'
+                '<button type="button" class="preview-button" data-preview-next><span></span>%s</button>'
+                '<button type="button" class="preview-button" data-preview-variant></button></span>'
+                % (e(p["previous"]), CONTROLS["prev"], CONTROLS["next"]))
+    copy = {key: value for key, value in p.items() if isinstance(value, str)}
+    return ('<section class="band" id="analysis" aria-labelledby="analysis-title"><div class="wrap">'
+            '<h2 id="analysis-title">%s</h2><div class="analysis-intro"><ul class="plain-list">%s</ul>%s</div>'
+            '<figure class="preview" aria-label="%s" data-preview data-copy="%s" %s>'
+            '<div class="preview-tabs" role="tablist" aria-label="%s" hidden>%s</div>%s'
+            '<figcaption class="preview-bar">%s%s</figcaption></figure></div></section>'
+            % (e(a["title"]), "".join("<li>%s</li>" % e(item) for item in a["items"]), fair,
+               e(p["label"]), e(json.dumps(copy, ensure_ascii=False)), scenes, e(p["label"]), tabs, stage, caption, controls))
 
 
 def home(lang):
@@ -471,7 +495,7 @@ def home(lang):
     alternates = {l: "/%s/" % l for l in LANGS}
     alternates["x-default"] = "/"
     return page(lang, t["title"], t["description"], "/%s/" % lang, alternates, {l: "/%s/" % l for l in LANGS},
-                hero + facts + play + previews(lang) + games + room + visit + image + download + faq, on_home=True)
+                hero + facts + play + analysis(lang) + games + room + visit + image + download + faq, on_home=True)
 
 
 def legal(lang):

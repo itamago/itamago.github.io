@@ -1,264 +1,72 @@
-.showcase {
-  #scene {
-    position: relative;
-    aspect-ratio: 2392 / 1460;
-    isolation: isolate;
-    overflow: hidden;
-  }
-  .stage,.picture,.picture img,#tour {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-  .picture img,#tour {
-    object-fit: cover;
-    object-position: center;
-  }
-  .picture {
-    overflow: hidden;
-    touch-action: pan-y;
-  }
-  .picture img {
-    pointer-events: none;
-  }
-  #seam {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-  #seam::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: var(--split,50%);
-    width: 2px;
-    background: #fff8ed;
-    box-shadow: 0 0 3px #24170d;
-  }
-  .handle {
-    position: absolute;
-    left: clamp(23px,var(--split,50%),calc(100% - 23px));
-    top: 50%;
-    transform: translate(-50%,-50%);
-    display: grid;
-    place-items: center;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    background: var(--paper);
-    color: var(--ink);
-    box-shadow: 0 2px 10px #22190f66;
-    font: 600 24px/1 "Segoe UI",sans-serif;
-  }
-  #compare {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    pointer-events: none;
-  }
-  #seam:focus-within .handle {
-    outline: 3px solid var(--accent);
-    outline-offset: 2px;
-  }
-  #stone {
-    position: absolute;
-    transform: translate(-50%,-50%);
-    width: clamp(23px,2.5%,54px);
-    aspect-ratio: 1;
-    border: 2px solid #fff9ec;
-    border-radius: 50%;
-    background: #b23a263b;
-    box-shadow: 0 0 0 2px #8e3024,0 1px 9px #24170dbb;
-  }
-  #scene .scene-overlay,.image-labels {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-  .scene-title {
-    position: absolute;
-    top: var(--gutter);
-    left: var(--gutter);
-    max-width: calc(100% - 2*var(--gutter));
-    border-radius: 5px;
-    padding: 11px 16px;
-  }
-  .scene-title h3 {
-    font-size: clamp(22px,2.6vw,48px);
-    line-height: 1.15;
-  }
-  .scene-title p {
-    margin-bottom: 3px;
-  }
-  .controls {
-    position: absolute;
-    right: var(--gutter);
-    bottom: var(--gutter);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    pointer-events: auto;
-  }
-  #room-controls,#read-controls,#visit-controls {
-    top: var(--gutter);
-    bottom: auto;
-  }
-  .controls button,.controls a,.door-arrow,.handle {
-    box-shadow: var(--overlay-shadow),inset 0 1px 0 #ffffff36;
-  }
-  button:disabled {
-    opacity: .7;
-    cursor: default;
-  }
-  .image-labels {
-    inset: auto var(--gutter) var(--gutter);
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .image-labels span {
-    border-radius: 4px;
-    padding: 5px 12px;
-    font-size: 14px;
-  }
-}
+/* The Analysis section : its list and the rule of Online-Go.com, then the previews of the game (inline-previews.js).
+   The frame and its bar under it are those of the banner of the room (.reel-frame, .reel-bar) ; the tabs those of the languages. */
 
-.showcase [hidden] {
-  display: none !important;
-}
+.analysis-intro { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px 64px; margin-bottom: 48px; }
+.analysis-intro > .plain-list { flex: 1 1 440px; min-width: 0; }
+.analysis-intro > .note-box { flex: 1 1 340px; min-width: 0; margin-top: 0; }
 
-.showcase button {
-  font: inherit;
-  cursor: pointer;
-}
+/* Tabs : the look of the choice of the language */
+.preview-tabs { display: inline-flex; gap: 2px; margin-bottom: 14px; padding: 3px; border-radius: 8px; background: var(--bars); font-size: 14px; }
+.preview-tabs[hidden] { display: none; }
+.preview-tabs button { min-height: 38px; padding: 0 16px; border: 0; border-radius: 6px; background: none; color: var(--ink-soft); font: inherit; white-space: nowrap; cursor: pointer; }
+.preview-tabs button:hover { color: var(--ink); background: var(--hollow); }
+.preview-tabs button[aria-selected="true"] { background: var(--ink); color: var(--surface); }
+.preview-tabs button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
-.showcase .handle {
-  width: 62px;
-  height: 40px;
-  border-radius: 20px;
-  left: clamp(32px,var(--split,50%),calc(100% - 32px));
-  background: linear-gradient(180deg,#fffefb,#efe8db);
-  border-color: #f8f2e7;
-  box-shadow: inset 0 -2px 2px #79604425,0 0 0 1px #33271f60,var(--overlay-shadow);
-}
+/* The frame : the scenes of Goban, 2000 x 1130, covering it */
+.preview-stage { position: relative; aspect-ratio: 2000 / 1130; border-radius: 14px; overflow: hidden; background: var(--rule); box-shadow: var(--shadow-plate); }
+.preview-picture { position: absolute; inset: 0; }
+.preview-picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; user-select: none; }
+.preview-picture img[hidden] { display: none; }
+.preview-layer { clip-path: inset(0 50% 0 0); }
+.preview-picture.is-comparing { cursor: ew-resize; touch-action: pan-y; }
 
-.showcase .handle svg {
-  width: 44px;
-  height: 24px;
-}
+/* Two scenes compared : the left one over the right one, as far as the seam */
+.preview-seam { position: absolute; inset: 0; pointer-events: none; }
+.preview-seam[hidden] { display: none; }
+.preview-seam::before { content: ""; position: absolute; top: 0; bottom: 0; left: var(--split, 50%); width: 2px; margin-left: -1px; background: var(--surface); box-shadow: 0 0 3px rgba(36, 33, 29, 0.45); }
+.preview-handle { position: absolute; top: 50%; left: clamp(28px, var(--split, 50%), calc(100% - 28px)); display: grid; place-items: center; width: 54px; height: 36px;
+                  border-radius: 18px; background: rgba(247, 244, 238, 0.94); color: var(--ink); box-shadow: var(--shadow-label); transform: translate(-50%, -50%); }
+.preview-handle svg { width: 32px; height: 18px; }
+.preview-seam input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.preview-seam:has(input:focus-visible) .preview-handle { outline: 2px solid var(--ink); outline-offset: 3px; }
+.preview-labels { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; justify-content: space-between; gap: 12px; pointer-events: none; }
+.preview-labels[hidden] { display: none; }
+.preview-labels span { padding: 3px 10px; border-radius: 6px; background: rgba(247, 244, 238, 0.92); color: var(--ink); font-size: 13px; line-height: 1.6; }
 
-.showcase .handle .grip {
-  stroke: #807567;
-  stroke-width: 1.35;
-}
+/* The next move : a stone of its colour, half seen, ringed in vermilion ; a click plays it */
+@keyframes preview-ring { from { box-shadow: 0 0 0 0 rgba(178, 58, 38, 0.5); } to { box-shadow: 0 0 0 12px rgba(178, 58, 38, 0); } }
+.preview-stone { position: absolute; width: 32px; height: 32px; padding: 0; border: 2px solid var(--accent); border-radius: 50%; transform: translate(-50%, -50%);
+                 background: rgba(255, 253, 249, 0.6); cursor: pointer; animation: preview-ring 1.8s ease-out infinite; }
+.preview-stone[data-colour="black"] { background: rgba(36, 33, 29, 0.62); }
+.preview-stone:hover { animation: none; background-color: rgba(255, 253, 249, 0.85); }
+.preview-stone[data-colour="black"]:hover { background-color: rgba(36, 33, 29, 0.8); }
+.preview-stone:focus-visible { outline: 2px solid var(--surface); outline-offset: 2px; }
+.preview-stone[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .preview-stone { animation: none; } }
 
-.showcase .sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
+/* Under the frame : what it shows, the controls of the view */
+.preview-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin-top: 14px; font-size: 14px; color: var(--ink); }
+.preview-caption { display: grid; gap: 1px; min-width: 0; }
+.preview-title { font-weight: 500; }
+.preview-detail { font-size: 13px; color: var(--ink-soft); }
+.preview-controls { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.preview-controls[hidden], .preview-controls [hidden] { display: none; }
+.preview-button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 16px; border: 1px solid var(--border); border-radius: 6px;
+                  background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+.preview-button:hover { background: var(--hollow); }
+.preview-button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.preview-button svg { width: 18px; height: 18px; }
+.preview-button[data-preview-variant] { padding-inline: 16px; }
+.preview-controls .reel-button:disabled { opacity: 0.4; cursor: default; }
+.preview-controls .reel-button:disabled:hover { background: var(--surface); }
 
-#analysis .showcase {
-  --overlay-shadow: 0 2px 6px #21170d61, 0 7px 20px #21170d55;
+@media (max-width: 600px) {
+  .analysis-intro { margin-bottom: 32px; }
+  .preview-tabs { display: flex; }
+  .preview-tabs button { flex: 1 1 0; min-height: 40px; padding: 0 6px; font-size: 13px; }
+  .preview-stage { aspect-ratio: 19 / 20; border-radius: 10px; }
+  .preview-labels { left: 10px; right: 10px; bottom: 10px; }
+  .preview-labels span { font-size: 12px; padding: 2px 8px; }
+  .preview-bar { font-size: 13px; }
 }
-#analysis .preview-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px 30px;
-  margin-bottom: 20px;
-}
-#analysis .preview-head h2 { margin: 0; }
-.preview-tabs {
-  position: relative;
-  display: flex;
-  padding: 4px;
-  border: 1px solid var(--rule);
-  border-radius: 9px;
-  gap: 2px;
-  background: var(--bars);
-}
-.showcase .preview-tabs button {
-  position: relative;
-  min-height: 42px;
-  border: 0;
-  border-radius: 5px;
-  padding: 6px 14px;
-  color: var(--ink-soft);
-  background: transparent;
-  white-space: nowrap;
-  font-size: 15px;
-  font-weight: 500;
-}
-.showcase .preview-tabs button:hover { color: var(--ink); }
-.showcase .preview-tabs [aria-selected="true"] { background: var(--surface); color: var(--ink); }
-.preview-tabs .tab-line {
-  position: absolute;
-  bottom: 4px;
-  left: 0;
-  height: 2px;
-  width: 0;
-  border-radius: 2px;
-  background: var(--accent);
-  transition: transform 230ms cubic-bezier(.22,.74,.18,1), width 230ms ease;
-  pointer-events: none;
-}
-#analysis #scene {
-  --gutter: clamp(12px, 2.3vw, 26px);
-  border-radius: 12px;
-  aspect-ratio: 1.77;
-  background: #d7bc8d;
-  box-shadow: var(--shadow-plate);
-}
-#analysis .eyebrow {
-  font: 500 11px/1.4 var(--sans);
-  letter-spacing: .1em;
-  text-transform: uppercase;
-}
-#analysis .scene-title, #analysis .image-labels span {
-  color: #fff8ed;
-  background: #201910e8;
-}
-#analysis #layer { clip-path: inset(0 50% 0 0); }
-#analysis .scene-title h3 {
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: clamp(20px, 2.8vw, 38px);
-  text-shadow: var(--shadow-display);
-}
-#analysis .controls :is(a,button) {
-  padding: 9px 13px;
-  border: 1px solid #fff9e963;
-  border-radius: 6px;
-  font: 500 14px/1.4 var(--sans);
-  text-decoration: none;
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: var(--overlay-shadow);
-}
-#analysis .controls .primary { color: var(--surface); background: var(--ink); }
-#analysis .controls :is(a,button):hover:not(:disabled) { box-shadow: 0 0 0 2px #fff9e9aa, var(--overlay-shadow); }
-#analysis .controls button:disabled { opacity: .8; }
-#analysis .showcase :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-#analysis .preview-note .note-box { margin-top: 16px; }
-@media (max-width: 640px) {
-  #analysis .preview-head { gap: 12px; margin-bottom: 14px; }
-  .preview-tabs { width: 100%; }
-  .showcase .preview-tabs button { flex: 1 1 auto; padding: 6px 4px; font-size: 13px; }
-  #analysis #scene { aspect-ratio: .95; }
-  #analysis .scene-title { padding: 7px 10px; }
-  #analysis .eyebrow { font-size: 9px; }
-  .showcase :is(#room-controls,#read-controls,#visit-controls) { top: 79px; left: var(--gutter); right: auto; }
-  #analysis .image-labels span { font-size: 12px; padding: 3px 7px; }
-  #analysis .controls :is(a,button) { font-size: 12px; padding: 8px 10px; }
-}
-@media (prefers-reduced-motion: reduce) { .preview-tabs .tab-line { transition: none; } }

@@ -30,12 +30,6 @@
 .reel-img { transform: scale(1.045); transition: opacity 1.8s ease, transform 9s linear; }
 .reel-img.is-current { transform: scale(1); }
 
-/* Analysis : the capture stays in place while its points are read */
-@media (min-width: 961px) {
-  .split-analysis { align-items: flex-start; }
-  .split-analysis .split-figure { position: sticky; top: 120px; }
-}
-
 /* Cards and buttons : a soft lift under the pointer */
 .card, .button, .store, .moment { transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.2s ease; }
 .card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(36, 33, 29, 0.12); }
