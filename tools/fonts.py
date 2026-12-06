@@ -55,6 +55,12 @@ class TextCollector(HTMLParser):
         self.serif = set()
 
     def handle_starttag(self, tag, attrs):
+        labels = dict(attrs).get("data-copy")
+        if labels is not None:
+            # The previews render these labels after a tab is selected.
+            chars = {ord(char) for value in json.loads(labels).values() for char in value}
+            self.sans |= chars
+            self.serif |= chars
         if tag in self.VOID:
             return
         classes = (dict(attrs).get("class") or "").split()

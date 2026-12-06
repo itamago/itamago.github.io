@@ -17,6 +17,8 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
+from string import Template
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fonts  # noqa: E402
@@ -279,7 +281,9 @@ def head(lang, title, description, path, alternates, noindex=False, chooser=Fals
             '<script src="%s" defer></script>' % asset("/assets/site/motion.js")]
     if board3d:
         out += ['<script src="%s" defer></script>' % asset("/assets/site/goban3d-model.js"),
-                '<script src="%s" defer></script>' % asset("/assets/site/goban3d.js")]
+                '<script src="%s" defer></script>' % asset("/assets/site/goban3d.js"),
+                '<link rel="stylesheet" href="%s">' % asset("/assets/site/inline-previews.css"),
+                '<script src="%s" defer></script>' % asset("/assets/site/inline-previews.js")]
     out.append('</head>')
     return "\n".join(out)
 
@@ -343,6 +347,28 @@ def page(lang, title, description, path, alternates, targets, main, on_home=Fals
 # ----------------------------------------------------------------------------------------------------------------------
 # Pages
 
+def previews(lang):
+    p = T[lang]["preview"]
+    tabs = []
+    for key, label in [("salle", "roomTab"), ("partie", "reviewTab"), ("lecture", "analysisTab")]:
+        state = 'aria-selected="true" tabindex="0"' if key == "salle" else 'aria-selected="false" tabindex="-1"'
+        tabs.append('<button id="preview-%s" type="button" role="tab" data-preview="%s" aria-controls="scene" %s>%s</button>'
+                    % (key, key, state, e(p[label])))
+    copy = p["scene"]
+    template = Template((Path(ROOT) / "src/inline-previews.html").read_text(encoding="utf-8"))
+    scene = template.substitute({key: e(value) for key, value in p.items() if isinstance(value, str)},
+                                messages=e(json.dumps(copy, ensure_ascii=False)), light=e(copy["light"]), room=e(copy["room"]))
+    fair = ""
+    if SITE["goban"]["showFairPlay"]:
+        fair = '<div class="preview-note" hidden><div class="note-box">%s<p>%s</p></div></div>' % (
+            icon("check"), e(T[lang]["home"]["analysis"]["fairPlay"]))
+    return ('<section class="band" id="analysis" aria-labelledby="analysis-title"><div class="wrap showcase">'
+            '<div class="preview-head"><h2 id="analysis-title">%s</h2>'
+            '<div class="preview-tabs" role="tablist" aria-labelledby="analysis-title" hidden>%s'
+            '<span class="tab-line" aria-hidden="true"></span></div></div>%s%s</div></section>'
+            % (e(p["label"]), "".join(tabs), scene, fair))
+
+
 def home(lang):
     """The page of Goban in one language : the goban in 3D beside its title, the banner of shots in the room."""
     t   = T[lang]["home"]
@@ -376,14 +402,6 @@ def home(lang):
             '<figure class="split-figure split-figure-dialog">%s<figcaption>%s</figcaption></figure></div></section>'
             % (e(p["title"]), cards, "".join("<li>%s</li>" % e(item) for item in p["items"]),
                img("new-game", p["figAlt"], "(min-width: 960px) 460px, calc(100vw - 32px)", "shot shot-dialog", lang), e(p["figCaption"])))
-
-    a = t["analysis"]
-    fair = ('<div class="note-box">%s<p>%s</p></div>' % (icon("check"), e(a["fairPlay"]))) if cfg["showFairPlay"] else ""
-    analysis = ('<section class="band" id="analysis" aria-labelledby="analysis-title"><div class="wrap split split-analysis">'
-                '<div class="split-text"><h2 id="analysis-title">%s</h2><ul class="plain-list">%s</ul>%s</div>'
-                '<figure class="split-figure split-figure-large">%s<figcaption>%s</figcaption></figure></div></section>'
-                % (e(a["title"]), "".join("<li>%s</li>" % e(item) for item in a["items"]), fair,
-                   img("advice", a["figAlt"], "(min-width: 1280px) 720px, calc(100vw - 32px)", "shot", lang), e(a["figCaption"])))
 
     g = t["games"]
     items = '<h2 id="games-title">%s</h2><ul class="plain-list">%s</ul>' % (e(g["title"]), "".join("<li>%s</li>" % e(item) for item in g["items"]))
@@ -453,7 +471,7 @@ def home(lang):
     alternates = {l: "/%s/" % l for l in LANGS}
     alternates["x-default"] = "/"
     return page(lang, t["title"], t["description"], "/%s/" % lang, alternates, {l: "/%s/" % l for l in LANGS},
-                hero + facts + play + analysis + games + room + visit + image + download + faq, on_home=True)
+                hero + facts + play + previews(lang) + games + room + visit + image + download + faq, on_home=True)
 
 
 def legal(lang):
