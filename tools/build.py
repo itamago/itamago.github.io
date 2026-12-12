@@ -53,6 +53,18 @@ ICONS = {
     "check":  '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
     "globe":  '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/>',
 }
+# Monochrome shop marks, shared by the pending labels and the live download links.
+STORE_MARKS = {
+    "Steam": ('<path d="M.2 9.8A12 12 0 1 1 .04 13l4.85 2a3.36 3.36 0 0 0 6.7.63l4.64-3.32'
+              'A4.55 4.55 0 1 0 11.7 7.8l-3.28 4.68a3.4 3.4 0 0 0-2.13.63z"/>'
+              '<path d="M13.2 7.78a3.04 3.04 0 1 0 6.08 0a3.04 3.04 0 1 0-6.08 0z'
+              'M13.95 7.78a2.29 2.29 0 1 0 4.58 0a2.29 2.29 0 1 0-4.58 0z"/>'
+              '<path d="M5.93 16.85l1.57.65a1.86 1.86 0 1 0 1.42-3.44l-1.57-.65a2.52 2.52 0 1 1-1.42 3.44z"/>'),
+    "Microsoft Store": ('<path d="M8 5.5V4a4 4 0 0 1 8 0v1.5h5a1.5 1.5 0 0 1 1.5 1.5v14.5A1.5 1.5 0 0 1 21 23H3'
+                        'a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 3 5.5zM9.5 5.5h5V4a2.5 2.5 0 0 0-5 0z'
+                        'M7 9.25h4.5v4.5H7zM12.5 9.25H17v4.5h-4.5zM7 14.75h4.5v4.5H7zM12.5 14.75H17v4.5h-4.5z"/>'),
+}
+
 CONTROLS = {    # Filled icons of the controls of the reel and of the video
     "prev":  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
     "next":  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
@@ -182,19 +194,34 @@ def img(name, alt, sizes, css, lang, lazy=True, priority=False):
     width, height = jpeg_size(os.path.join(ROOT, "assets", "goban", "%s-%d.jpg" % (base, widths[-1])))
     srcset = ", ".join("/assets/goban/%s-%d.jpg %dw" % (base, w, w) for w in widths)
     attrs = ' loading="lazy" decoding="async"' if lazy else (' fetchpriority="high"' if priority else "")
-    return ('<img class="%s" src="/assets/goban/%s-%d.jpg" srcset="%s" sizes="%s" width="%d" height="%d" alt="%s"%s>'
+    image = ('<img class="%s" src="/assets/goban/%s-%d.jpg" srcset="%s" sizes="%s" width="%d" height="%d" alt="%s"%s>'
             % (css, base, widths[-1], srcset, sizes, width, height, e(alt), attrs))
+    full = "/assets/goban/%s-%d.jpg" % (base, widths[-1])
+    return ('<a class="enlarge" href="%s" aria-label="%s · %s">%s'
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>'
+            '<path d="M15 15l6 6M6 10h8M10 6v8"/></svg></a>'
+            % (full, e(T[lang]["home"]["zoom"]["open"]), e(alt), image))
+
+
+def lightbox(t):
+    return ('<dialog class="lightbox" aria-labelledby="zoom-title">'
+            '<div class="zoom-tools"><span id="zoom-title"></span>'
+            '<button type="button" class="zoom-scale" data-fit="%s" data-actual="%s">%s</button>'
+            '<button type="button" class="zoom-close" autofocus>%s</button></div>'
+            '<div class="zoom-view" tabindex="0"><img alt=""></div></dialog>'
+            % (e(t["fit"]), e(t["actual"]), e(t["actual"]), e(t["close"])))
 
 
 def shot_img(name, alt, caption, current, lang):
     """One shot of the reel. Only the first is loaded with the page ; site.js loads the others one step ahead (data-src)."""
+    season = "autumn" if name == "drizzle-basin" else name.split("-")[0]
     name = stem(name, lang)
     srcset = ", ".join("/assets/goban/%s-%d.jpg %dw" % (name, w, w) for w in SHOT_WIDTHS)
     src = "/assets/goban/%s-%d.jpg" % (name, SHOT_WIDTHS[-1])
     sizes = "(min-width: 1280px) 1200px, (max-width: 600px) calc((100vw - 32px) * 1.525), calc(100vw - 32px)"
-    data = ' data-caption="%s"' % e(caption)
+    data = ' data-caption="%s" data-season="%s"' % (e(caption), season)
     if current:
-        return ('<img class="reel-img is-current" src="%s" srcset="%s" sizes="%s" width="%d" height="%d" alt="%s" fetchpriority="high"%s>'
+        return ('<img class="reel-img is-current" src="%s" srcset="%s" sizes="%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async"%s>'
                 % (src, srcset, sizes, SHOT_SIZE[0], SHOT_SIZE[1], e(alt), data))
     return ('<img class="reel-img" data-src="%s" data-srcset="%s" sizes="%s" width="%d" height="%d" alt="%s" aria-hidden="true" decoding="async"%s>'
             % (src, srcset, sizes, SHOT_SIZE[0], SHOT_SIZE[1], e(alt), data))
@@ -206,6 +233,10 @@ def reel(lang):
     t = T[lang]["home"]
     r = t["reel"]
     names = REEL_SHOTS
+    choices = {"spring": "spring-room", "summer": "summer-garden", "autumn": "autumn-light",
+               "winter": "winter-garden", "night": "night-room"}
+    shortcuts = "".join('<button type="button" data-season="%s" data-index="%d">%s</button>'
+                        % (key, names.index(name), e(r["seasons"][key])) for key, name in choices.items())
     imgs = "".join(shot_img(n, t["shots"][n]["alt"], t["shots"][n]["caption"], i == 0, lang) for i, n in enumerate(names))
     toggle = ('<button type="button" class="reel-button" data-reel-toggle aria-label="%s" data-label-pause="%s" data-label-play="%s">%s%s</button>'
               % (e(r["pause"]), e(r["pause"]), e(r["play"]), CONTROLS["pause"], CONTROLS["play"]))
@@ -214,10 +245,10 @@ def reel(lang):
                 '<button type="button" class="reel-button" data-reel-next aria-label="%s">%s</button></span>'
                 % (len(names), e(r["prev"]), CONTROLS["prev"], toggle, e(r["next"]), CONTROLS["next"]))
     progress = '<div class="reel-progress" data-reel-progress aria-hidden="true">%s</div>' % ("<span></span>" * len(names))
-    return ('<figure class="reel" data-reel data-seconds="6" aria-label="%s"><div class="reel-frame">%s</div>'
-            '<figcaption class="reel-bar"><span class="reel-caption" data-reel-caption aria-live="off">%s</span>%s</figcaption>%s'
-            '<p class="reel-note">%s</p></figure>'
-            % (e(r["label"]), imgs, e(t["shots"][names[0]]["caption"]), controls, progress, e(r["note"])))
+    return ('<figure class="reel" data-reel data-seconds="6" id="scenes" aria-label="%s">'
+            '<div class="preview-tabs seasons" role="group" aria-label="%s" hidden>%s</div><div class="reel-frame">%s</div>'
+            '<figcaption class="reel-bar"><span class="reel-caption" data-reel-caption aria-live="off">%s</span>%s</figcaption>%s</figure>'
+            % (e(r["label"]), e(r["scenes"]), shortcuts, imgs, e(t["shots"][names[0]]["caption"]), controls, progress))
 
 
 def rich(entry, lang, contact=None):
@@ -346,7 +377,7 @@ def page(lang, title, description, path, alternates, targets, main, on_home=Fals
 # Pages
 
 def analysis(lang):
-    """The Analysis section : what KataGo shows, the rule of Online-Go.com, then three previews of the game (inline-previews.js)
+    """The Analysis section : three previews of the game (inline-previews.js)
     in one frame : a game reviewed move by move, KataGo's advice on its last move compared with the board alone, the tea room
     by day and by night. Without JavaScript : the advice and its caption ; the tabs and the controls stay hidden."""
     a = T[lang]["home"]["analysis"]
@@ -356,7 +387,7 @@ def analysis(lang):
                    % (key, key, "true" if i == 0 else "false", 0 if i == 0 else -1, e(p[label]))
                    for i, (key, label) in enumerate([("review", "reviewTab"), ("advice", "adviceTab"), ("room", "roomTab")]))
     # The scenes : 2000 x 1130, cropped from Goban by tools/capture_scenes.py ; on a phone the frame is narrower than they are
-    sizes = "(max-width: 600px) calc((100vw - 32px) * 1.87), (min-width: 1200px) 1120px, calc(100vw - 80px)"
+    sizes = "(max-width: 600px) calc((100vw - 32px) * 1.87), (min-width: 1200px) 724px, (min-width: 961px) 60vw, 92vw"
     def sources(name):
         for width in (1200, 2000):
             if not os.path.isfile(os.path.join(ROOT, "assets", "goban", "scenes", "%s-%d.webp" % (name, width))):
@@ -384,13 +415,37 @@ def analysis(lang):
                 '<button type="button" class="preview-button" data-preview-variant></button></span>'
                 % (e(p["previous"]), CONTROLS["prev"], CONTROLS["next"]))
     copy = {key: value for key, value in p.items() if isinstance(value, str)}
-    return ('<section class="band" id="analysis" aria-labelledby="analysis-title"><div class="wrap">'
-            '<h2 id="analysis-title">%s</h2><div class="analysis-intro"><ul class="plain-list">%s</ul>%s</div>'
+    copy.update(zip(["reviewHint", "adviceHint", "roomHint"], a["hints"]))
+    return ('<section class="band" id="analysis" aria-labelledby="analysis-title"><div class="wrap analysis-layout" id="demo">'
+            '<div class="analysis-heading"><h2 id="analysis-title">%s</h2><p class="demo-hint" hidden></p></div>'
             '<figure class="preview" aria-label="%s" data-preview data-copy="%s" %s>'
             '<div class="preview-tabs" role="tablist" aria-label="%s" hidden>%s</div>%s'
-            '<figcaption class="preview-bar">%s%s</figcaption></figure></div></section>'
-            % (e(a["title"]), "".join("<li>%s</li>" % e(item) for item in a["items"]), fair,
-               e(p["label"]), e(json.dumps(copy, ensure_ascii=False)), scenes, e(p["label"]), tabs, stage, caption, controls))
+            '<figcaption class="preview-bar">%s%s</figcaption></figure>'
+            '<div class="analysis-copy">%s%s</div></div></section>'
+            % (e(a["title"]), e(p["label"]), e(json.dumps(copy, ensure_ascii=False)), scenes, e(p["label"]), tabs,
+               stage, caption, controls, "".join("<p>%s</p>" % e(text) for text in a["text"]), fair))
+
+
+def game_gallery(lang):
+    g = T[lang]["home"]["games"]
+    tabs, panels = [], []
+    for i, (key, name) in enumerate([("list", "games"), ("card", "game-card-9x9"), ("timeline", "review-timeline")]):
+        shot = g["shots"].get(key, {"alt": g["figAlt"], "caption": g["figCaption"]})
+        tabs.append('<button type="button" id="games-tab-%s" role="tab" aria-controls="games-%s">%s</button>'
+                    % (key, key, e(g["tabs"][i])))
+        panels.append('<div id="games-%s" class="game-panel" role="tabpanel" aria-labelledby="games-tab-%s">'
+                      '<p>%s</p><figure>%s<figcaption>%s</figcaption></figure></div>'
+                      % (key, key, e(g["descriptions"][i]), img(name, shot["alt"], "(min-width: 960px) 600px, 92vw",
+                                                                "shot shot-dialog", lang), e(shot["caption"])))
+    return ('<section class="section wrap games" id="games" aria-labelledby="games-title">'
+            '<div class="game-intro"><h2 id="games-title">%s</h2><p>%s</p><p>%s</p></div>'
+            '<div class="preview-tabs" role="tablist" aria-labelledby="games-title" hidden>%s</div>%s</section>'
+            % (e(g["title"]), e(g["intro"]), e(g["online"]), "".join(tabs), "".join(panels)))
+
+
+def features(section):
+    rows = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (e(label), e(text)) for label, text in section["features"])
+    return '<dl class="features">%s</dl>' % rows
 
 
 def home(lang):
@@ -398,8 +453,7 @@ def home(lang):
     t   = T[lang]["home"]
     cfg = SITE["goban"]
     seal = '<span class="seal seal-hero" aria-hidden="true">碁</span>'
-    cta = ('<a class="button button-primary" href="%s">%s</a>' % (e(cfg["steamUrl"]), e(t["ctaSteam"])) if cfg["steamUrl"]
-           else '<a class="button button-primary" href="#download">%s</a>' % e(t["ctaDownload"]))
+    cta = '<a class="button button-primary" href="#download">%s</a>' % e(t["ctaDownload"])
     # The goban in 3D : the images of its model (tools/goban_model.py), the kaya, its larger version on a large canvas, the
     # occlusion ; a shot of the room while WebGL 2 or the model is missing
     b = t["board3d"]
@@ -411,65 +465,59 @@ def home(lang):
              % (e(b["label"]), textures, e(b["alt"]), e(t["shots"]["spring-room"]["alt"])))
     hero = ('<section class="hero wrap" aria-labelledby="title"><div class="hero-stage"><div class="hero-copy">'
             '<div class="hero-name">%s<div><h1 id="title">Goban</h1><p class="hero-sub">%s</p></div></div>'
-            '<p class="hero-lead">%s</p><div class="hero-actions">%s<a class="link-quiet" href="#play">%s</a></div>'
-            '<p class="hero-meta">%s</p></div>%s</div></section>'
-            % (seal, e(t["sub"]), e(t["lead"]), cta, e(t["ctaMore"]), e(t["meta"]), board))
+            '<p class="hero-lead">%s</p><p class="hero-meta">%s</p><div class="hero-actions">%s'
+            '<a class="link-quiet" href="#visit"><img src="/assets/goban/spring-room-1200.jpg" width="74" height="48" alt="">%s</a>'
+            '</div></div>%s</div></section>'
+            % (seal, e(t["sub"]), e(t["lead"]), e(t["meta"]), cta, e(t["ctaVisit"]), board))
 
     facts = ('<section class="facts" aria-label="%s"><ul class="wrap facts-list">%s</ul></section>'
-             % (e(t["factsLabel"]), "".join("<li>%s%s</li>" % (icon(name), e(text)) for name, text in zip(["tag", "ban", "shield", "chip", "globe"], t["facts"]))))
+             % (e(t["factsLabel"]), "".join("<li>%s%s</li>" % (icon(name), e(text)) for name, text in zip(["tag", "shield", "chip", "globe"], t["facts"]))))
 
     p = t["play"]
     cards = "".join('<article class="card"><p class="kicker">%s</p><h3>%s</h3><p>%s</p><p class="card-note">%s</p></article>'
                     % (e(c["label"]), e(c["title"]), e(c["text"]), e(c["note"])) for c in p["cards"])
-    play = ('<section class="section wrap" id="play" aria-labelledby="play-title"><h2 id="play-title">%s</h2><div class="cards">%s</div>'
-            '<div class="split split-more"><div class="split-text"><ul class="plain-list">%s</ul></div>'
+    play = ('<section class="section wrap" id="play" aria-labelledby="play-title"><div class="section-heading"><h2 id="play-title">%s</h2>'
+            '<a class="demo-link" href="#demo" hidden>%s</a></div><div class="cards">%s</div>'
+            '<div class="split split-more"><div class="split-text">%s</div>'
             '<figure class="split-figure split-figure-dialog">%s<figcaption>%s</figcaption></figure></div></section>'
-            % (e(p["title"]), cards, "".join("<li>%s</li>" % e(item) for item in p["items"]),
+            % (e(p["title"]), e(t["analysis"]["link"]), cards, features(p),
                img("new-game", p["figAlt"], "(min-width: 960px) 460px, calc(100vw - 32px)", "shot shot-dialog", lang), e(p["figCaption"])))
 
-    g = t["games"]
-    items = '<h2 id="games-title">%s</h2><ul class="plain-list">%s</ul>' % (e(g["title"]), "".join("<li>%s</li>" % e(item) for item in g["items"]))
-    def thumb(key, name, sizes, css="shot shot-dialog"):
-        return '<figure class="games-shot games-shot-%s">%s<figcaption>%s</figcaption></figure>' % (key, img(name, g["shots"][key]["alt"], sizes, css, lang), e(g["shots"][key]["caption"]))
-    # The Play panel on the left ; the text at the top on the right, two small captures under it
-    games = ('<section class="section wrap split split-games split-top" id="games" aria-labelledby="games-title">'
-             '<figure class="split-figure split-figure-panel">%s<figcaption>%s</figcaption></figure>'
-             '<div class="split-text">%s<div class="games-shots">%s%s</div></div></section>'
-             % (img("games", g["figAlt"], "(min-width: 960px) 340px, calc(100vw - 32px)", "shot shot-panel", lang), e(g["figCaption"]), items,
-                thumb("card", "game-card-9x9", "(min-width: 960px) 360px, calc(100vw - 32px)"),
-                thumb("timeline", "review-timeline", "(min-width: 960px) 360px, calc(100vw - 32px)")))
-
     r = t["room"]
-    room = ('<section class="band" id="room" aria-labelledby="room-title"><div class="wrap"><h2 id="room-title">%s</h2>'
-            '<div class="room-intro"><p>%s</p><ul class="plain-list">%s</ul></div>'
-            '%s<p class="room-more">%s</p></div></section>'
-            % (e(r["title"]), e(r["text"]), "".join("<li>%s</li>" % e(item) for item in r["items"]),
-               reel(lang), e(r["more"])))
+    room = ('<section class="section wrap" id="room" aria-labelledby="room-title"><div class="room-intro">'
+            '<h2 id="room-title">%s</h2><p>%s</p></div>%s%s<p class="room-more">%s</p></section>'
+            % (e(r["title"]), e(r["text"]), reel(lang), features(r), e(r["more"])))
 
     v = t["visit"]
     name, width, height = VIDEO_VISIT
-    visit = ('<section class="section wrap split split-visit" id="visit" aria-labelledby="visit-title">'
+    visit = ('<section class="band" id="visit" aria-labelledby="visit-title"><div class="wrap split split-visit">'
              '<div class="split-text"><h2 id="visit-title">%s</h2>%s</div>'
              '<figure class="split-figure split-figure-large"><div class="video-frame">'
              '<video class="visit-video" data-visit-video controls muted loop playsinline preload="none" poster="/assets/goban/%s.jpg" width="%d" height="%d" aria-label="%s">'
              '<source src="/assets/goban/%s.mp4" type="video/mp4"></video>'
              '<button type="button" class="video-toggle" data-video-toggle aria-label="%s" data-label-pause="%s" data-label-play="%s" hidden>%s%s</button></div>'
-             '<figcaption>%s</figcaption></figure></section>'
+             '<figcaption>%s</figcaption></figure></div></section>'
              % (e(v["title"]), "".join("<p>%s</p>" % e(text) for text in v["text"]), name, width, height, e(v["videoLabel"]), name,
                 e(v["play"]), e(v["pause"]), e(v["play"]), CONTROLS["pause"], CONTROLS["play"], e(v["caption"])))
+
+    games = game_gallery(lang)
 
     i = t["image"]
     image = ('<section class="band" id="picture" aria-labelledby="picture-title"><div class="wrap split split-image">'
              '<figure class="split-figure">%s<figcaption>%s</figcaption></figure>'
-             '<div class="split-text"><h2 id="picture-title">%s</h2><ul class="plain-list">%s</ul></div></div></section>'
+             '<div class="split-text"><h2 id="picture-title">%s</h2>%s</div></div></section>'
              % (img("graphics", i["figAlt"], "(min-width: 960px) 560px, calc(100vw - 32px)", "shot shot-dialog", lang), e(i["figCaption"]),
-                e(i["title"]), "".join("<li>%s</li>" % e(item) for item in i["items"])))
+                e(i["title"]), features(i)))
 
     d = t["download"]
-    def store(name, url, kicker_on):
+    def store(name, url):
+        mark = '<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false">%s</svg>' % STORE_MARKS[name]
+        label = ('<span class="store-kicker">%s</span><span class="store-name">%s</span>'
+                 % (e(d["get"] if url else d["soon"]), e(name)))
         if url:
-            return '<a class="store store-primary" href="%s"><span class="store-kicker">%s</span><span class="store-name">%s</span></a>' % (e(url), e(kicker_on), e(name))
-        return '<span class="store store-soon"><span class="store-kicker">%s</span><span class="store-name">%s</span></span>' % (e(d["soon"]), e(name))
+            return '<a class="store store-primary" href="%s">%s%s</a>' % (e(url), mark, label)
+        return '<span class="store store-soon">%s%s</span>' % (mark, label)
+
     graphics = d["specs"]["graphics"][1] + (" · " + cfg["minSpecs"] if cfg["minSpecs"] else "")
     separator = "、" if lang == "ja" else ", "
     languages = separator.join(d["gameLanguages"][code] for code in cfg["gameLanguages"])
@@ -484,8 +532,8 @@ def home(lang):
                 '<div class="download-main"><div class="download-head"><span class="seal seal-medium" aria-hidden="true">碁</span>'
                 '<div><h2 id="download-title">%s</h2>%s</div></div><p>%s</p><div class="stores">%s%s</div></div>'
                 '<dl class="specs" aria-label="%s">%s</dl></div></div></section>'
-                % (e(d["title"]), version, e(d["text"]), store("Steam", cfg["steamUrl"], d["wishlist"]),
-                   store("Microsoft Store", cfg["msStoreUrl"], d["get"]), e(d["specsLabel"]),
+                % (e(d["title"]), version, e(d["text"]), store("Steam", cfg["steamUrl"]),
+                   store("Microsoft Store", cfg["msStoreUrl"]), e(d["specsLabel"]),
                    "".join("<dt>%s</dt><dd>%s</dd>" % (e(d["specs"][key][0]), e(value)) for key, value in specs)))
 
     f = t["faq"]
@@ -495,7 +543,7 @@ def home(lang):
     alternates = {l: "/%s/" % l for l in LANGS}
     alternates["x-default"] = "/"
     return page(lang, t["title"], t["description"], "/%s/" % lang, alternates, {l: "/%s/" % l for l in LANGS},
-                hero + facts + play + analysis(lang) + games + room + visit + image + download + faq, on_home=True)
+                hero + facts + play + analysis(lang) + room + visit + games + image + download + faq + lightbox(t["zoom"]), on_home=True)
 
 
 def legal(lang):

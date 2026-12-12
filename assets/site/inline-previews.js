@@ -19,6 +19,7 @@
     { n: 16, colour: "white", at: "F4", x: 0.4625, y: 0.710 }
   ];
 
+  var hint = document.querySelector(".demo-hint");
   var copy     = JSON.parse(figure.getAttribute("data-copy"));
   var tabs     = Array.prototype.slice.call(figure.querySelectorAll("[role=tab]"));
   var panel    = figure.querySelector(".preview-stage");
@@ -99,6 +100,7 @@
         range.value = split[view];
         divide();
       }
+      hint.textContent = view === "review" && !state.following ? copy.endHint : copy[view + "Hint"];
       title.textContent = state.title;
       detail.textContent = state.detail;
 
@@ -221,6 +223,7 @@
   });
 
   figure.querySelector(".preview-tabs").hidden = false;
-  controls.hidden = false;
+  document.querySelector(".demo-link").hidden = false;
+  hint.hidden = controls.hidden = false;
   render(true);
 })();

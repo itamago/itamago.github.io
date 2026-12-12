@@ -9,14 +9,14 @@
     "navLabel": "Navigation principale",
     "nav": { "play": "Jouer", "analysis": "Analyse", "room": "La salle", "faq": "Questions", "download": "Télécharger" },
     "sub": "Jeu de go en 3D pour Windows",
-    "lead": "Jouez contre KataGo, à deux sur le même ordinateur, ou en ligne sur Online-Go.com.",
-    "ctaSteam": "Liste de souhaits Steam",
+    "lead": "Dans une salle de thé japonaise, jouez contre KataGo, à deux sur le même PC ou en ligne sur Online-Go.com.",
     "ctaDownload": "Télécharger",
-    "ctaMore": "Ce que fait Goban",
+    "ctaVisit": "Visiter la salle",
     "meta": "Gratuit · Windows 10 et 11 · Sans publicité",
     "reel": {
+      "scenes": "Ambiances",
+      "seasons": {"spring": "Printemps", "summer": "Été", "autumn": "Automne", "winter": "Hiver", "night": "Nuit"},
       "label": "Images de Goban",
-      "note": "Captures de la version en développement de Goban.",
       "prev": "Image précédente",
       "next": "Image suivante",
       "pause": "Mettre le défilement en pause",
@@ -36,12 +36,13 @@
       "spring-tea": { "caption": "Le bol de thé près du goban · printemps, 9 h 30", "alt": "Un bol de thé vert posé sur le tatami près du goban" },
       "advice-wide": { "caption": "L’analyse de KataGo : meilleurs coups et zones d’influence", "alt": "L’onglet Conseils : les meilleurs coups de KataGo sur le goban, avec leur probabilité de gain, et les zones d’influence" }
     },
+    "zoom": {"open": "Agrandir", "actual": "Taille réelle", "fit": "Ajuster", "close": "Fermer"},
     "board3d": {
       "label": "Goban en 3D",
       "alt": "Un goban en bois de kaya, dessiné en 3D, sur lequel une partie se rejoue pierre après pierre"
     },
     "factsLabel": "En bref",
-    "facts": ["Gratuit, sans achat intégré", "Sans publicité", "Aucune donnée envoyée à l’éditeur", "KataGo s’exécute sur votre ordinateur", "En anglais, français et japonais"],
+    "facts": ["Sans publicité ni achat intégré", "Aucune donnée envoyée à itamago", "KataGo sur votre PC", "Français, anglais, japonais"],
     "play": {
       "title": "Jouer",
       "cards": [
@@ -49,16 +50,24 @@
         { "label": "Hors ligne", "title": "À deux", "text": "Plateau libre : deux joueurs sur le même ordinateur.", "note": "Sans compte." },
         { "label": "En ligne", "title": "Sur Online-Go.com", "text": "Parties en direct et leur discussion, défis à d’autres joueurs, parties regardées.", "note": "Compte OGS gratuit, seulement pour jouer en ligne. Goban n’est pas un client officiel d’OGS." }
       ],
-      "items": ["Gobans 19×19, 13×13 et 9×9.", "Règles japonaises, chinoises, coréennes, AGA, néo-zélandaises ou Tromp-Taylor ; komi ; handicap de 2 à 9 pierres.", "En fin de partie, KataGo propose les pierres mortes ; le joueur corrige d’un clic.", "La fenêtre Règles du go explique le jeu, la fin de partie et le décompte."],
+      "features": [
+        ["Plateau", "9 × 9, 13 × 13 ou 19 × 19."],
+        ["Règles", "Japonaises, chinoises, coréennes, AGA, néo-zélandaises ou Tromp-Taylor."],
+        ["Équilibre", "Réglez le komi et accordez de 2 à 9 pierres de handicap."],
+        ["Décompte", "KataGo indique les pierres mortes. Corrigez sa sélection d’un clic. La fenêtre Règles du go explique le jeu et le décompte."]
+      ],
       "figAlt": "La fenêtre de nouvelle partie : l’adversaire, la taille du goban, le niveau, la couleur, les règles, le komi et le handicap",
       "figCaption": "La fenêtre de nouvelle partie."
     },
     "analysis": {
       "title": "Analyse",
-      "items": ["Les meilleurs coups de KataGo sur le goban, chacun avec sa probabilité de gain ; la suite au survol.", "Les zones d’influence et le score estimé.", "La revue coup par coup, avec la courbe de KataGo et les moments clés.", "L’analyse de la partie entière, enregistrée avec elle.", "Reprendre contre KataGo depuis n’importe quelle position."],
-      "fairPlay": "L’analyse est réservée aux parties hors ligne. Pendant une partie sur Online-Go.com, que vous la jouiez ou que vous la regardiez, KataGo ne donne aucun conseil, comme le demandent les règles d’OGS. Une fois la partie terminée, elle peut être analysée.",
+      "link": "Explorer une partie",
+      "hints": ["Cliquez sur la pierre cerclée de vermillon pour voir le coup suivant.", "Faites glisser le curseur pour comparer le plateau et les conseils de KataGo.", "Déplacez le curseur pour voir la salle passer du jour à la nuit."],
+      "text": ["Revoyez chaque coup sur la courbe de KataGo. Repérez les moments clés et reprenez la partie contre lui depuis la position de votre choix.", "KataGo estime le score, les zones d’influence et les chances de gain de chaque coup proposé. Survolez un coup pour voir la suite. L’analyse reste enregistrée avec la partie."],
+      "fairPlay": "Sur Online-Go.com, les conseils sont désactivés pendant toute partie jouée ou regardée. L’analyse devient disponible à la fin de la partie.",
       "preview": {
         "label": "Aperçus de l’analyse",
+        "endHint": "Comparez maintenant les coups que propose KataGo pour Noir.",
         "reviewTab": "Revue de partie",
         "adviceTab": "Conseils",
         "roomTab": "Salle de thé",
@@ -86,9 +95,12 @@
     },
     "games": {
       "title": "Les parties",
-      "items": ["Chaque partie est enregistrée au format SGF, coup après coup, dans Documents\\Goban\\Games.", "Au survol, la fiche de la partie : les joueurs, la taille du goban, les règles, le komi, le handicap, le nombre de coups, et l’aperçu de la position.", "La liste se filtre (KataGo, en ligne, importées) et se cherche par joueur ou par date.", "Un fichier SGF s’importe en le glissant sur la fenêtre.", "Les parties regardées sur Online-Go.com se téléchargent ; KataGo les analyse une fois terminées."],
+      "intro": "Goban enregistre chaque coup au format SGF dans Documents\\Goban\\Games. Pour importer une partie, glissez son fichier dans la fenêtre.",
+      "tabs": ["Liste", "Fiche", "Revue"],
+      "descriptions": ["Retrouvez une partie par joueur ou par date. Filtrez la liste pour voir vos parties contre KataGo, en ligne ou importées.", "Survolez une partie pour retrouver la position, les joueurs, les règles, le komi, le handicap et le nombre de coups.", "Repérez les moments clés sur la courbe de KataGo. Survolez un coup pour revoir la position et l’évolution du score."],
+      "online": "Vous pouvez aussi télécharger les parties regardées sur Online-Go.com et les analyser une fois terminées.",
       "figAlt": "Le panneau Jouer : nouvelle partie, coups de la partie ouverte, liste des parties avec leur aperçu",
-      "figCaption": "Le panneau Jouer.",
+      "figCaption": "La liste des parties dans le panneau Jouer.",
       "shots": {
         "card": {"alt": "La fiche d’une partie de 9×9 contre KataGo 5 kyu : l’aperçu du goban, l’état, la date, les joueurs, la taille, les règles, le komi, le handicap et les 62 coups", "caption": "La fiche d’une partie, au survol."},
         "timeline": {"alt": "La revue d’une partie : la courbe de KataGo, les moments clés en vermillon, et l’infobulle du 10ᵉ coup avec l’écart de score, la probabilité de gain et le goban", "caption": "La revue : la courbe de KataGo et un moment clé."}
@@ -97,8 +109,13 @@
     "room": {
       "title": "La salle",
       "text": "Les parties se jouent dans une salle de thé japonaise en 3D, ouverte sur un jardin.",
-      "items": ["Quatre saisons, qui se suivent ou restent fixes.", "Une journée de 6, 12 ou 24 minutes, de l’aube à la nuit.", "La nuit, le plafonnier, l’andon et les lanternes s’allument.", "Neige en hiver, bruine en automne.", "Caméra libre autour du goban ou dans la salle."],
-      "more": "D’autres détails changent avec la saison et l’heure ; ils ne sont pas décrits ici."
+      "features": [
+        ["Saisons", "Laissez les quatre saisons se succéder ou gardez celle de votre choix."],
+        ["Lumière", "De l’aube à la nuit en 6, 12 ou 24 minutes. Le soir, le plafonnier, l’andon et les lanternes s’allument."],
+        ["Météo", "La bruine tombe en automne, la neige en hiver."],
+        ["Caméra", "Tournez autour du goban ou déplacez-vous librement dans la salle."]
+      ],
+      "more": "D’autres détails changent avec la saison et l’heure."
     },
     "visit": {
       "title": "La visite",
@@ -110,7 +127,12 @@
     },
     "image": {
       "title": "Image et son",
-      "items": ["Trois réglages, Léger, Équilibré et Magnifique. Au premier lancement, Goban mesure l’ordinateur et choisit le sien.", "Profondeur de champ : désactivée, pendant la visite, ou toujours.", "Ombres douces du soleil, de la lune et des lampes.", "Le goban et les pierres sont les mêmes à tous les réglages.", "Cinq sons de pierre ; deux musiques, coupées par défaut."],
+      "features": [
+        ["Qualité", "Au premier lancement, Goban teste votre PC et choisit un réglage parmi Léger, Équilibré et Magnifique. Le plateau et les pierres restent identiques."],
+        ["Éclairage", "Le soleil, la lune et les lampes projettent des ombres douces."],
+        ["Mise au point", "Activez la profondeur de champ en permanence, uniquement pendant la visite ou jamais."],
+        ["Son", "Cinq sons de pierre et deux morceaux de musique. La musique est coupée par défaut."]
+      ],
       "figAlt": "La fenêtre Graphismes : les trois réglages, la cadence et la profondeur de champ",
       "figCaption": "La fenêtre Graphismes."
     },
@@ -118,7 +140,6 @@
       "title": "Télécharger Goban",
       "version": "version {version}",
       "text": "Gratuit. Sans publicité, sans achat intégré, sans abonnement. Goban n’envoie aucune donnée à son éditeur.",
-      "wishlist": "Liste de souhaits",
       "get": "Télécharger",
       "soon": "Bientôt",
       "specsLabel": "Configuration",

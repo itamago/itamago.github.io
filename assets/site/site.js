@@ -34,6 +34,64 @@
     return;
   }
 
+  // Keep the footprint of all three panels so switching views never shifts the page.
+  var games = document.querySelector(".games");
+  if (games) {
+    var tabs = games.querySelectorAll('[role="tab"]');
+    function showGame(index, focus) {
+      tabs.forEach(function (tab, i) {
+        tab.tabIndex = i === index ? 0 : -1;
+        tab.setAttribute("aria-selected", String(i === index));
+        var panel = document.getElementById(tab.getAttribute("aria-controls"));
+        panel.setAttribute("aria-hidden", String(i !== index));
+      });
+      if (focus) tabs[index].focus({ preventScroll: true });
+    }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { showGame(i, false); });
+      tab.addEventListener("keydown", function (event) {
+        var count = tabs.length;
+        var target = { ArrowLeft: (i + count - 1) % count, ArrowRight: (i + 1) % count, Home: 0, End: count - 1 }[event.key];
+        if (target === undefined) return;
+        event.preventDefault();
+        showGame(target, true);
+      });
+    });
+    games.classList.add("is-tabbed");
+    games.querySelector(".preview-tabs").hidden = false;
+    showGame(0, false);
+  }
+
+  // The dialog keeps focus inside and returns it to the capture on close.
+  var zoom = document.querySelector(".lightbox");
+  if (zoom && zoom.showModal) {
+    var view = zoom.querySelector(".zoom-view");
+    var full = view.querySelector("img");
+    var scale = zoom.querySelector(".zoom-scale");
+    function resizeImage(actual) {
+      view.classList.toggle("is-actual", actual);
+      scale.textContent = scale.getAttribute(actual ? "data-fit" : "data-actual");
+      view.scrollTop = view.scrollLeft = 0;
+    }
+    function toggleSize() { resizeImage(!view.classList.contains("is-actual")); }
+    scale.addEventListener("click", toggleSize);
+    full.addEventListener("click", toggleSize);
+    zoom.querySelector(".zoom-close").addEventListener("click", function () { zoom.close(); });
+    zoom.addEventListener("click", function (event) { if (event.target === zoom) zoom.close(); });
+    document.querySelectorAll(".enlarge").forEach(function (link) {
+      link.setAttribute("aria-haspopup", "dialog");
+      link.addEventListener("click", function (event) {
+        if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+        event.preventDefault();
+        full.src = link.href;
+        full.alt = link.querySelector("img").alt;
+        zoom.querySelector("#zoom-title").textContent = link.closest("figure").querySelector("figcaption").textContent;
+        zoom.showModal();
+        resizeImage(false);
+      });
+    });
+  }
+
   // The toggle of a reel or of the video : its label and its icon follow the state
   function showPaused(button, paused) {
     if (!button) return;
@@ -51,6 +109,8 @@
     var counter = reel.querySelector("[data-reel-count]");
     var bars = reel.querySelectorAll("[data-reel-progress] span");
     var toggle = reel.querySelector("[data-reel-toggle]");
+    var seasons = reel.querySelector(".seasons");
+    var visible = !("IntersectionObserver" in window);
     var current = 0;
     var paused = prefersStill();
     var timer = null;
@@ -69,7 +129,10 @@
     function show(i) {
       current = i;
       load(current);
-      load(following(1));
+      if (visible && !paused) load(following(1));
+      seasons.querySelectorAll("button").forEach(function (button) {
+        button.setAttribute("aria-pressed", String(button.dataset.season === slides[current].dataset.season));
+      });
       slides.forEach(function (img, k) {
         img.classList.toggle("is-current", k === current);
         img.setAttribute("aria-hidden", k === current ? "false" : "true");
@@ -80,7 +143,10 @@
     }
     function schedule() {
       window.clearInterval(timer);
-      timer = paused ? null : window.setInterval(function () { if (!document.hidden) show(following(1)); }, seconds * 1000);
+      if (!paused && visible && !document.hidden) {
+        load(following(1));
+        timer = window.setInterval(function () { show(following(1)); }, seconds * 1000);
+      }
       if (caption) caption.setAttribute("aria-live", paused ? "polite" : "off");
       showPaused(toggle, paused);
     }
@@ -90,18 +156,25 @@
       if (!target || !reel.contains(target)) return;
       if (target.hasAttribute("data-reel-toggle")) {
         paused = !paused;
-      } else if (target.hasAttribute("data-reel-prev")) {
-        show(following(-1));
-      } else if (target.hasAttribute("data-reel-next")) {
-        show(following(1));
       } else {
-        return;
+        paused = true;
+        reel.classList.add("is-manual");
+        if (target.hasAttribute("data-index")) show(Number(target.dataset.index));
+        else show(following(target.hasAttribute("data-reel-prev") ? -1 : 1));
       }
+      if (!paused) reel.classList.remove("is-manual");
       schedule();
     });
 
     Array.prototype.forEach.call(reel.querySelectorAll("[data-reel-controls]"), function (node) { node.hidden = false; });
-    load(1);
+    seasons.hidden = false;
+    document.addEventListener("visibilitychange", schedule);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].intersectionRatio >= 0.25;
+        schedule();
+      }, { threshold: 0.25 }).observe(reel.querySelector(".reel-frame"));
+    }
     show(0);
     schedule();
   }

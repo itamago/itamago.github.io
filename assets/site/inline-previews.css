@@ -1,17 +1,30 @@
-/* The Analysis section : its list and the rule of Online-Go.com, then the previews of the game (inline-previews.js).
-   The frame and its bar under it are those of the banner of the room (.reel-frame, .reel-bar) ; the tabs those of the languages. */
-
-.analysis-intro { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px 64px; margin-bottom: 48px; }
-.analysis-intro > .plain-list { flex: 1 1 440px; min-width: 0; }
-.analysis-intro > .note-box { flex: 1 1 340px; min-width: 0; margin-top: 0; }
+/* An interactive game alongside its explanation. Keep the controls directly under the board. */
+.analysis-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.98fr); gap: 22px 48px; align-items: start; }
+.analysis-heading h2 { margin-bottom: 18px; }
+.demo-hint { border-left: 3px solid var(--accent); padding-left: 16px; font-weight: 500; }
+.demo-link[hidden] { display: none; }
+.analysis-copy { display: grid; gap: 16px; font-size: 15px; }
+.analysis-copy .note-box { margin-top: 6px; }
+.preview { grid-area: 1 / 2 / 3; min-width: 0; }
+#demo { scroll-margin-top: -72px; }
+@media (max-width: 960px) {
+  .analysis-layout { display: block; }
+  .preview { margin-block: 22px 32px; }
+}
+@media (max-width: 600px) { #demo { scroll-margin-top: -36px; } }
 
 /* Tabs : the look of the choice of the language */
 .preview-tabs { display: inline-flex; gap: 2px; margin-bottom: 14px; padding: 3px; border-radius: 8px; background: var(--bars); font-size: 14px; }
 .preview-tabs[hidden] { display: none; }
 .preview-tabs button { min-height: 38px; padding: 0 16px; border: 0; border-radius: 6px; background: none; color: var(--ink-soft); font: inherit; white-space: nowrap; cursor: pointer; }
 .preview-tabs button:hover { color: var(--ink); background: var(--hollow); }
-.preview-tabs button[aria-selected="true"] { background: var(--ink); color: var(--surface); }
+.preview-tabs button[aria-selected="true"], .seasons button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
 .preview-tabs button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.seasons { flex-wrap: wrap; }
+@media (max-width: 600px) {
+  .preview-tabs.seasons button { font-size: clamp(11px, 3.3vw, 13px); padding-inline: 3px; flex: 1 1 auto; }
+}
 
 /* The frame : the scenes of Goban, 2000 x 1130, covering it */
 .preview-stage { position: relative; aspect-ratio: 2000 / 1130; border-radius: 14px; overflow: hidden; background: var(--rule); box-shadow: var(--shadow-plate); }
@@ -62,9 +75,8 @@
 .preview-controls .reel-button:disabled:hover { background: var(--surface); }
 
 @media (max-width: 600px) {
-  .analysis-intro { margin-bottom: 32px; }
   .preview-tabs { display: flex; }
-  .preview-tabs button { flex: 1 1 0; min-height: 40px; padding: 0 6px; font-size: 13px; }
+  .preview-tabs button { flex: 1 1 0; min-height: 40px; padding: 0 6px; font-size: 13px; white-space: normal; }
   .preview-stage { aspect-ratio: 19 / 20; border-radius: 10px; }
   .preview-labels { left: 10px; right: 10px; bottom: 10px; }
   .preview-labels span { font-size: 12px; padding: 2px 8px; }

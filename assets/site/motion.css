@@ -29,6 +29,7 @@
 /* The banner : each shot drifts back a little while it shows */
 .reel-img { transform: scale(1.045); transition: opacity 1.8s ease, transform 9s linear; }
 .reel-img.is-current { transform: scale(1); }
+.reel.is-manual .reel-img { transition: opacity .32s ease; transform: none; }
 
 /* Cards and buttons : a soft lift under the pointer */
 .card, .button, .store, .moment { transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.2s ease; }
@@ -44,12 +45,12 @@
 .board3d.is-live canvas { display: block; }
 .board3d-still { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 14px; box-shadow: var(--shadow-plate); }
 .board3d.is-live .board3d-still { display: none; }
-@media (max-width: 860px) { .hero-stage { grid-template-columns: minmax(0, 1fr); } .board3d { max-width: 560px; margin-inline: auto; } }
+@media (max-width: 860px) { .hero-stage { grid-template-columns: minmax(0, 1fr); gap: 4px; } .hero-copy .hero-name { margin-bottom: 22px; } .hero-copy .hero-lead { max-width: 580px; } .board3d { max-width: 560px; margin-inline: auto; } }
 
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
   .hero-copy .seal-hero, .hero-copy h1, .hero-copy .hero-sub, .hero-copy .hero-lead, .hero-copy .hero-actions, .hero-copy .hero-meta, .board3d { animation: none; }
   .motion .will-reveal, .motion .will-reveal-image, .motion .will-stamp { opacity: 1; transform: none; filter: none; transition: none; }
-  .reel-img, .reel-img.is-current { transform: none; }
+  .reel-img, .reel.is-manual .reel-img { transform: none; transition: none; }
   .card:hover, .button-primary:hover { transform: none; }
 }
