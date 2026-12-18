@@ -75,20 +75,25 @@ CONTROLS = {    # Filled icons of the controls of the reel and of the video
 # Screenshots of the interface in assets/goban : name -> widths available. Each exists in the language of each page,
 # <name>-<lang>-<width>.jpg, captured with Goban in that language ; its size is read in the file (a dialog is wider in French)
 IMAGES = {
-    "advice":          [800, 1600],
-    "games":           [600],
+    "lesson":          [1000, 1920],
+    "rules":           [600, 1176],
+    "teaching":        [1200, 2300],
     "new-game":        [800],
+    "games":           [700, 1380],
+    "review-timeline": [1030],
+    "summary":         [1000, 1700],
     "graphics":        [1000],
-    "game-card-9x9":   [720],
-    "review-timeline": [890],
 }
+# The captures of a gallery : all cut at 16:10 (the rules window, taller, shown from its top), in the column beside the
+# text at most this wide (CSS pixels), across the page below 961 pixels (site.css)
+GALLERY_SHOWN = 712
 LOCALIZED = set(IMAGES) | {"advice-wide"}   # advice-wide : the analysis among the shots of the banner
-# The shots of the banner, 2.44 : 1, each in 1200 and 2000 px : frames of the visits filmed in Goban (--record-visit), and the analysis
+# The shots of the banner, 2.44 : 1, each in 1200 and 2000 px : photos taken in Goban (its photo mode, the hour and the season held), and the analysis
 SHOT_SIZE = (2000, 820)
 SHOT_WIDTHS = [1200, 2000]
 # The banner : the shots one after the other
-REEL_SHOTS = ["spring-room", "summer-garden", "autumn-light", "spring-basin", "autumn-room-garden", "night-lantern",
-             "winter-garden", "drizzle-basin", "night-room", "winter-shoji", "spring-tea", "advice-wide"]
+REEL_SHOTS = ["spring-room", "summer-garden", "autumn-light", "spring-basin", "autumn-maple", "night-house",
+              "winter-garden", "drizzle-basin", "night-room", "autumn-room", "spring-tea", "advice-wide"]
 VIDEO_VISIT = ("visit-autumn-1440", 1440, 590)   # MP4 and its poster in assets/goban
 
 written     = []
@@ -188,10 +193,13 @@ def stem(name, lang):
     return "%s-%s" % (name, lang) if name in LOCALIZED else name
 
 
-def img(name, alt, sizes, css, lang, lazy=True, priority=False):
+def img(name, alt, sizes, css, lang, lazy=True, priority=False, shown=None):
+    """shown : the width the image is drawn at, its height in proportion (the gallery) ; by default its file's."""
     widths = IMAGES[name]
     base = stem(name, lang)
     width, height = jpeg_size(os.path.join(ROOT, "assets", "goban", "%s-%d.jpg" % (base, widths[-1])))
+    if shown:
+        width, height = shown, round(height * shown / width)
     srcset = ", ".join("/assets/goban/%s-%d.jpg %dw" % (base, w, w) for w in widths)
     attrs = ' loading="lazy" decoding="async"' if lazy else (' fetchpriority="high"' if priority else "")
     image = ('<img class="%s" src="/assets/goban/%s-%d.jpg" srcset="%s" sizes="%s" width="%d" height="%d" alt="%s"%s>'
@@ -233,8 +241,8 @@ def reel(lang):
     t = T[lang]["home"]
     r = t["reel"]
     names = REEL_SHOTS
-    choices = {"spring": "spring-room", "summer": "summer-garden", "autumn": "autumn-light",
-               "winter": "winter-garden", "night": "night-room"}
+    choices = {"spring": "spring-room", "summer": "summer-garden", "autumn": "autumn-maple",
+               "winter": "winter-garden", "night": "night-house"}
     shortcuts = "".join('<button type="button" data-season="%s" data-index="%d">%s</button>'
                         % (key, names.index(name), e(r["seasons"][key])) for key, name in choices.items())
     imgs = "".join(shot_img(n, t["shots"][n]["alt"], t["shots"][n]["caption"], i == 0, lang) for i, n in enumerate(names))
@@ -334,7 +342,7 @@ def header(lang, targets, on_home):
     t = T[lang]["home"]
     prefix = "" if on_home else "/%s/" % lang
     nav = "".join('<a href="%s#%s">%s</a>' % (prefix, anchor, e(t["nav"][key]))
-                  for key, anchor in [("play", "play"), ("analysis", "analysis"), ("room", "room"), ("faq", "faq")])
+                  for key, anchor in [("learn", "learn"), ("play", "play"), ("analysis", "analysis"), ("room", "room"), ("faq", "faq")])
     nav += '<a class="nav-download" href="%s#download">%s</a>' % (prefix, e(t["nav"]["download"]))
     return ('<header class="site-header"><div class="wrap header-row">'
             '<a class="brand" href="/%s/" aria-label="%s">%s<span class="wordmark">itamago<span class="dot">.</span></span></a>'
@@ -426,21 +434,29 @@ def analysis(lang):
                stage, caption, controls, "".join("<p>%s</p>" % e(text) for text in a["text"]), fair))
 
 
-def game_gallery(lang):
-    g = T[lang]["home"]["games"]
+def gallery(lang, key, entries, band=False):
+    """A section of captures behind tabs (site.js) : its title, its text, the tabs and the text of the one chosen in a column,
+    its capture beside them, all the captures the same size. entries : (tab, image). Without JavaScript, each text and its
+    capture one under the other."""
+    g = T[lang]["home"][key]
     tabs, panels = [], []
-    for i, (key, name) in enumerate([("list", "games"), ("card", "game-card-9x9"), ("timeline", "review-timeline")]):
-        shot = g["shots"].get(key, {"alt": g["figAlt"], "caption": g["figCaption"]})
-        tabs.append('<button type="button" id="games-tab-%s" role="tab" aria-controls="games-%s">%s</button>'
-                    % (key, key, e(g["tabs"][i])))
-        panels.append('<div id="games-%s" class="game-panel" role="tabpanel" aria-labelledby="games-tab-%s">'
+    for i, (tab, name) in enumerate(entries):
+        shot = g["shots"][tab]
+        tabs.append('<button type="button" id="%s-tab-%s" role="tab" aria-controls="%s-%s">%s</button>'
+                    % (key, tab, key, tab, e(g["tabs"][i])))
+        panels.append('<div id="%s-%s" class="gallery-panel" role="tabpanel" aria-labelledby="%s-tab-%s">'
                       '<p>%s</p><figure>%s<figcaption>%s</figcaption></figure></div>'
-                      % (key, key, e(g["descriptions"][i]), img(name, shot["alt"], "(min-width: 960px) 600px, 92vw",
-                                                                "shot shot-dialog", lang), e(shot["caption"])))
-    return ('<section class="section wrap games" id="games" aria-labelledby="games-title">'
-            '<div class="game-intro"><h2 id="games-title">%s</h2><p>%s</p><p>%s</p></div>'
-            '<div class="preview-tabs" role="tablist" aria-labelledby="games-title" hidden>%s</div>%s</section>'
-            % (e(g["title"]), e(g["intro"]), e(g["online"]), "".join(tabs), "".join(panels)))
+                      % (key, tab, key, tab, e(g["descriptions"][i]),
+                         img(name, shot["alt"], "(min-width: 1200px) %dpx, (min-width: 961px) 62vw, calc(100vw - 32px)" % GALLERY_SHOWN,
+                             "shot shot-dialog", lang, shown=GALLERY_SHOWN),
+                         e(shot["caption"])))
+    inner = ('<div class="gallery-intro"><h2 id="%s-title">%s</h2>%s</div>'
+             '<div class="preview-tabs" role="tablist" aria-labelledby="%s-title" hidden>%s</div>%s'
+             % (key, e(g["title"]), "".join("<p>%s</p>" % e(text) for text in g["text"]), key, "".join(tabs), "".join(panels)))
+    if band:
+        return ('<section class="band" id="%s" aria-labelledby="%s-title"><div class="wrap gallery">%s</div></section>'
+                % (key, key, inner))
+    return '<section class="section wrap gallery" id="%s" aria-labelledby="%s-title">%s</section>' % (key, key, inner)
 
 
 def features(section):
@@ -473,6 +489,8 @@ def home(lang):
     facts = ('<section class="facts" aria-label="%s"><ul class="wrap facts-list">%s</ul></section>'
              % (e(t["factsLabel"]), "".join("<li>%s%s</li>" % (icon(name), e(text)) for name, text in zip(["tag", "shield", "chip", "globe"], t["facts"]))))
 
+    learn = gallery(lang, "learn", [("lesson", "lesson"), ("rules", "rules"), ("teaching", "teaching")], band=True)
+
     p = t["play"]
     cards = "".join('<article class="card"><p class="kicker">%s</p><h3>%s</h3><p>%s</p><p class="card-note">%s</p></article>'
                     % (e(c["label"]), e(c["title"]), e(c["text"]), e(c["note"])) for c in p["cards"])
@@ -500,7 +518,7 @@ def home(lang):
              % (e(v["title"]), "".join("<p>%s</p>" % e(text) for text in v["text"]), name, width, height, e(v["videoLabel"]), name,
                 e(v["play"]), e(v["pause"]), e(v["play"]), CONTROLS["pause"], CONTROLS["play"], e(v["caption"])))
 
-    games = game_gallery(lang)
+    games = gallery(lang, "games", [("list", "games"), ("timeline", "review-timeline"), ("summary", "summary")])
 
     i = t["image"]
     image = ('<section class="band" id="picture" aria-labelledby="picture-title"><div class="wrap split split-image">'
@@ -543,7 +561,7 @@ def home(lang):
     alternates = {l: "/%s/" % l for l in LANGS}
     alternates["x-default"] = "/"
     return page(lang, t["title"], t["description"], "/%s/" % lang, alternates, {l: "/%s/" % l for l in LANGS},
-                hero + facts + play + analysis(lang) + room + visit + games + image + download + faq + lightbox(t["zoom"]), on_home=True)
+                hero + facts + learn + play + analysis(lang) + room + visit + games + image + download + faq + lightbox(t["zoom"]), on_home=True)
 
 
 def legal(lang):

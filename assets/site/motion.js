@@ -23,7 +23,7 @@
   var bottom = window.innerHeight;
   GROUPS.forEach(function (group) {
     Array.prototype.forEach.call(document.querySelectorAll(group[0]), function (node) {
-      if (node.closest(".hero, .game-panel") || node.getBoundingClientRect().top < bottom) return;
+      if (node.closest(".hero, .gallery-panel") || node.getBoundingClientRect().top < bottom) return;
       node.classList.add(group[1]);
       // Its rank among its siblings : the cards of a row, the points of a list come one after another
       var order = Array.prototype.indexOf.call(node.parentNode.children, node);

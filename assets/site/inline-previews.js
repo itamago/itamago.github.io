@@ -10,13 +10,13 @@
   if (!figure) return;
 
   var RATIO  = 2000 / 1130;          // Of the scenes of the board
-  var STONE  = 0.034;                // The diameter of a stone, of the width of a scene
+  var STONE  = 0.035;                // The diameter of a stone, of the width of a scene
   // The moves shown, and where each lies on its scene (fractions of it) : measured on the captures, again when they change
   var MOVES  = [
     { n: 13, colour: "black", at: "B4" },
-    { n: 14, colour: "white", at: "D3", x: 0.3815, y: 0.775 },
-    { n: 15, colour: "black", at: "D5", x: 0.390,  y: 0.652 },
-    { n: 16, colour: "white", at: "F4", x: 0.4625, y: 0.710 }
+    { n: 14, colour: "white", at: "D3", x: 0.380,  y: 0.724 },
+    { n: 15, colour: "black", at: "D5", x: 0.386,  y: 0.599 },
+    { n: 16, colour: "white", at: "F4", x: 0.461,  y: 0.660 }
   ];
 
   var hint = document.querySelector(".demo-hint");

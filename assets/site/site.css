@@ -200,7 +200,9 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .section-heading h2 { margin: 0; }
 .demo-link { display: inline-flex; gap: 10px; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; }
 .demo-link::after { content: "→"; font-size: 19px; color: var(--accent); }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+@media (max-width: 1100px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
 .card { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 28px 28px 30px; box-shadow: var(--shadow-plate); }
 .card h3 { margin-bottom: 10px; }
 .card p { font-size: 15px; color: var(--ink-soft); }
@@ -224,30 +226,31 @@ html:has(.lightbox[open]) { overflow: hidden; }
 @media (max-width: 860px) { .split-image .split-text { order: -1; } }
 @media (max-width: 600px) { .split-more { margin-top: 32px; } }
 
-/* The list is the lower part of the Play window. The link opens the complete capture. */
-.game-intro p + p { margin-top: 14px; }
-.game-intro { overflow-wrap: anywhere; }
-.game-panel { margin-top: 22px; }
-.game-panel figure { max-width: 600px; margin: 20px auto 0; }
-#games-list .shot { aspect-ratio: 1.8; object-fit: cover; object-position: bottom; }
-.games .preview-tabs { margin: 24px 0 0; justify-self: start; }
-.games.is-tabbed { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; }
-.games.is-tabbed .game-panel { grid-area: 3 / 1; display: grid; grid-template-rows: auto 1fr; }
-.game-panel[aria-hidden="true"] { visibility: hidden; }
+/* A section of captures behind tabs (Learn, The games) : the text, the tabs, then the capture of the tab chosen, at most
+   as wide as build.py draws it (SHOWN), centred. The link opens the complete capture. */
+.gallery-intro { max-width: 760px; overflow-wrap: anywhere; }
+.gallery-intro p + p { margin-top: 14px; }
+.gallery-panel { margin-top: 22px; }
+.gallery-panel > p { max-width: 760px; }
+.gallery-panel figure { max-width: 760px; margin: 24px 0 0; }
+.gallery .shot { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.gallery .preview-tabs { margin: 26px 0 0; justify-self: start; }
+.gallery.is-tabbed { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; }
+.gallery.is-tabbed .gallery-panel { grid-area: 3 / 1; }
+.gallery-panel[aria-hidden="true"] { visibility: hidden; }
+/* From 961 pixels, the capture beside the text : each panel spans both columns (subgrid), its text under the tabs, its
+   capture in the second column from the top ; the panels above the title and the tabs let the clicks through. */
 @media (min-width: 961px) {
-  .games.is-tabbed { grid-template-columns: 1fr 1.32fr; column-gap: 64px; }
-  .games.is-tabbed .game-intro { grid-area: 1 / 1; }
-  .games.is-tabbed .preview-tabs { grid-area: 2 / 1; }
-  .games.is-tabbed .game-panel { grid-area: 1 / 1 / 4 / 3; grid-template-columns: subgrid; grid-template-rows: subgrid; margin: 0; pointer-events: none; }
-  .games.is-tabbed .game-panel > p { grid-area: 3 / 1; margin-top: 20px; pointer-events: auto; }
-  .games.is-tabbed figure { grid-area: 1 / 2 / 4; width: 100%; margin: 0; pointer-events: auto; }
+  .gallery.is-tabbed { grid-template-columns: minmax(min-content, 1fr) minmax(0, 1.98fr); column-gap: 48px; align-items: start; }
+  .gallery.is-tabbed .gallery-intro { grid-area: 1 / 1; }
+  .gallery.is-tabbed .preview-tabs { grid-area: 2 / 1; }
+  .gallery.is-tabbed .gallery-panel { grid-area: 1 / 1 / 4 / 3; display: grid; grid-template-columns: subgrid; grid-template-rows: subgrid;
+    margin: 0; pointer-events: none; }
+  .gallery.is-tabbed .gallery-panel > * { pointer-events: auto; }
+  .gallery.is-tabbed .gallery-panel > p { grid-area: 3 / 1; margin-top: 22px; }
+  .gallery.is-tabbed .gallery-panel figure { grid-area: 1 / 2 / 4 / 3; max-width: none; margin: 0; }
 }
-@media (max-width: 960px) {
-  .games.is-tabbed figure { width: 100%; }
-  .games.is-tabbed .game-panel { grid-template-rows: subgrid; grid-row: 3 / span 2; }
-  .games.is-tabbed { grid-template-rows: auto auto auto auto; }
-}
-@media (max-width: 600px) { .games .preview-tabs { justify-self: stretch; } }
+@media (max-width: 600px) { .gallery .preview-tabs { justify-self: stretch; } }
 
 /* Small pairs of labels and values beside the game windows and below the gallery. */
 .features { margin: 0; }

@@ -4,12 +4,12 @@
   "skip": "Skip to content",
   "home": {
     "title": "Goban — a 3D go game for Windows · itamago",
-    "description": "Goban is a free 3D go game for Windows: play against KataGo, with two players on one computer, or online on Online-Go.com. The tea room follows the seasons and the time of day.",
+    "description": "Goban is a free 3D go game for Windows: lessons to learn, games against KataGo, with two players on one computer or online on Online-Go.com. The tea room follows the seasons and the time of day.",
     "brandLabel": "itamago, home",
     "navLabel": "Main navigation",
-    "nav": { "play": "Play", "analysis": "Analysis", "room": "The room", "faq": "Questions", "download": "Download" },
+    "nav": { "learn": "Learn", "play": "Play", "analysis": "Analysis", "room": "The room", "faq": "Questions", "download": "Download" },
     "sub": "A 3D go game for Windows",
-    "lead": "Play in a Japanese tea room against KataGo, with a friend on the same PC or online on Online-Go.com.",
+    "lead": "Lessons to learn go, games against KataGo, with two players on the same PC or online on Online-Go.com.",
     "ctaDownload": "Download",
     "ctaVisit": "Tour the tea room",
     "meta": "Free · Windows 10 and 11 · No ads",
@@ -23,18 +23,18 @@
       "play": "Resume the slideshow"
     },
     "shots": {
-      "spring-room": { "caption": "The room, looking onto the garden · spring, 9:30 am", "alt": "The tea room, its shoji open onto the garden and its tree, on a spring morning" },
-      "summer-garden": { "caption": "The garden · summer, 1 pm", "alt": "The garden under a blue sky: the tree, the stone basin and the wooden fences" },
+      "spring-room": { "caption": "The room, looking onto the garden · spring, 1:30 pm", "alt": "The tea room, its shoji open onto the garden and its maple, on a spring afternoon" },
+      "summer-garden": { "caption": "The garden, seen from the room · summer, 1 pm", "alt": "The garden maple under a summer sky, between the eaves and a shoji" },
       "autumn-light": { "caption": "The room in the late afternoon · autumn, 4:50 pm", "alt": "Low autumn light on the tatami, the low console and the vase" },
-      "spring-basin": { "caption": "The stone basin and its bamboo spout · spring, 9:30 am", "alt": "The stone basin and its bamboo spout, on the gravel of the garden" },
-      "autumn-room-garden": { "caption": "The room seen from the garden · autumn, 4:50 pm", "alt": "The room seen from the garden: the round window, the alcove, the board and the cushions" },
-      "night-lantern": { "caption": "The lantern at the entrance · summer, 10 pm", "alt": "The paper lantern lit under the eaves, at night" },
-      "winter-garden": { "caption": "The room open onto the garden · winter, 10:30 am", "alt": "The shoji open onto the garden in winter, snow on the fences" },
-      "drizzle-basin": { "caption": "The stone basin in the drizzle · autumn, 3 pm", "alt": "The stone basin wet with autumn drizzle, a butterfly on its rim" },
-      "night-room": { "caption": "The room at night, the andon lit · summer, 10 pm", "alt": "The room at night, lit by the ceiling lamp and the andon" },
-      "winter-shoji": { "caption": "The room seen from the garden, after the snow · winter, 10:30 am", "alt": "The room seen from the garden in winter, snow on the wood of the shoji" },
-      "spring-tea": { "caption": "The tea bowl by the board · spring, 9:30 am", "alt": "A bowl of green tea on the tatami beside the board" },
-      "advice-wide": { "caption": "KataGo’s analysis: best moves and areas of influence", "alt": "The Advice tab: KataGo’s best moves on the board with their winning probability, and the areas of influence" }
+      "spring-basin": { "caption": "The stone basin and its bamboo spout · spring, 3 pm", "alt": "The stone basin and its bamboo spout on the gravel, under the leaves of the maple" },
+      "autumn-maple": { "caption": "The garden maple · autumn, 1 pm", "alt": "The garden maple in red and orange leaves, before the wooden fence" },
+      "night-house": { "caption": "The room seen from the garden · summer, 10 pm", "alt": "The room lit at night, seen from the garden between two paper lanterns" },
+      "winter-garden": { "caption": "The room open onto the garden · winter, 10:30 am", "alt": "The shoji open onto the snowy garden and the bare maple" },
+      "drizzle-basin": { "caption": "The stone basin in the drizzle · autumn, 3 pm", "alt": "The stone basin wet with autumn drizzle, maple leaves falling" },
+      "night-room": { "caption": "The room at night · summer, 10 pm", "alt": "The board and the cushions on the tatami at night, in the light of the lamps" },
+      "autumn-room": { "caption": "The room, the alcove and the round window · autumn, 4:50 pm", "alt": "The room seen from the threshold: the round window, the alcove, the board and the cushions" },
+      "spring-tea": { "caption": "The tea bowl by the board · spring, 3 pm", "alt": "A bowl of green tea on the tatami by the board and a cushion" },
+      "advice-wide": { "caption": "KataGo’s analysis: candidate moves and areas of influence", "alt": "The Advice tab: KataGo’s candidate moves and the points they lose, the areas of influence on the board" }
     },
     "zoom": {"open": "Enlarge", "actual": "Actual size", "fit": "Fit", "close": "Close"},
     "board3d": {
@@ -43,27 +43,41 @@
     },
     "factsLabel": "In short",
     "facts": ["No ads or in-app purchases", "No data sent to itamago", "KataGo runs on your PC", "English, French, Japanese"],
+    "learn": {
+      "title": "Learn go",
+      "text": ["Ten chapters, from the board to the count: 51 steps to read or to play and 22 problems. Every word is defined before it is used; hover over it to see its definition again. Goban keeps the step where you stopped."],
+      "tabs": ["Lessons", "Rules of go", "Teaching game"],
+      "descriptions": ["After the ten chapters, two guided games against KataGo, on 9 × 9 then 13 × 13, four stones ahead.", "The Rules of go window sums up play, the end of a game, counting and the six rule sets, with diagrams. Each section links to the lessons that teach it.", "With the Teaching option, KataGo judges each of your moves. Past a loss set by the level, it stops you, shows its sequence and offers to take the move back."],
+      "shots": {
+        "lesson": { "alt": "The chapter Liberties: the card of the step with the definition of a liberty, and the board seen from above, the four liberties of a stone numbered", "caption": "Chapter 2, Liberties: a step to read." },
+        "rules": { "alt": "The Rules of go window, tab The game: turns, liberties and capture, with their diagrams and the link to lessons 1 to 4", "caption": "The Rules of go window." },
+        "teaching": { "alt": "A teaching game on 9 × 9: the card “This move loses 5 points, KataGo played E5” and KataGo’s sequence numbered on the board", "caption": "Teaching game: the move played, KataGo’s and its sequence." }
+      }
+    },
     "play": {
       "title": "Play",
       "cards": [
         { "label": "Offline", "title": "Against KataGo", "text": "At full strength, or at one of KataGo’s human-like levels, from 20 kyu to 9 dan, which imitate the play of a player of that rank.", "note": "Computed on the graphics card or the processor." },
-        { "label": "Offline", "title": "Two players", "text": "Free board: two players on the same computer.", "note": "No account needed." },
-        { "label": "Online", "title": "On Online-Go.com", "text": "Live games and their chat, challenges to other players, watched games.", "note": "Free OGS account, only to play online. Goban is not an official OGS client." }
+        { "label": "Offline", "title": "Ranked game", "text": "Your rank is computed from your ranked games against KataGo, which plays at your rank. Colours drawn at random, no handicap.", "note": "No advice, no undo, no estimate." },
+        { "label": "Offline", "title": "Two players", "text": "Free board: two players on the same computer, or one alone to try moves.", "note": "No account needed." },
+        { "label": "Online", "title": "On Online-Go.com", "text": "Live games, sorted and filtered by board size, level and speed, with their chat and the profile of the players. Challenges to other players, in byo-yomi or Fischer.", "note": "Free OGS account, only to play online. Playing online is a beta. Goban is not an official OGS client." }
       ],
       "features": [
+        ["Home", "At launch, Goban resumes the game left in progress against KataGo; otherwise, the welcome offers to play, to learn or to watch a game."],
         ["Board", "9 × 9, 13 × 13 or 19 × 19."],
         ["Rules", "Japanese, Chinese, Korean, AGA, New Zealand or Tromp-Taylor."],
         ["Balance", "Set the komi or give a handicap of 2 to 9 stones."],
-        ["Scoring", "KataGo marks dead stones. Adjust its selection with a click. The Rules of go window explains play and scoring."]
+        ["Scoring", "KataGo marks the dead chains; a click on a chain marks it dead or alive."],
+        ["Keyboard", "The arrows move a cursor on the board, Enter plays the stone, P passes."]
       ],
-      "figAlt": "The New game window: the opponent, the board size, the level, the colour, the rules, the komi and the handicap",
-      "figCaption": "The New game window."
+      "figAlt": "The window of a free game against KataGo: the board size, the level, the teaching option, the colour, the rules, the komi and the handicap",
+      "figCaption": "A free game against KataGo."
     },
     "analysis": {
       "title": "Analysis",
       "link": "Explore a game",
       "hints": ["Select the stone outlined in red to step through the next three moves.", "Drag the slider to compare the board with KataGo’s advice.", "Drag the slider to see the tea room by day and at night."],
-      "text": ["Follow KataGo’s graph move by move. Find the turning points and play on against KataGo from any position.", "KataGo estimates the score, areas of influence and winning chances for each candidate move. Hover over a move to see the sequence. The analysis is saved with the game."],
+      "text": ["Follow KataGo’s graph move by move, as winning chances or in points. Find the key moments and play on against KataGo from any position.", "KataGo estimates the score, the areas of influence and the points each candidate move loses. Hover over a move to see the sequence. The analysis is saved with the game."],
       "fairPlay": "On Online-Go.com, advice is disabled while you play or watch a live game. You can analyse it once it ends.",
       "preview": {
         "label": "Previews of the analysis",
@@ -82,7 +96,7 @@
         "board": "Board",
         "moves": "Candidate moves",
         "influence": "Areas of influence",
-        "movesDetail": "Move 16 · Black’s winning probability for each move",
+        "movesDetail": "Move 16 · in vermilion, Black’s best move and Black’s lead; on the others, the points they lose",
         "influenceDetail": "Move 16 · territory and influence estimated by KataGo",
         "showInfluence": "Show the areas of influence",
         "showMoves": "Show the candidate moves",
@@ -95,32 +109,30 @@
     },
     "games": {
       "title": "Your games",
-      "intro": "Goban saves every move in SGF format in Documents\\Goban\\Games. To import a game, drop its file onto the window.",
-      "tabs": ["List", "Game card", "Review"],
-      "descriptions": ["Find a game by player or date. Filter the list to see games against KataGo, online games or imported games.", "Hover over a game to see the position, players, rules, komi, handicap and move count.", "Find key moments on KataGo’s graph. Hover over a move to see the position and how the score changed."],
-      "online": "You can also download games you watch on Online-Go.com and analyse them once they end.",
-      "figAlt": "The Play panel: new game, the moves of the open game, the list of games with their preview",
-      "figCaption": "The game list in the Play panel.",
+      "text": ["Goban saves every move in SGF format in Documents\\Goban\\Games. To import a game, drop its file onto the window: its comments and marks show on the board, its variations in the list of moves.", "You can also download games you watch on Online-Go.com and analyse them once they end."],
+      "tabs": ["List", "Review", "End of game"],
+      "descriptions": ["Find a game by player or date, and filter the list: against KataGo, online or imported. Hover over a game to see its position, players, rules and move count.", "Find the key moments on KataGo’s graph. Hover over a move to see the position, the score and the winning chances again.", "At the end of a game against KataGo, it reads the game again and shows the three moves where you lost the most, with the one it would have played. A click opens the review on that move."],
       "shots": {
-        "card": {"alt": "The card of a 9×9 game against KataGo 5 kyu: a preview of the board, the state, the date, the players, the size, the rules, the komi, the handicap and the 62 moves", "caption": "The card of a game, on hover."},
-        "timeline": {"alt": "The review of a game: KataGo’s curve, the key moments in vermilion, and the tooltip of move 10 with the score lead, the winning probability and the board", "caption": "The review: KataGo’s curve and a key moment."}
+        "list": { "alt": "The list of games and, on hover, the card of a 9 × 9 game against KataGo: the board, the state, the date, the players, the size, the rules, the komi, the handicap and the 58 moves", "caption": "The list of games and the card of a game, on hover." },
+        "timeline": { "alt": "The review of a 13 × 13 game: KataGo’s graph, the key moments in vermilion and the tooltip of move 23, which loses 7 points, with White’s lead, Black’s chance to win and the board", "caption": "The review: KataGo’s graph and a key moment." },
+        "summary": { "alt": "The card Three moves to see again, beside the board: moves 23, 25 and 29, the points lost, KataGo’s move and the winning chances before and after", "caption": "End of game: three moves to see again." }
       }
     },
     "room": {
       "title": "The room",
-      "text": "Games are played in a Japanese tea room in 3D, open onto a garden.",
+      "text": "Games are played in a Japanese tea room in 3D, open onto a garden and its maple.",
       "features": [
         ["Seasons", "Let the four seasons pass or keep your favourite."],
-        ["Light", "A day lasts 6, 12 or 24 minutes. At night, the ceiling lamp, the andon and the lanterns light up."],
+        ["Light", "A day lasts 24 minutes, or 6 or 12 if you prefer. At night, the ceiling lamp, the andon and the lanterns light up."],
         ["Weather", "Drizzle in autumn and snow in winter."],
-        ["Camera", "Orbit the board or move freely around the room."]
+        ["Camera", "Orbit the board, turn your head, switch to the top view with T. In photo mode (F9), the camera moves freely and the photo is saved in Pictures › Goban."]
       ],
       "more": "Other details change with the season and time of day."
     },
     "visit": {
       "title": "The visit",
       "text": ["The Visit button lifts the camera: for 60 to 90 seconds, it walks through the room and the garden, stops on a few objects, then comes back to the board.", "The interface fades out; the focus follows the gaze. A click or a key brings you back to the board."],
-      "videoLabel": "A visit in Goban: the room on an autumn late afternoon, then the way out to the garden",
+      "videoLabel": "A visit in Goban: the room on an autumn late afternoon, the door open onto the maple, then the garden",
       "caption": "A visit, autumn, 4:50 pm · 20 seconds, no sound.",
       "pause": "Pause the video",
       "play": "Play the video"
@@ -128,12 +140,12 @@
     "image": {
       "title": "Picture and sound",
       "features": [
-        ["Quality", "On first launch, Goban tests your PC and selects Light, Balanced or Beautiful. The board and stones look the same at every setting."],
+        ["Quality", "On first launch, Goban measures your PC and selects Light, Balanced or Beautiful. The board and stones look the same at every setting."],
         ["Lighting", "The sun, moon and lamps cast soft shadows."],
         ["Focus", "Enable depth of field throughout the game, only during visits or never."],
-        ["Sound", "Five stone sounds and two music tracks. Music is off by default."]
+        ["Sound", "Five stone sounds, the sounds of the garden and two music tracks. Music is off by default."]
       ],
-      "figAlt": "The Graphics window: the three presets, the frame rate and the depth of field",
+      "figAlt": "The Graphics window: the Light, Balanced and Beautiful presets, their smoothness and the effects of the preset chosen",
       "figCaption": "The Graphics window."
     },
     "download": {
@@ -157,7 +169,7 @@
       "items": [
         { "q": "Do I need an account?", "a": "No. A free Online-Go.com account is needed only to play online. You sign in on the OGS page, in your browser: Goban never sees your password." },
         { "q": "What data is collected?", "a": "None by itamago. Games against KataGo stay on your computer; online, only OGS receives your moves and messages. Details in the ", "link": { "doc": "privacy", "text": "privacy policy" }, "after": "." },
-        { "q": "Is the game suitable for beginners?", "a": "KataGo plays from 20 kyu. The Rules of go window explains the game, the end of a game and the counting; it is not a tutorial." },
+        { "q": "Is the game suitable for beginners?", "a": "Yes. Ten chapters of lessons teach the rules on the board, then two guided games are played against KataGo, four stones ahead. At the first launch, Getting started shows the interface in eight steps." },
         { "q": "Which graphics card do I need?", "a": "A DirectX 12 compatible card. The minimum requirements have not been measured yet; at the first launch, Goban picks the preset suited to the computer." },
         { "q": "Mac, Linux, Steam Deck?", "a": "Goban runs on Windows only. There is no Mac or Linux version, and the Steam Deck is not supported." }
       ]

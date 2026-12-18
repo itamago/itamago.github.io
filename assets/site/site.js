@@ -34,11 +34,10 @@
     return;
   }
 
-  // Keep the footprint of all three panels so switching views never shifts the page.
-  var games = document.querySelector(".games");
-  if (games) {
-    var tabs = games.querySelectorAll('[role="tab"]');
-    function showGame(index, focus) {
+  // Each section of captures behind tabs : the footprint of all its panels kept, so switching views never shifts the page.
+  document.querySelectorAll(".gallery").forEach(function (gallery) {
+    var tabs = gallery.querySelectorAll('[role="tab"]');
+    function show(index, focus) {
       tabs.forEach(function (tab, i) {
         tab.tabIndex = i === index ? 0 : -1;
         tab.setAttribute("aria-selected", String(i === index));
@@ -48,19 +47,19 @@
       if (focus) tabs[index].focus({ preventScroll: true });
     }
     tabs.forEach(function (tab, i) {
-      tab.addEventListener("click", function () { showGame(i, false); });
+      tab.addEventListener("click", function () { show(i, false); });
       tab.addEventListener("keydown", function (event) {
         var count = tabs.length;
         var target = { ArrowLeft: (i + count - 1) % count, ArrowRight: (i + 1) % count, Home: 0, End: count - 1 }[event.key];
         if (target === undefined) return;
         event.preventDefault();
-        showGame(target, true);
+        show(target, true);
       });
     });
-    games.classList.add("is-tabbed");
-    games.querySelector(".preview-tabs").hidden = false;
-    showGame(0, false);
-  }
+    gallery.classList.add("is-tabbed");
+    gallery.querySelector(".preview-tabs").hidden = false;
+    show(0, false);
+  });
 
   // The dialog keeps focus inside and returns it to the capture on close.
   var zoom = document.querySelector(".lightbox");
