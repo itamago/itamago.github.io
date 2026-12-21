@@ -1,6 +1,6 @@
 """Copies the texts of Goban that the site publishes from the Ease repository into content/goban/.
 
-    py -3 tools/sync_goban.py [--ease C:/NERD/Code/ease]
+    py -3 tools/sync_goban.py [--ease <path of Ease, ..\ease by default>]
 
 Reads, never writes, in Ease:
   projects/Goban/package/EULA.txt, PRIVACY.md, RELEASE_NOTES.md, THIRD_PARTY_NOTICES.txt

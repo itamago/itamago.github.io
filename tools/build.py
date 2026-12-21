@@ -7,7 +7,7 @@ GitHub Pages publishes.
 Reads src/site.json (settings), src/i18n/<lang>.json (all the words of the site) and content/goban/* (the texts of
 Goban). Writes index.html (language choice), 404.html, sitemap.xml, robots.txt, <lang>/index.html (Goban),
 <lang>/legal/index.html, goban/<doc>/index.html (English, the original) and goban/<doc>/<lang>/index.html (the
-translations that content/goban has). Fails when any published file names the employer : Goban's distribution forbids it.
+translations that content/goban has). Fails when any published file names the employer or its acronym : Goban's distribution forbids it.
 Only the standard library is used.
 """
 import codecs
@@ -30,7 +30,7 @@ T        = {lang: json.load(open(os.path.join(ROOT, "src", "i18n", lang + ".json
 DRAFTS   = json.load(open(os.path.join(CONTENT, "drafts.json"), encoding="utf-8")) if os.path.isfile(os.path.join(CONTENT, "drafts.json")) else {}
 LOCALES  = {"fr": "fr_FR", "en": "en_US", "ja": "ja_JP"}
 ADDRESS   = re.compile(r"[A-Za-z0-9._%+-]+@itamago\.com", re.IGNORECASE)          # Only the contact of the site is published
-FORBIDDEN = re.compile(codecs.decode("avagraqb", "rot13"), re.IGNORECASE)  # the employer's name, encoded : this file is published too
+FORBIDDEN = re.compile(codecs.decode("avagraqb", "rot13") + r"|\b" + codecs.decode("areq", "rot13") + r"\b", re.IGNORECASE)  # the employer and its acronym, encoded : this file is published too
 
 # The texts of Goban : key in i18n, URL slug, file stem in content/goban, renderer
 DOCS = [
@@ -671,9 +671,10 @@ def sitemap(paths):
 # ----------------------------------------------------------------------------------------------------------------------
 
 def check_sources():
-    """Every text file of the repository, since the repository is public on GitHub : the old pages, the sources, the tools."""
+    """Every text file of the repository, since the repository is public on GitHub : the old pages, the sources, the tools.
+    Not the folders .gitignore keeps on this computer : the local test pages of _preview."""
     for base, folders, files in os.walk(ROOT):
-        folders[:] = [name for name in folders if name not in (".git", ".claude", "__pycache__")]
+        folders[:] = [name for name in folders if name not in (".git", ".claude", "__pycache__", "_preview")]
         for name in files:
             path = os.path.join(base, name)
             try:

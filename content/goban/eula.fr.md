@@ -83,7 +83,7 @@ En particulier, vous êtes responsable :
 
 ## 9. Confidentialité
 
-Notre politique de confidentialité, disponible à l'adresse [PRIVACY POLICY URL] et accessible depuis le Logiciel, explique quelles données le Logiciel traite et où elles sont envoyées.
+Notre politique de confidentialité, disponible à l'adresse https://www.itamago.com/goban/privacy/fr/ et accessible depuis le Logiciel, explique quelles données le Logiciel traite et où elles sont envoyées.
 
 ## 10. Résiliation
 

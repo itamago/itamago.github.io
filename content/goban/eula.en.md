@@ -83,7 +83,7 @@ In particular, you are responsible for:
 
 ## 9. Privacy
 
-Our privacy policy, at [PRIVACY POLICY URL] and reachable from the Software, explains what data the Software handles and where it goes.
+Our privacy policy, at https://www.itamago.com/goban/privacy/ and reachable from the Software, explains what data the Software handles and where it goes.
 
 ## 10. Termination
 
