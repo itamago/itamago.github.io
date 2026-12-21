@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F7F4EE">
 <link rel="icon" href="/assets/site/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site/fonts.css?v=53b25b60f5">
+<link rel="stylesheet" href="/assets/site/fonts.css?v=42b71bf892">
 <link rel="stylesheet" href="/assets/site/site.css?v=dbcac7ddc7">
 <link rel="stylesheet" href="/assets/site/motion.css?v=ab23f8f025">
 <script src="/assets/site/site.js?v=4521c7e9d6" defer></script>
@@ -38,11 +38,11 @@
 <h2 id="who-is-responsible">Who is responsible</h2>
 <p>Pacôme Danhiez, the publisher of Goban. Contact: <a href="mailto:contact@itamago.com">contact@itamago.com</a>.</p>
 <h2 id="what-stays-on-your-computer">What stays on your computer</h2>
-<ul><li><strong>Your games against KataGo</strong>, the go engine of Goban: it runs on this computer, on its graphics card or its processor. Nothing about these games is sent anywhere.</li><li><strong>Your settings</strong>: saved in a file on this computer.</li><li><strong>The log</strong>: a text file written on this computer, <code>Goban.log</code> in <code>%LOCALAPPDATA%\Goban</code>, to help fix problems. Each launch of Goban replaces it. It holds no password, no sign-in token and no chat message. About Goban opens its folder.</li></ul>
+<ul><li><strong>Your games</strong>: saved as SGF files in <code>Documents\Goban\Games</code>, with your rank against KataGo; a game file you open from another folder is saved in that folder. Your games against KataGo, the go engine of Goban, are played on this computer, on its graphics card or its processor: nothing about them is sent anywhere.</li><li><strong>Your settings</strong>: saved in a file on this computer, in <code>%LOCALAPPDATA%\Itamago\Goban</code>.</li><li><strong>The log</strong>: a text file written on this computer, <code>Goban.log</code> in <code>%LOCALAPPDATA%\Itamago\Goban</code>, to help fix problems. Each launch of Goban keeps the previous one as <code>Goban.previous.log</code> and replaces the older one. It holds no password, no sign-in token and no chat message. About Goban opens its folder.</li><li><strong>Crash reports</strong>: if Goban stops unexpectedly, a crash report (a minidump: part of what Goban held in memory at that moment) is written in <code>%LOCALAPPDATA%\Itamago\Goban\crashes</code>. It may hold a fragment of what Goban was showing, such as the name of a player. It stays on this computer: Goban never sends it, and you choose whether to send it to its publisher.</li></ul>
 <p>Goban sends nothing to its publisher. It has no advertising, no analytics and no tracking.</p>
 <h2 id="what-goes-to-online-go-com">What goes to Online-Go.com</h2>
 <p>Goban plays online through the Online Go Server ("OGS", <a href="https://online-go.com">https://online-go.com</a>), a third-party service.</p>
-<ul><li><strong>When Goban starts</strong>, it connects to online-go.com, without any account, to show the live games. As with any website, OGS then receives the IP address of your connection.</li><li><strong>When you sign in</strong>, the sign-in page of OGS opens in your browser: Goban never sees your password. OGS then gives Goban a sign-in token, which Goban keeps in memory while it runs, and never writes to a file.</li><li><strong>When you play, watch, challenge or chat</strong>, Goban sends your moves, your challenges and your chat messages to OGS, which shows them to the other players.</li></ul>
+<ul><li><strong>When Goban starts</strong>, it connects to online-go.com to show the live games: without any account, or with yours if you stayed signed in. As with any website, OGS then receives the IP address of your connection.</li><li><strong>When you sign in</strong>, the sign-in page of OGS opens in your browser: Goban never sees your password. OGS then gives Goban sign-in tokens. So that you stay signed in from one launch to the next, Goban keeps one of them in the Windows Credential Manager, protected by your Windows account; the others stay in memory while Goban runs. None is ever written to a file or to the log. Signing out deletes it from this computer and asks OGS to revoke it.</li><li><strong>When you play, watch or challenge</strong>, Goban sends your moves and your challenges to OGS, which shows them to the other players.</li></ul>
 <p>What OGS does with this data is described in its own privacy policy: <a href="https://online-go.com/docs/privacy-policy">https://online-go.com/docs/privacy-policy</a>.</p>
 <h2 id="the-components-of-microsoft">The components of Microsoft</h2>
 <p>Goban runs KataGo through ONNX Runtime and DirectML, components of Microsoft.</p>
@@ -50,7 +50,7 @@
 <h2 id="steam-and-the-microsoft-store">Steam and the Microsoft Store</h2>
 <p>If you obtained Goban through Steam or the Microsoft Store, that platform handles your account and the updates, under its own privacy policy.</p>
 <h2 id="your-rights">Your rights</h2>
-<p>Goban keeps no data about you outside your computer: uninstalling Goban and deleting its folders deletes the data above.</p>
+<p>Goban keeps no data about you outside your computer: uninstalling Goban and deleting its folders deletes the data above. If you stayed signed in to OGS, sign out first, or delete the entry that starts with Goban/OGS in the Windows Credential Manager.</p>
 <p>For the data held by OGS, Steam or Microsoft, contact them.</p>
 <p>For any question about this policy, or to exercise your rights under the General Data Protection Regulation (access, rectification, erasure, objection), contact <a href="mailto:contact@itamago.com">contact@itamago.com</a>. You may also lodge a complaint with your data protection authority; in France, the CNIL.</p>
 <h2 id="changes">Changes</h2>

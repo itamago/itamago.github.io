@@ -60,7 +60,7 @@
         { "label": "Offline", "title": "Against KataGo", "text": "At full strength, or at one of KataGo’s human-like levels, from 20 kyu to 9 dan, which imitate the play of a player of that rank.", "note": "Computed on the graphics card or the processor." },
         { "label": "Offline", "title": "Ranked game", "text": "Your rank is computed from your ranked games against KataGo, which plays at your rank. Colours drawn at random, no handicap.", "note": "No advice, no undo, no estimate." },
         { "label": "Offline", "title": "Two players", "text": "Free board: two players on the same computer, or one alone to try moves.", "note": "No account needed." },
-        { "label": "Online", "title": "On Online-Go.com", "text": "Live games, sorted and filtered by board size, level and speed, with their chat and the profile of the players. Challenges to other players, in byo-yomi or Fischer.", "note": "Free OGS account, only to play online. Playing online is a beta. Goban is not an official OGS client." }
+        { "label": "Online", "title": "On Online-Go.com", "text": "Live games, sorted and filtered by board size, level and speed, with the profile of the players. Challenges to other players, in byo-yomi or Fischer. Chatting with the players is coming soon: we are tuning it to the rules of the Microsoft Store first.", "note": "Free OGS account, only to play online. Playing online is a beta. Goban is not an official OGS client." }
       ],
       "features": [
         ["Home", "At launch, Goban resumes the game left in progress against KataGo; otherwise, the welcome offers to play, to learn or to watch a game."],
@@ -168,7 +168,7 @@
       "title": "Frequently asked questions",
       "items": [
         { "q": "Do I need an account?", "a": "No. A free Online-Go.com account is needed only to play online. You sign in on the OGS page, in your browser: Goban never sees your password." },
-        { "q": "What data is collected?", "a": "None by itamago. Games against KataGo stay on your computer; online, only OGS receives your moves and messages. Details in the ", "link": { "doc": "privacy", "text": "privacy policy" }, "after": "." },
+        { "q": "What data is collected?", "a": "None by itamago. Games against KataGo stay on your computer; online, only OGS receives your moves and your challenges. Details in the ", "link": { "doc": "privacy", "text": "privacy policy" }, "after": "." },
         { "q": "Is the game suitable for beginners?", "a": "Yes. Ten chapters of lessons teach the rules on the board, then two guided games are played against KataGo, four stones ahead. At the first launch, Getting started shows the interface in eight steps." },
         { "q": "Which graphics card do I need?", "a": "A DirectX 12 compatible card. The minimum requirements have not been measured yet; at the first launch, Goban picks the preset suited to the computer." },
         { "q": "Mac, Linux, Steam Deck?", "a": "Goban runs on Windows only. There is no Mac or Linux version, and the Steam Deck is not supported." }

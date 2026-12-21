@@ -1,7 +1,7 @@
 GOBAN THIRD-PARTY NOTICES
 =========================
 
-Goban 0.1.0 is built on the EaseSDK, Copyright (c) 2007-2026 Pacome Danhiez.
+Goban 1.0.0 is built on the EaseSDK, Copyright (c) 2007-2026 Pacome Danhiez.
 
 Goban includes the third-party software, fonts, neural networks and assets
 listed below. Their license texts are in the "licenses" folder next to
@@ -185,6 +185,12 @@ cannot use a Reserved Font Name.
   SIL Open Font License 1.1. licenses/NotoSansJP-OFL.txt
   The text of the interface: Latin, kana and kanji (player names).
 
+- Noto Sans Mono 2.000, Regular
+  Copyright 2015 Google Inc. All Rights Reserved. From the Noto fonts of
+  Google (https://github.com/notofonts/latin-greek-cyrillic), unmodified.
+  SIL Open Font License 1.1. licenses/NotoSansMono-OFL.txt
+  The keys to type, in the interface.
+
 - Shippori Mincho, SemiBold
   Copyright 2021 The Shippori Mincho Project Authors
   (https://github.com/fontdasu/ShipporiMincho). From
@@ -197,6 +203,11 @@ cannot use a Reserved Font Name.
   Bitstream Vera Fonts, Copyright (c) 2003 by Bitstream, Inc.; Arev Fonts,
   Copyright (c) 2006 by Tavmjong Bah; DejaVu changes are in the public domain.
   licenses/DejaVuSans-LICENSE.txt
+
+- DejaVu Sans Mono 2.37
+  Bitstream Vera Fonts, Copyright (c) 2003 by Bitstream, Inc.; DejaVu changes
+  are in the public domain. The fixed-width font of the engine.
+  licenses/DejaVuSansMono-LICENSE.txt
 
 - M PLUS 1 Code 1.002
   Copyright 2021 The M+ FONTS Project Authors
@@ -227,6 +238,90 @@ cannot use a Reserved Font Name.
   you solely for use as part of Goban. You may not extract, copy or use it, in
   whole or in part, outside of Goban.
 
+- The butterflies are photogrammetry scans of Japanese specimens by ffish.asia /
+  floraZia.com (https://sketchfab.com/ffishAsia-and-floraZia), turned into
+  animated models for Goban. 67 of them are dedicated to the public domain
+  under CC0 1.0 and credited here with thanks; one is under CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/) : "Small White, Pieris rapae"
+  (male) by ffish.asia / floraZia.com
+  (https://sketchfab.com/3d-models/none-73d3b1c6da524a3294d97e5010dab4da).
+
+- The spiders are photogrammetry scans of Japanese specimens by ffish.asia /
+  floraZia.com (https://sketchfab.com/ffishAsia-and-floraZia), turned into
+  animated models for Goban, dedicated to the public domain under CC0 1.0 and
+  credited here with thanks.
+
+- The goldfish of the stone basin is a photogrammetry scan of a specimen by
+  ffish.asia / floraZia.com
+  (https://sketchfab.com/3d-models/0f6de63d38c1410983b5a6a5c43fb8ea), turned
+  into an animated model for Goban (recoloured orange and yellow),
+  dedicated to the public domain under CC0 1.0 and credited here with thanks.
+
+- The moths are photogrammetry scans of Japanese specimens by ffish.asia /
+  floraZia.com (https://sketchfab.com/ffishAsia-and-floraZia), turned into
+  animated models for Goban, dedicated to the public domain under CC0 1.0 and
+  credited here with thanks.
+
+- The shells of the snails are photogrammetry scans of Japanese specimens by
+  ffish.asia / floraZia.com (https://sketchfab.com/ffishAsia-and-floraZia),
+  dedicated to the public domain under CC0 1.0 and credited here with thanks ;
+  their bodies, and the fireflies, are modelled for Goban.
+
+- The birds are made from three models under CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/), reworked for Goban (fewer
+  triangles, clips renamed and some poses corrected, the heron's colours):
+  - the crow : "Animated Crow" by emptypen2477
+    (https://sketchfab.com/3d-models/animated-crow-0609852ae9084d8a8643517e4eae68e1);
+  - the heron : "American Bittern - in Flight" by osuecampus, Oregon State
+    University Ecampus
+    (https://sketchfab.com/3d-models/american-bittern-in-flight-f9148d6c4baa41c9b50003c0d96a6501);
+  - the sparrow : "Song Sparrow - in Flight" by osuecampus, Oregon State
+    University Ecampus
+    (https://sketchfab.com/3d-models/song-sparrow-in-flight-1617172435ed42cbbf2d410450398f85).
+
+- The maple of the garden is grown for Goban. Its leaves are made from two
+  photogrammetry scans by ffish.asia / floraZia.com:
+  - "Japanese Maple, Acer palmatum"
+    (https://sketchfab.com/3d-models/none-889aca0c32e64d84b03c1630246b4d7b);
+  - "Maple, Acer sp."
+    (https://sketchfab.com/3d-models/none-39e50fdcdc254105bbfc266c0df640d8).
+  Its bark is "Bark 011" by ambientCG (https://ambientcg.com/a/Bark011).
+  All three are dedicated to the public domain under CC0 1.0 and credited here
+  with thanks.
+
+- The water lily of the stone basin is made for Goban from a photogrammetry
+  scan by ffish.asia / floraZia.com: "CC0 スイレン Water Lily, Nymphaea cv."
+  (https://sketchfab.com/3d-models/cc0-water-lily-nymphaea-cv-e7830f486a0248b6b894f3e7a63b8c16),
+  its leaves and the colours of its flower taken from it, dedicated to the
+  public domain under CC0 1.0 and credited here with thanks.
+
+- The grass, the plants and the gravel of the garden use textures from
+  Poly Haven (https://polyhaven.com), dedicated to the public domain under
+  CC0 1.0 and credited here with thanks:
+  - the blades, leaves and petals are cut from "Grass Medium 02" and
+    "Shrub Sorrel 01" by Rico Cilliers, and "Periwinkle Plant" by Amal Kumar;
+  - the textures of the gravel come from "Clean Pebbles" by Dario Barresi and
+    Charlotte Baglioni.
+
+
+PAINTINGS
+---------
+
+The hanging scroll of the alcove changes with the seasons. The four paintings
+are in the public domain, their photographs released by their museums without
+restriction. No credit is required; they are credited here with thanks.
+
+- Spring : "Plum Tree" by Ogata Korin, c. 1700. The Cleveland Museum of Art,
+  1983.10 (https://www.clevelandart.org/art/1983.10). CC0 1.0.
+- Summer : "Blue Iris" by Nakamura Hochu, early 19th century. Minneapolis
+  Institute of Art, 2013.30.11 (https://collections.artsmia.org/art/118212).
+  Public domain.
+- Autumn : "Kingfisher and Maple Leaves" by Minagawa Kien, 1803. Minneapolis
+  Institute of Art, 2013.29.335 (https://collections.artsmia.org/art/117402).
+  Public domain.
+- Winter : "Snow Landscape" by Yosa Buson, mid-1770s. The Cleveland Museum of
+  Art, 1997.111 (https://www.clevelandart.org/art/1997.111). CC0 1.0.
+
 
 AUDIO
 -----
@@ -237,8 +332,16 @@ they are credited here with thanks.
 
 - "GoStoneSounds" by billhails2 (https://freesound.org/s/588317/), cut into
   the five sounds of the stones. CC0 1.0.
-- "Oriental flute" by t-man95 (https://freesound.org/s/553217/). CC0 1.0.
-- "Lotus music" by nemaavla (https://freesound.org/s/507957/). CC0 1.0.
+- "breeze.wav" by keweldog (https://freesound.org/s/181801/), looped into
+  the wind of the garden. CC0 1.0.
+- "tsukubai loop" by TheWandermiles (https://freesound.org/s/611000/), cut
+  into the six drops of the stone basin. CC0 1.0.
+
+The other sounds and those of the interface were generated for Goban with
+Stable Audio 3 (Small-SFX and Medium) by Stability AI, under the Stability AI
+Community License (https://stability.ai/community-license-agreement).
+Powered by Stability AI.
+Some stones were generated from the five stones above, given as examples.
 
 
 MICROSOFT VISUAL C++ RUNTIME

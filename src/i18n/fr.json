@@ -60,7 +60,7 @@
         { "label": "Hors ligne", "title": "Contre KataGo", "text": "À pleine force, ou à l’un des niveaux humains de KataGo, de 20 kyu à 9 dan, qui imitent le jeu d’un joueur de ce rang.", "note": "Calculé sur la carte graphique ou le processeur." },
         { "label": "Hors ligne", "title": "Partie classée", "text": "Votre rang se calcule sur vos parties classées contre KataGo, qui joue à votre rang. Couleurs tirées au hasard, sans handicap.", "note": "Sans conseils, sans annulation, sans estimation." },
         { "label": "Hors ligne", "title": "À deux", "text": "Plateau libre : deux joueurs sur le même ordinateur, ou un seul pour essayer des coups.", "note": "Sans compte." },
-        { "label": "En ligne", "title": "Sur Online-Go.com", "text": "Parties en direct, triées et filtrées par taille, niveau et cadence, avec leur discussion et la fiche des joueurs. Défis à d’autres joueurs, en byo-yomi ou en Fischer.", "note": "Compte OGS gratuit, seulement pour jouer en ligne. Le jeu en ligne est en bêta. Goban n’est pas un client officiel d’OGS." }
+        { "label": "En ligne", "title": "Sur Online-Go.com", "text": "Parties en direct, triées et filtrées par taille, niveau et cadence, avec la fiche des joueurs. Défis à d’autres joueurs, en byo-yomi ou en Fischer. La discussion avec les joueurs arrive bientôt, le temps de l’accorder aux règles du Microsoft Store.", "note": "Compte OGS gratuit, seulement pour jouer en ligne. Le jeu en ligne est en bêta. Goban n’est pas un client officiel d’OGS." }
       ],
       "features": [
         ["Accueil", "Au lancement, Goban reprend la partie laissée en cours contre KataGo ; sinon, l’accueil propose de jouer, d’apprendre ou de regarder une partie."],
@@ -168,7 +168,7 @@
       "title": "Questions fréquentes",
       "items": [
         { "q": "Faut-il un compte ?", "a": "Non. Un compte Online-Go.com, gratuit, sert seulement à jouer en ligne. La connexion se fait sur la page d’OGS, dans votre navigateur : Goban ne voit jamais votre mot de passe." },
-        { "q": "Quelles données sont collectées ?", "a": "Aucune par itamago. Les parties contre KataGo restent sur votre ordinateur ; en ligne, seul OGS reçoit vos coups et vos messages. Détail dans la ", "link": { "doc": "privacy", "text": "politique de confidentialité" }, "after": "." },
+        { "q": "Quelles données sont collectées ?", "a": "Aucune par itamago. Les parties contre KataGo restent sur votre ordinateur ; en ligne, seul OGS reçoit vos coups et vos défis. Détail dans la ", "link": { "doc": "privacy", "text": "politique de confidentialité" }, "after": "." },
         { "q": "Le jeu convient-il aux débutants ?", "a": "Oui. Dix chapitres de leçons enseignent les règles sur le goban, puis deux parties guidées se jouent contre KataGo avec quatre pierres d’avance. Au premier lancement, une prise en main de huit étapes présente l’interface." },
         { "q": "Quelle carte graphique faut-il ?", "a": "Une carte compatible DirectX 12. La configuration minimale n’est pas encore mesurée ; au premier lancement, Goban choisit le réglage adapté à l’ordinateur." },
         { "q": "Mac, Linux, Steam Deck ?", "a": "Goban fonctionne sous Windows uniquement. Il n’existe pas de version Mac ou Linux, et le Steam Deck n’est pas pris en charge." }
