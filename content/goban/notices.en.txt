@@ -59,6 +59,10 @@ ENGINE
   Copyright (C) 2011 Morten S. Mikkelsen. zlib License.
   licenses/mikktspace-LICENSE.txt
 
+- Cloud Surfing (the sky and its volumetric clouds, ported into the engine)
+  Copyright (c) 2026 Lumaris. MIT License.
+  licenses/CloudSurfing-LICENSE.txt
+
 - fcpp (Frexx C Preprocessor)
   Copyright (c) Daniel Stenberg 1993-2011. BSD license.
   licenses/fcpp-README.txt
