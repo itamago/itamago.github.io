@@ -1,6 +1,6 @@
 # Notes de version
 
-## 1.0.0 - [DATE]
+## 1.0.0 - 21 décembre 2026
 
 La première version de Goban : un jeu de go dans une salle de thé japonaise, avec KataGo.
 

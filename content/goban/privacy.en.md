@@ -1,6 +1,6 @@
 # Goban - Privacy policy
 
-*Last updated: [DATE]*
+*Last updated: December 21, 2026*
 
 Goban is a game of go that runs on your computer. This policy explains what data Goban handles, where it goes, and your rights.
 
