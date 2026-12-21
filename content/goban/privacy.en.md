@@ -13,7 +13,7 @@ Pacôme Danhiez, the publisher of Goban. Contact: [contact@itamago.com](mailto:c
 - **Your games**: saved as SGF files in `Documents\Goban\Games`, with your rank against KataGo; a game file you open from another folder is saved in that folder. Your games against KataGo, the go engine of Goban, are played on this computer, on its graphics card or its processor: nothing about them is sent anywhere.
 - **Your settings**: saved in a file on this computer, in `%LOCALAPPDATA%\Itamago\Goban`.
 - **The log**: a text file written on this computer, `Goban.log` in `%LOCALAPPDATA%\Itamago\Goban`, to help fix problems. Each launch of Goban keeps the previous one as `Goban.previous.log` and replaces the older one. It holds no password, no sign-in token and no chat message. About Goban opens its folder.
-- **Crash reports**: if Goban stops unexpectedly, a crash report (a minidump: part of what Goban held in memory at that moment) is written in `%LOCALAPPDATA%\Itamago\Goban\crashes`. It may hold a fragment of what Goban was showing, such as a chat message. It stays on this computer: Goban never sends it, and you choose whether to send it to its publisher.
+- **Crash reports**: if Goban stops unexpectedly, a crash report (a minidump: part of what Goban held in memory at that moment) is written in `%LOCALAPPDATA%\Itamago\Goban\crashes`. It may hold a fragment of what Goban was showing, such as the name of a player. It stays on this computer: Goban never sends it, and you choose whether to send it to its publisher.
 
 Goban sends nothing to its publisher. It has no advertising, no analytics and no tracking.
 
@@ -23,7 +23,7 @@ Goban plays online through the Online Go Server ("OGS", https://online-go.com), 
 
 - **When Goban starts**, it connects to online-go.com to show the live games: without any account, or with yours if you stayed signed in. As with any website, OGS then receives the IP address of your connection.
 - **When you sign in**, the sign-in page of OGS opens in your browser: Goban never sees your password. OGS then gives Goban sign-in tokens. So that you stay signed in from one launch to the next, Goban keeps one of them in the Windows Credential Manager, protected by your Windows account; the others stay in memory while Goban runs. None is ever written to a file or to the log. Signing out deletes it from this computer and asks OGS to revoke it.
-- **When you play, watch, challenge or chat**, Goban sends your moves, your challenges and your chat messages to OGS, which shows them to the other players.
+- **When you play, watch or challenge**, Goban sends your moves and your challenges to OGS, which shows them to the other players.
 
 What OGS does with this data is described in its own privacy policy: https://online-go.com/docs/privacy-policy.
 

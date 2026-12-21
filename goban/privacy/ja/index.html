@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F7F4EE">
 <link rel="icon" href="/assets/site/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site/fonts.css?v=ddebef0cba">
+<link rel="stylesheet" href="/assets/site/fonts.css?v=42b71bf892">
 <link rel="stylesheet" href="/assets/site/site.css?v=dbcac7ddc7">
 <link rel="stylesheet" href="/assets/site/motion.css?v=ab23f8f025">
 <script src="/assets/site/site.js?v=4521c7e9d6" defer></script>
@@ -38,11 +38,11 @@
 <h2 id="責任者">責任者</h2>
 <p>Goban の発行者である Pacôme Danhiez です。連絡先：<a href="mailto:contact@itamago.com">contact@itamago.com</a></p>
 <h2 id="お使いのコンピューターに残るもの">お使いのコンピューターに残るもの</h2>
-<ul><li><strong>対局</strong>：SGF ファイルとして <code>Documents\Goban\Games</code> に、KataGo に対する棋力とともに保存されます。別のフォルダーから開いた棋譜ファイルは、そのフォルダーに保存されます。KataGo は Goban の囲碁エンジンで、KataGo との対局はこのコンピューター上のグラフィックスカードまたはプロセッサーで行われます。これらの対局に関する情報は、どこにも送信されません。</li><li><strong>設定</strong>：このコンピューター上の <code>%LOCALAPPDATA%\Itamago\Goban</code> にあるファイルに保存されます。</li><li><strong>ログ</strong>：問題の修正に役立てるため、このコンピューター上の <code>%LOCALAPPDATA%\Itamago\Goban</code> に、テキストファイル <code>Goban.log</code> として書き込まれます。Goban を起動するたびに、前回のログを <code>Goban.previous.log</code> として残し、それより古いものは置き換えられます。パスワード、ログイン用トークン、チャットのメッセージは含まれません。Goban の「情報」画面から、このフォルダーを開くことができます。</li><li><strong>クラッシュレポート</strong>：Goban が予期せず終了した場合、クラッシュレポート（ミニダンプ：その時点で Goban がメモリ上に保持していた内容の一部）が <code>%LOCALAPPDATA%\Itamago\Goban\crashes</code> に書き込まれます。チャットのメッセージなど、Goban が表示していた内容の断片が含まれることがあります。このレポートはこのコンピューター上に残り、Goban が送信することはありません。発行者に送るかどうかは、お客様が選びます。</li></ul>
+<ul><li><strong>対局</strong>：SGF ファイルとして <code>Documents\Goban\Games</code> に、KataGo に対する棋力とともに保存されます。別のフォルダーから開いた棋譜ファイルは、そのフォルダーに保存されます。KataGo は Goban の囲碁エンジンで、KataGo との対局はこのコンピューター上のグラフィックスカードまたはプロセッサーで行われます。これらの対局に関する情報は、どこにも送信されません。</li><li><strong>設定</strong>：このコンピューター上の <code>%LOCALAPPDATA%\Itamago\Goban</code> にあるファイルに保存されます。</li><li><strong>ログ</strong>：問題の修正に役立てるため、このコンピューター上の <code>%LOCALAPPDATA%\Itamago\Goban</code> に、テキストファイル <code>Goban.log</code> として書き込まれます。Goban を起動するたびに、前回のログを <code>Goban.previous.log</code> として残し、それより古いものは置き換えられます。パスワード、ログイン用トークン、チャットのメッセージは含まれません。Goban の「情報」画面から、このフォルダーを開くことができます。</li><li><strong>クラッシュレポート</strong>：Goban が予期せず終了した場合、クラッシュレポート（ミニダンプ：その時点で Goban がメモリ上に保持していた内容の一部）が <code>%LOCALAPPDATA%\Itamago\Goban\crashes</code> に書き込まれます。プレイヤーの名前など、Goban が表示していた内容の断片が含まれることがあります。このレポートはこのコンピューター上に残り、Goban が送信することはありません。発行者に送るかどうかは、お客様が選びます。</li></ul>
 <p>Goban は、発行者に何も送信しません。広告、アクセス解析、トラッキングは一切ありません。</p>
 <h2 id="online-go-com-に送信されるもの">Online-Go.com に送信されるもの</h2>
 <p>Goban は、第三者のサービスである Online Go Server（「OGS」、<a href="https://online-go.com）を通じて、オンライン対局を行います。">https://online-go.com）を通じて、オンライン対局を行います。</a></p>
-<ul><li><strong>Goban の起動時</strong>、進行中の対局を表示するために online-go.com に接続します。通常はアカウントなしで接続しますが、ログイン状態を保持している場合は、お客様のアカウントで接続します。一般的なウェブサイトと同様に、このとき OGS は、お客様の接続元の IP アドレスを受け取ります。</li><li><strong>ログインするとき</strong>、OGS のログインページがお使いのブラウザーで開きます。Goban がお客様のパスワードを目にすることはありません。その後、OGS が Goban にログイン用トークンを渡します。次回の起動時もログイン状態を保てるよう、Goban はそのうちの一つを、お客様の Windows アカウントによって保護される Windows の資格情報マネージャーに保存します。その他のトークンは、Goban の実行中のみメモリー上に保持されます。いずれのトークンも、ファイルやログに書き込まれることはありません。ログアウトすると、Goban はこのトークンをこのコンピューターから削除し、OGS にその無効化を依頼します。</li><li><strong>対局、観戦、対局の申し込み、チャットを行うとき</strong>、Goban は、お客様の着手、対局の申し込み、チャットのメッセージを OGS に送信し、OGS はそれらを他のプレイヤーに表示します。</li></ul>
+<ul><li><strong>Goban の起動時</strong>、進行中の対局を表示するために online-go.com に接続します。通常はアカウントなしで接続しますが、ログイン状態を保持している場合は、お客様のアカウントで接続します。一般的なウェブサイトと同様に、このとき OGS は、お客様の接続元の IP アドレスを受け取ります。</li><li><strong>ログインするとき</strong>、OGS のログインページがお使いのブラウザーで開きます。Goban がお客様のパスワードを目にすることはありません。その後、OGS が Goban にログイン用トークンを渡します。次回の起動時もログイン状態を保てるよう、Goban はそのうちの一つを、お客様の Windows アカウントによって保護される Windows の資格情報マネージャーに保存します。その他のトークンは、Goban の実行中のみメモリー上に保持されます。いずれのトークンも、ファイルやログに書き込まれることはありません。ログアウトすると、Goban はこのトークンをこのコンピューターから削除し、OGS にその無効化を依頼します。</li><li><strong>対局、観戦、対局の申し込みを行うとき</strong>、Goban は、お客様の着手と対局の申し込みを OGS に送信し、OGS はそれらを他のプレイヤーに表示します。</li></ul>
 <p>OGS がこれらのデータをどのように扱うかについては、OGS 自身のプライバシーポリシーに記載されています：<a href="https://online-go.com/docs/privacy-policy">https://online-go.com/docs/privacy-policy</a></p>
 <h2 id="microsoft-のコンポーネント">Microsoft のコンポーネント</h2>
 <p>Goban は、Microsoft のコンポーネントである ONNX Runtime と DirectML を通じて KataGo を実行します。</p>

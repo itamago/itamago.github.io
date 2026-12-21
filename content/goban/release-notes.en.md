@@ -13,7 +13,7 @@ The first version of Goban: a game of go in a Japanese tea room, with KataGo.
 - **SGF files** opened where they are: their comments, marks and variations shown, your analysis written back into them, the charsets of Chinese, Japanese and Korean servers read.
 - **Advice from KataGo**: its best moves and the zones of influence, drawn on the board.
 - **The game in the view**: the players at the top, Pass, Resign, Undo and the review of the moves under the board, a top view in one key, the keyboard to play.
-- **Online-Go.com**: sign in, watch live games with their clocks and their chat, send challenges, byo-yomi included.
+- **Online-Go.com**: sign in, watch live games with their clocks, send challenges, byo-yomi included.
 - **Playing online is a beta**, labelled so in the game: challenges and your own games on Online-Go.com are not fully tested yet; watching live games is not concerned.
 - **The tea room**, lit by its window, with a camera that turns around the board or looks around the room; the hours turn (a day lasts 24 minutes by default) and the seasons pass, with the rain, the frost and the snow, the birds and the butterflies of the garden.
 - **A photo mode** and **full screen** (F11).

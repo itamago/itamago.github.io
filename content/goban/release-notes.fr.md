@@ -13,7 +13,7 @@ La première version de Goban : un jeu de go dans une salle de thé japonaise, 
 - **Les fichiers SGF** ouverts là où ils sont : leurs commentaires, leurs marques et leurs variantes affichés, votre analyse enregistrée dedans, les jeux de caractères des serveurs chinois, japonais et coréens lus.
 - **Les conseils de KataGo** : ses meilleurs coups et les zones d'influence, dessinés sur le goban.
 - **La partie dans la vue** : les joueurs en haut, Passer, Abandonner, Annuler le coup et la revue des coups sous le goban, la vue du dessus d'une touche, le clavier pour jouer.
-- **Online-Go.com** : connectez-vous, suivez les parties en direct avec leurs pendules et leur discussion, envoyez des défis, byo-yomi compris.
+- **Online-Go.com** : connectez-vous, suivez les parties en direct avec leurs pendules, envoyez des défis, byo-yomi compris.
 - **Le jeu en ligne est en bêta**, signalé comme tel dans le jeu : les défis et vos propres parties sur Online-Go.com ne sont pas encore entièrement testés ; suivre les parties en direct n'est pas concerné.
 - **La salle de thé**, éclairée par sa fenêtre, avec une caméra qui tourne autour du goban ou regarde autour de la pièce ; les heures tournent (une journée dure 24 minutes par défaut) et les saisons passent, avec la pluie, le givre et la neige, les oiseaux et les papillons du jardin.
 - **Un mode photo** et **le plein écran** (F11).
