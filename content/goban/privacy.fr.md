@@ -1,6 +1,6 @@
 # Goban - Politique de confidentialité
 
-*Dernière mise à jour : [DATE]*
+*Dernière mise à jour : 21 décembre 2026*
 
 Goban est un jeu de go qui s'exécute sur votre ordinateur. La présente politique explique quelles données Goban traite, où elles vont, et quels sont vos droits.
 

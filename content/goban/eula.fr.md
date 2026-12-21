@@ -1,6 +1,6 @@
 # Goban - Contrat de licence utilisateur final
 
-*Dernière mise à jour : [DATE]*
+*Dernière mise à jour : 21 décembre 2026*
 
 ## 1. À propos du présent contrat
 

@@ -1,6 +1,6 @@
 # Goban - End user license agreement
 
-*Last updated: [DATE]*
+*Last updated: December 21, 2026*
 
 ## 1. About this agreement
 
