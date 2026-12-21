@@ -1,11 +1,11 @@
 {
-  "eula.en": true,
-  "eula.fr": true,
-  "eula.ja": true,
+  "eula.en": false,
+  "eula.fr": false,
+  "eula.ja": false,
   "notices.en": false,
-  "privacy.en": true,
-  "privacy.fr": true,
-  "privacy.ja": true,
+  "privacy.en": false,
+  "privacy.fr": false,
+  "privacy.ja": false,
   "release-notes.en": false,
   "release-notes.fr": false,
   "release-notes.ja": false
