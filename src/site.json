@@ -7,9 +7,9 @@
   "publisher": "Pacôme Danhiez",
   "publisherAddress": null,
   "goban": {
-    "version": null,
+    "version": "1.0.0",
     "steamUrl": null,
-    "msStoreUrl": null,
+    "msStoreUrl": "https://apps.microsoft.com/detail/9NM1PKSW8KH2",
     "diskSize": null,
     "minSpecs": null,
     "gameLanguages": ["en", "fr", "ja"],
