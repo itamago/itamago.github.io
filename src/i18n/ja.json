@@ -158,7 +158,7 @@
       "specs": {
         "system": ["OS", "Windows 10（22H2）/ 11、64ビット"],
         "graphics": ["グラフィック", "DirectX 12対応のグラフィックカード"],
-        "disk": ["ストレージ", ""],
+        "disk": ["ストレージ", "{installed} GB（ダウンロードは{download} GB）"],
         "languages": ["対応言語", ""],
         "internet": ["インターネット", "オンライン対局時のみ必要"]
       },

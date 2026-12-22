@@ -10,7 +10,7 @@
     "version": "1.0.0",
     "steamUrl": null,
     "msStoreUrl": "https://apps.microsoft.com/detail/9NM1PKSW8KH2",
-    "diskSize": null,
+    "diskSize": { "installed": "1.8", "download": "1.2" },
     "minSpecs": null,
     "gameLanguages": ["en", "fr", "ja"],
     "showFairPlay": true

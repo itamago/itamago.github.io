@@ -543,7 +543,10 @@ def home(lang):
         languages = languages[:1].upper() + languages[1:]
     specs = [("system", d["specs"]["system"][1]), ("graphics", graphics)]
     if cfg["diskSize"]:
-        specs.append(("disk", cfg["diskSize"]))
+        disk = d["specs"]["disk"][1]
+        for key, value in cfg["diskSize"].items():      # sizes in GB, 10^9 bytes
+            disk = disk.replace("{%s}" % key, value.replace(".", ",") if lang == "fr" else value)
+        specs.append(("disk", disk))
     specs += [("languages", languages), ("internet", d["specs"]["internet"][1])]
     version = '<p class="download-by">itamago%s</p>' % (" · " + e(d["version"].replace("{version}", cfg["version"])) if cfg["version"] else "")
     download = ('<section class="download" id="download" aria-labelledby="download-title"><div class="wrap"><div class="download-card">'
