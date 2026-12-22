@@ -6,7 +6,7 @@
   "contact": "contact@itamago.com",
   "publisher": "Pacôme Danhiez",
   "publisherAddress": null,
-  "goatcounter": null,
+  "goatcounter": "itamago",
   "goban": {
     "version": "1.0.0",
     "steamUrl": null,
