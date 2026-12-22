@@ -12,7 +12,7 @@ RE_ITEM_OL  = re.compile(r"^\d+[.)]\s+(.*)$")
 RE_RULE     = re.compile(r"^(-{3,}|\*{3,})\s*$")
 RE_CODE     = re.compile(r"`([^`]+)`")
 RE_LINK     = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
-RE_URL      = re.compile(r"(?<![\w/\"'=])(https?://[^\s<>()]*[^\s<>().,;:!?\"'])")
+RE_URL      = re.compile(r"(?<![\w/\"'=])(https?://(?:(?![<>()])[!-~])*(?![<>().,;:!?\"'])[!-~])")    # ASCII only : no space ends an address in Chinese or Japanese
 RE_MAIL     = re.compile(r"(?<![\w.:/@])([\w.+-]+@[\w-]+(?:\.[\w-]+)+)")
 RE_BOLD     = re.compile(r"\*\*(.+?)\*\*")
 RE_ITALIC   = re.compile(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])")

@@ -1,0 +1,241 @@
+{
+  "name": "Čeština",
+  "langLabel": "Jazyk",
+  "decimal": ",",
+  "skip": "Přejít k obsahu",
+  "home": {
+    "title": "Goban — hra go ve 3D pro Windows · itamago",
+    "description": "Goban je hra go ve 3D pro Windows, zdarma: lekce pro začátek, partie proti KataGo, ve dvou na jednom počítači nebo online na Online-Go.com. Čajovna se mění s ročními obdobími a denní dobou.",
+    "brandLabel": "itamago, úvodní stránka",
+    "navLabel": "Hlavní navigace",
+    "nav": { "learn": "Výuka", "play": "Hra", "analysis": "Analýza", "room": "Čajovna", "faq": "Dotazy", "download": "Stáhnout" },
+    "sub": "Hra go ve 3D pro Windows",
+    "lead": "Lekce, ve kterých se naučíte go, partie proti KataGo, ve dvou na tomtéž počítači nebo online na Online-Go.com.",
+    "ctaDownload": "Stáhnout",
+    "ctaVisit": "Prohlídka čajovny",
+    "meta": "Zdarma · Windows 10 a 11 · Bez reklam",
+    "reel": {
+      "scenes": "Scény",
+      "seasons": {"spring": "Jaro", "summer": "Léto", "autumn": "Podzim", "winter": "Zima", "night": "Noc"},
+      "label": "Obrázky z Gobanu",
+      "prev": "Předchozí obrázek",
+      "next": "Další obrázek",
+      "pause": "Pozastavit promítání",
+      "play": "Pokračovat v promítání"
+    },
+    "shots": {
+      "spring-room": { "caption": "Místnost s výhledem do zahrady · jaro, 13:30", "alt": "Čajovna za jarního odpoledne, šódži otevřené do zahrady s javorem" },
+      "summer-garden": { "caption": "Zahrada při pohledu z místnosti · léto, 13:00", "alt": "Javor v zahradě pod letní oblohou, mezi okapem a šódži" },
+      "autumn-light": { "caption": "Místnost pozdě odpoledne · podzim, 16:50", "alt": "Nízké podzimní světlo na tatami, nízkém stolku a váze" },
+      "spring-basin": { "caption": "Kamenná nádrž a její bambusový žlab · jaro, 15:00", "alt": "Kamenná nádrž a její bambusový žlab na štěrku, pod listím javoru" },
+      "autumn-maple": { "caption": "Javor v zahradě · podzim, 13:00", "alt": "Javor v zahradě s červenými a oranžovými listy, před dřevěným plotem" },
+      "night-house": { "caption": "Místnost při pohledu ze zahrady · léto, 22:00", "alt": "V noci osvětlená místnost, viděná ze zahrady mezi dvěma papírovými lucernami" },
+      "winter-garden": { "caption": "Místnost otevřená do zahrady · zima, 10:30", "alt": "Šódži otevřené do zasněžené zahrady s holým javorem" },
+      "drizzle-basin": { "caption": "Kamenná nádrž v mrholení · podzim, 15:00", "alt": "Kamenná nádrž mokrá od podzimního mrholení a padající listy javoru" },
+      "night-room": { "caption": "Místnost v noci · léto, 22:00", "alt": "Deska a polštáře na tatami v noci, ve světle lamp" },
+      "autumn-room": { "caption": "Místnost, výklenek a kulaté okno · podzim, 16:50", "alt": "Místnost při pohledu od prahu: kulaté okno, výklenek, deska a polštáře" },
+      "spring-tea": { "caption": "Miska čaje vedle desky · jaro, 15:00", "alt": "Miska zeleného čaje na tatami, vedle desky a polštáře" },
+      "advice-wide": { "caption": "Analýza KataGo: kandidátské tahy a zóny vlivu", "alt": "Karta Rady: kandidátské tahy KataGo a body, které ztrácejí, na desce zóny vlivu" }
+    },
+    "zoom": {"open": "Zvětšit", "actual": "Skutečná velikost", "fit": "Přizpůsobit", "close": "Zavřít"},
+    "board3d": {
+      "label": "Goban ve 3D",
+      "alt": "Goban ze dřeva kaja vykreslený ve 3D, na kterém se kámen po kameni přehrává partie"
+    },
+    "factsLabel": "Ve zkratce",
+    "facts": ["Bez reklam a nákupů v aplikaci", "itamago nedostává žádná data", "KataGo běží na vašem počítači"],
+    "learn": {
+      "title": "Naučit se go",
+      "text": ["Deset kapitol, od desky po počítání: 51 kroků ke čtení nebo hraní a 22 úloh. Každý pojem je vysvětlen dříve, než se použije; najeďte na něj myší a vysvětlení uvidíte znovu. Goban si pamatuje krok, u kterého jste skončili."],
+      "tabs": ["Lekce", "Pravidla hry go", "Výuková partie"],
+      "descriptions": ["Po deseti kapitolách následují dvě vedené partie proti KataGo, na 9 × 9 a poté na 13 × 13, se čtyřmi kameny náskoku.", "Okno Pravidla hry go shrnuje hru, konec partie, počítání a šest sad pravidel, s diagramy. Každá část odkazuje na lekce, které ji učí.", "S volbou Výuková partie KataGo posoudí každý váš tah. Překročí-li ztráta mez danou úrovní, zastaví vás, ukáže svou posloupnost a nabídne vzít tah zpět."],
+      "shots": {
+        "lesson": { "alt": "Kapitola Svobody: kartička kroku s vysvětlením svobody a deska při pohledu shora, čtyři svobody kamene jsou očíslované", "caption": "Kapitola 2, Svobody: krok ke čtení." },
+        "rules": { "alt": "Okno Pravidla hry go, karta Hra: střídání tahů, svobody a zajímání, s diagramy a odkazem na lekce 1 až 4", "caption": "Okno Pravidla hry go." },
+        "teaching": { "alt": "Výuková partie na 9 × 9: kartička „Tento tah ztrácí 5 bodů, KataGo hrálo E5“ a posloupnost KataGo očíslovaná na desce", "caption": "Výuková partie: zahraný tah, tah KataGo a jeho pokračování." }
+      }
+    },
+    "play": {
+      "title": "Hra",
+      "cards": [
+        { "label": "Offline", "title": "Proti KataGo", "text": "V plné síle, nebo na jedné z lidských úrovní KataGo, od 20 kyu do 9 dan, které napodobují hru hráče této hodnosti.", "note": "Počítá se na grafické kartě nebo na procesoru." },
+        { "label": "Offline", "title": "Hodnocená partie", "text": "Vaše hodnost se počítá z hodnocených partií proti KataGo, které hraje na úrovni vaší hodnosti. Barvy se losují, bez handicapu.", "note": "Bez rad, bez vracení tahů, bez odhadu." },
+        { "label": "Offline", "title": "Ve dvou", "text": "Volná deska: dva hráči na tomtéž počítači, nebo jeden sám k vyzkoušení tahů.", "note": "Účet není potřeba." },
+        { "label": "Online", "title": "Na Online-Go.com", "text": "Živé partie, řazené a filtrované podle velikosti desky, úrovně a tempa, s profily hráčů. Výzvy dalším hráčům, s byo-yomi nebo podle Fischera. Chat s hráči přijde brzy: nejprve ho přizpůsobujeme pravidlům Microsoft Store.", "note": "Bezplatný účet OGS, jen pro hru online. Hra online je v beta verzi. Goban není oficiální klient OGS." }
+      ],
+      "features": [
+        ["Domů", "Po spuštění Goban pokračuje v rozehrané partii proti KataGo; pokud žádná není, úvodní nabídka nabídne hrát, učit se nebo sledovat partii."],
+        ["Deska", "9 × 9, 13 × 13 nebo 19 × 19."],
+        ["Pravidla", "Japonská, čínská, korejská, AGA, novozélandská nebo Tromp-Taylor."],
+        ["Vyrovnání", "Nastavte komi nebo dejte handicap 2 až 9 kamenů."],
+        ["Počítání", "KataGo označí mrtvé řetězce; kliknutím na řetězec ho označíte jako mrtvý nebo živý."],
+        ["Klávesnice", "Šipky posouvají kurzor po desce, Enter položí kámen, P znamená pas."]
+      ],
+      "figAlt": "Okno volné partie proti KataGo: velikost desky, úroveň, volba Výuková partie, barva, pravidla, komi a handicap",
+      "figCaption": "Volná partie proti KataGo."
+    },
+    "analysis": {
+      "title": "Analýza",
+      "link": "Prozkoumat partii",
+      "hints": ["Vyberte kámen v červeném kroužku a projděte postupně následující tři tahy.", "Posuňte jezdec a porovnejte desku s radami KataGo.", "Posuňte jezdec a uvidíte čajovnu ve dne i v noci."],
+      "text": ["Sledujte křivku KataGo tah po tahu, jako šanci na výhru nebo v bodech. Najděte klíčové okamžiky a pokračujte ve hře proti KataGo z kterékoli pozice.", "KataGo odhaduje skóre, zóny vlivu a body, které ztrácí každý kandidátský tah. Najeďte myší na tah a uvidíte pokračování. Analýza se ukládá spolu s partií."],
+      "fairPlay": "Na Online-Go.com jsou rady vypnuté, dokud hrajete nebo sledujete živou partii. Analyzovat ji můžete, jakmile skončí.",
+      "preview": {
+        "label": "Ukázky analýzy",
+        "endHint": "Nyní porovnejte tahy, které KataGo navrhuje Černému.",
+        "reviewTab": "Rozbor partie",
+        "adviceTab": "Rady",
+        "roomTab": "Čajovna",
+        "previous": "Předchozí tah",
+        "next": "Další tah",
+        "toAdvice": "Zobrazit rady KataGo",
+        "move": "Tah {n} · {colour} {at}",
+        "black": "Černý",
+        "white": "Bílý",
+        "game": "Zaznamenaná partie proti KataGo (10 kyu), 13 × 13",
+        "stone": "Další tah: {colour} {at}",
+        "board": "Deska",
+        "moves": "Kandidátské tahy",
+        "influence": "Zóny vlivu",
+        "movesDetail": "Tah 16 · rumělkově nejlepší tah Černého a jeho náskok; na ostatních body, které ztrácejí",
+        "influenceDetail": "Tah 16 · území a vliv podle odhadu KataGo",
+        "showInfluence": "Zobrazit zóny vlivu",
+        "showMoves": "Zobrazit kandidátské tahy",
+        "day": "Odpoledne",
+        "night": "Noc",
+        "roomTitle": "Odpoledne a noc",
+        "roomDetail": "Čajovna v létě",
+        "compare": "Porovnat"
+      }
+    },
+    "games": {
+      "title": "Vaše partie",
+      "text": ["Goban ukládá každý tah ve formátu SGF do složky Documents\\Goban\\Games. Chcete-li partii importovat, přetáhněte její soubor do okna: komentáře a značky se zobrazí na desce, varianty v seznamu tahů.", "Můžete také stahovat partie, které sledujete na Online-Go.com, a po jejich skončení je analyzovat."],
+      "tabs": ["Seznam", "Rozbor", "Konec partie"],
+      "descriptions": ["Najděte partii podle hráče nebo data a filtrujte seznam: proti KataGo, online nebo importované. Najeďte myší na partii a uvidíte její pozici, hráče, pravidla a počet tahů.", "Najděte klíčové okamžiky na křivce KataGo. Najeďte myší na tah a znovu uvidíte pozici, skóre a šanci na výhru.", "Když partie proti KataGo skončí, KataGo ji znovu přečte a ukáže tři tahy, kterými jste ztratili nejvíc, spolu s tahem, který by zahrálo samo. Kliknutím se otevře rozbor u tohoto tahu."],
+      "shots": {
+        "list": { "alt": "Seznam partií a po najetí myší kartička partie na 9 × 9 proti KataGo: deska, stav, datum, hráči, velikost, pravidla, komi, handicap a 58 tahů", "caption": "Seznam partií a kartička partie po najetí myší." },
+        "timeline": { "alt": "Rozbor partie na 13 × 13: křivka KataGo, klíčové okamžiky rumělkově a bublina tahu 23, který ztrácí 7 bodů, s náskokem Bílého, šancí Černého na výhru a deskou", "caption": "Rozbor: křivka KataGo a klíčový okamžik." },
+        "summary": { "alt": "Kartička Tři tahy k novému prohlédnutí vedle desky: tahy 23, 25 a 29, ztracené body, tah KataGo a šance na výhru před tahem a po něm", "caption": "Konec partie: tři tahy k novému prohlédnutí." }
+      }
+    },
+    "room": {
+      "title": "Čajovna",
+      "text": "Partie se hrají v japonské čajovně ve 3D, otevřené do zahrady s javorem.",
+      "features": [
+        ["Roční období", "Nechte čtyři roční období plynout, nebo si ponechte své oblíbené."],
+        ["Světlo", "Den trvá 24 minut, nebo 6 či 12, pokud chcete. V noci se rozsvítí stropní lampa, andon a lucerny."],
+        ["Počasí", "Mrholení na podzim a sníh v zimě."],
+        ["Kamera", "Otáčejte se kolem desky, rozhlížejte se, klávesou T přepněte na pohled shora. V režimu fotografie (F9) se kamera pohybuje volně a fotografie se uloží do složky Obrázky › Goban."]
+      ],
+      "more": "S ročním obdobím a denní dobou se mění i další detaily."
+    },
+    "visit": {
+      "title": "Prohlídka",
+      "text": ["Tlačítko Prohlídka zvedne kameru: 60 až 90 sekund prochází místností a zahradou, zastaví se u několika předmětů a pak se vrátí k desce.", "Rozhraní zmizí; zaostření sleduje pohled. Kliknutí nebo klávesa vás vrátí k desce."],
+      "videoLabel": "Prohlídka v Gobanu: místnost v pozdním podzimním odpoledni, dveře otevřené k javoru, pak zahrada",
+      "caption": "Prohlídka, podzim, 16:50 · 20 sekund, bez zvuku.",
+      "pause": "Pozastavit video",
+      "play": "Přehrát video"
+    },
+    "image": {
+      "title": "Obraz a zvuk",
+      "features": [
+        ["Kvalita", "Při prvním spuštění Goban změří váš počítač a zvolí nastavení Lehká, Vyvážená nebo Krásná. Deska a kameny vypadají při každém nastavení stejně."],
+        ["Osvětlení", "Slunce, měsíc a lampy vrhají měkké stíny."],
+        ["Zaostření", "Hloubku ostrosti zapněte v celé hře, jen při prohlídce, nebo nikdy."],
+        ["Zvuk", "Kameny a misky, zahrada v průběhu ročních období a hodin. Žádná hudba, aby nic neodvádělo mysl od desky."]
+      ],
+      "figAlt": "Okno Grafika: nastavení Lehká, Vyvážená a Krásná, jejich plynulost a efekty zvoleného nastavení",
+      "figCaption": "Okno Grafika."
+    },
+    "download": {
+      "title": "Stáhnout Goban",
+      "version": "verze {version}",
+      "text": "Zdarma. Bez reklam, bez nákupů v aplikaci, bez předplatného. Goban neodesílá svému vydavateli žádná data.",
+      "get": "Stáhnout",
+      "soon": "Již brzy",
+      "specsLabel": "Požadavky",
+      "specs": {
+        "system": ["Systém", "Windows 10 (22H2) nebo 11, 64bitový"],
+        "graphics": ["Grafika", "Grafická karta kompatibilní s DirectX 12"],
+        "disk": ["Místo na disku", "{installed} GB ({download} GB ke stažení)"],
+        "languages": ["Jazyky hry", ""],
+        "internet": ["Internet", "Volitelný: jen pro hru online"]
+      },
+      "gameLanguages": {
+        "en": "angličtina", "fr": "francouzština", "ja": "japonština", "de": "němčina", "es": "španělština",
+        "it": "italština", "pt": "portugalština (Brazílie)", "pl": "polština", "cs": "čeština", "ru": "ruština",
+        "uk": "ukrajinština", "vi": "vietnamština", "ko": "korejština", "zh-Hans": "zjednodušená čínština", "zh-Hant": "tradiční čínština"
+      },
+      "languagesCount": "{count} jazyků",
+      "gameLanguageSoon": "čeština v příští verzi"
+    },
+    "faq": {
+      "title": "Časté dotazy",
+      "items": [
+        { "q": "Potřebuji účet?", "a": "Ne. Bezplatný účet Online-Go.com je potřeba jen pro hru online. Přihlašujete se na stránce OGS ve svém prohlížeči: Goban vaše heslo nikdy nevidí." },
+        { "q": "Jaké údaje se shromažďují?", "a": "Ze strany itamago žádné. Partie proti KataGo zůstávají na vašem počítači; online dostává vaše tahy a výzvy jen OGS. Podrobnosti najdete v dokumentu ", "link": { "doc": "privacy", "text": "Zásady ochrany osobních údajů" }, "after": "." },
+        { "q": "Je hra vhodná pro začátečníky?", "a": "Ano. Deset kapitol lekcí učí pravidla přímo na desce, poté se hrají dvě vedené partie proti KataGo, se čtyřmi kameny náskoku. Při prvním spuštění vás s rozhraním v devíti krocích seznámí První kroky." },
+        { "q": "Jakou grafickou kartu potřebuji?", "a": "Kartu kompatibilní s DirectX 12. Minimální požadavky zatím nebyly změřeny; při prvním spuštění Goban zvolí nastavení vhodné pro daný počítač." },
+        { "q": "Mac, Linux, Steam Deck?", "a": "Goban běží jen na Windows. Verze pro Mac ani Linux neexistuje a Steam Deck není podporován." }
+      ]
+    }
+  },
+  "footer": {
+    "tagline": "Nezávislé studio. Vydavatel Gobanu, bezplatné hry go pro Windows.",
+    "goban": "Goban",
+    "legal": "Právní informace",
+    "contact": "Kontakt",
+    "links": { "play": "Hra", "download": "Stáhnout", "faq": "Dotazy", "releaseNotes": "Poznámky k vydání", "eula": "Licenční smlouva", "privacy": "Ochrana osobních údajů", "notices": "Licence třetích stran", "legalInfo": "Právní informace" },
+    "trademarks": "Online-Go.com (OGS) je služba třetí strany, nezávislá na itamago. Steam je ochranná známka společnosti Valve Corporation, Microsoft Store společnosti Microsoft Corporation. Tyto subjekty Goban nevytvářejí ani neschvalují."
+  },
+  "legal": {
+    "title": "Právní informace",
+    "description": "Licenční smlouva, zásady ochrany osobních údajů a licence třetích stran hry Goban; právní upozornění a ochrana osobních údajů na webu itamago.com.",
+    "gobanTitle": "Goban",
+    "docs": {
+      "eula": { "title": "Licenční smlouva", "desc": "Podmínky používání Gobanu." },
+      "privacy": { "title": "Zásady ochrany osobních údajů", "desc": "Údaje, které Goban zpracovává, a kdo je dostává." },
+      "notices": { "title": "Licence třetích stran", "desc": "Software, písma, neuronové sítě a obsah zahrnuté v Gobanu, s jejich licencemi." },
+      "releaseNotes": { "title": "Poznámky k vydání", "desc": "Změny v každé verzi Gobanu." }
+    },
+    "inEnglish": "v angličtině",
+    "draft": "návrh, není v platnosti",
+    "noticeTitle": "Právní upozornění",
+    "rows": { "publisher": "Vydavatel", "contact": "Kontakt", "director": "Odpovědný za publikaci", "host": "Hosting" },
+    "hostValue": "GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, Spojené státy americké",
+    "sitePrivacyTitle": "Ochrana osobních údajů na tomto webu",
+    "sitePrivacy": [
+      { "text": "Tento web nepoužívá soubory cookie, analytické nástroje ani reklamu." },
+      { "text": "Písma a obrázky poskytuje itamago.com; z jiného webu se nic nenačítá." },
+      { "text": "Zvolený jazyk se ukládá ve vašem prohlížeči (místní úložiště); nikdy se nikam neodesílá." },
+      { "text": "Poskytovatel hostingu GitHub dostává IP adresy návštěvníků, aby mohl stránky doručit; popisuje to jeho ", "link": { "href": "https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement", "text": "prohlášení o ochraně osobních údajů" }, "after": "." },
+      { "text": "S jakoukoli otázkou, nebo pokud chcete uplatnit práva ke svým údajům: {contact}. Můžete také podat stížnost u svého orgánu pro ochranu osobních údajů; ve Francii je to CNIL." }
+    ],
+    "sitePrivacyCounted": [
+      { "text": "Tento web nepoužívá soubory cookie ani reklamu." },
+      { "text": "Návštěvy počítá GoatCounter, nezávislá služba, aby bylo známo, které stránky se čtou. Počítá se stránka, web, ze kterého přicházíte, prohlížeč a systém, země nebo region a kliknutí na tlačítko Microsoft Store. Vaše IP adresa se uchovává v paměti nejvýše 8 hodin, aby byl každý návštěvník započítán jen jednou; nikdy se nezaznamenává. Statistiky jsou uloženy ve Finsku a v Německu. Podrobnosti najdete v dokumentu ", "link": { "href": "https://www.goatcounter.com/help/privacy", "text": "Zásady ochrany osobních údajů GoatCounter" }, "after": " (v angličtině). Prohlížeč, který žádá, aby nebyl sledován (Do Not Track nebo Global Privacy Control), se nezapočítává." }
+    ],
+    "trademarksTitle": "Ochranné známky"
+  },
+  "doc": {
+    "breadcrumb": "Právní informace",
+    "docsLabel": "Dokumenty",
+    "siteLegal": "Právní upozornění tohoto webu",
+    "reference": "Referenční verze",
+    "translationsLabel": "Jazyk dokumentu",
+    "draft": "Návrh, není v platnosti: tento text čeká na právní kontrolu. Bude platit od vydání Gobanu.",
+    "translation": "Překlad. Pokud se verze liší, má přednost anglická verze, ledaže právo vaší země vyžaduje verzi ve vašem jazyce (oddíl 14 smlouvy).",
+    "translationOriginal": "Překlad. Původním textem je anglická verze.",
+    "permanent": "Trvalá adresa",
+    "plain": "Prostý text",
+    "noticesTitle": "Licence třetích stran",
+    "licenseFile": "text licence"
+  },
+  "notFound": {
+    "title": "Stránka nenalezena",
+    "text": "Této adrese neodpovídá žádná stránka webu.",
+    "home": "Zpět na úvodní stránku"
+  }
+}

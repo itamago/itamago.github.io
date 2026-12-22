@@ -7,7 +7,7 @@ GitHub Pages publishes.
 Reads src/site.json (settings), src/i18n/<lang>.json (all the words of the site) and content/goban/* (the texts of
 Goban). Writes index.html (language choice), 404.html, sitemap.xml, robots.txt, <lang>/index.html (Goban),
 <lang>/legal/index.html, goban/<doc>/index.html (English, the original) and goban/<doc>/<lang>/index.html (the
-translations that content/goban has). Fails when any published file names the employer or its acronym : Goban's distribution forbids it.
+translations that content/goban has). Fails when a translation does not match the English texts (tools/check_i18n.py), or when any published file names the employer or its acronym : Goban's distribution forbids it.
 Only the standard library is used.
 """
 import codecs
@@ -19,16 +19,21 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import check_i18n  # noqa: E402
 import fonts  # noqa: E402
+import langs  # noqa: E402
 import md  # noqa: E402
+from langs import slug, tag  # noqa: E402
 
 ROOT     = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT  = os.path.join(ROOT, "content", "goban")
 SITE     = json.load(open(os.path.join(ROOT, "src", "site.json"), encoding="utf-8"))
-LANGS    = SITE["langs"]
+LANGS    = langs.CODES
 T        = {lang: json.load(open(os.path.join(ROOT, "src", "i18n", lang + ".json"), encoding="utf-8")) for lang in LANGS}
 DRAFTS   = json.load(open(os.path.join(CONTENT, "drafts.json"), encoding="utf-8")) if os.path.isfile(os.path.join(CONTENT, "drafts.json")) else {}
-LOCALES  = {"fr": "fr_FR", "en": "en_US", "ja": "ja_JP"}
+# The count of the visits (GoatCounter, https://www.goatcounter.com) : the code of the account in src/site.json. Without it, nothing
+# is counted, no address is allowed, and the legal page says so
+COUNT_URL = "https://%s.goatcounter.com/count" % SITE["goatcounter"] if SITE["goatcounter"] else None
 ADDRESS   = re.compile(r"[A-Za-z0-9._%+-]+@itamago\.com", re.IGNORECASE)          # Only the contact of the site is published
 FORBIDDEN = re.compile(codecs.decode("avagraqb", "rot13") + r"|\b" + codecs.decode("areq", "rot13") + r"\b", re.IGNORECASE)  # the employer and its acronym, encoded : this file is published too
 
@@ -65,6 +70,9 @@ STORE_MARKS = {
                         'M7 9.25h4.5v4.5H7zM12.5 9.25H17v4.5h-4.5zM7 14.75h4.5v4.5H7zM12.5 14.75H17v4.5h-4.5z"/>'),
 }
 
+CHEVRON = '<svg class="lang-chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 4.5l3 3 3-3"/></svg>'
+CHECK   = '<svg class="lang-check" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5l3 3 6-7"/></svg>'
+
 CONTROLS = {    # Filled icons of the controls of the reel and of the video
     "prev":  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
     "next":  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
@@ -72,8 +80,9 @@ CONTROLS = {    # Filled icons of the controls of the reel and of the video
     "play":  '<svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',
 }
 
-# Screenshots of the interface in assets/goban : name -> widths available. Each exists in the language of each page,
-# <name>-<lang>-<width>.jpg, captured with Goban in that language ; its size is read in the file (a dialog is wider in French)
+# Screenshots of the interface in assets/goban : name -> widths available. Each exists in the languages of the published
+# game, <name>-<lang>-<width>.jpg, captured with Goban in that language ; a page in another language shows the English one.
+# Its size is read in the file (a dialog is wider in French)
 IMAGES = {
     "lesson":          [1000, 1920],
     "rules":           [600, 1176],
@@ -150,7 +159,7 @@ def doc_langs(doc):
 
 
 def doc_url(doc, lang="en"):
-    return "/goban/%s/" % doc["slug"] if lang == "en" else "/goban/%s/%s/" % (doc["slug"], lang)
+    return "/goban/%s/" % doc["slug"] if lang == "en" else "/goban/%s/%s/" % (doc["slug"], slug(lang))
 
 
 def doc_url_for(doc, lang):
@@ -162,7 +171,13 @@ def in_english_suffix(doc, lang):
     if lang == "en" or lang in doc_langs(doc):
         return ""
     word = T[lang]["legal"]["inEnglish"]
-    return "（%s）" % word if lang == "ja" else " (%s)" % word
+    return "（%s）" % word if lang in langs.WIDE else " (%s)" % word
+
+
+def flag(lang, lazy=False):
+    """The flag of a language, the one of the game (tools/sync_goban.py) : drawn at 18 or 20 px."""
+    return ('<img class="flag" src="%s" width="20" height="20" alt=""%s>'
+            % (asset("/assets/site/flags/%s.png" % slug(lang)), ' loading="lazy" decoding="async"' if lazy else ""))
 
 
 def is_draft(doc, lang):
@@ -189,8 +204,10 @@ def jpeg_size(path):
 
 
 def stem(name, lang):
-    """The file name of an image without its width : the interface in the language of the page."""
-    return "%s-%s" % (name, lang) if name in LOCALIZED else name
+    """The file name of an image without its width : the interface in the language of the page when the published game has it, else in English."""
+    if name not in LOCALIZED:
+        return name
+    return "%s-%s" % (name, lang if lang in SITE["goban"]["gameLanguages"] else "en")
 
 
 def img(name, alt, sizes, css, lang, lazy=True, priority=False, shown=None):
@@ -283,13 +300,14 @@ def rich(entry, lang, contact=None):
 def head(lang, title, description, path, alternates, noindex=False, chooser=False, board3d=False):
     """board3d : the page of Goban, its goban in 3D (goban3d.js and its model) ; every page has the motion (motion.css, motion.js)."""
     base = SITE["baseUrl"]
+    count = COUNT_URL if path != "/404.html" else None
     out = ['<!doctype html>',
-           '<html lang="%s"%s>' % (lang, ' data-lang-chooser' if chooser else ""),
+           '<html lang="%s"%s>' % (tag(lang), ' data-lang-chooser' if chooser else ""),
            '<head>',
            '<meta charset="utf-8">',
            '<meta name="viewport" content="width=device-width, initial-scale=1">',
            '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; img-src \'self\'; style-src \'self\'; '
-           'script-src \'self\'; font-src \'self\'; connect-src \'none\'; object-src \'none\'; base-uri \'none\'; form-action \'none\'">',
+           'script-src \'self\'; font-src \'self\'; connect-src %s; object-src \'none\'; base-uri \'none\'; form-action \'none\'">' % (count or "'none'"),
            '<meta name="referrer" content="strict-origin-when-cross-origin">',
            '<title>%s</title>' % e(title),
            '<meta name="description" content="%s">' % e(description),
@@ -306,15 +324,17 @@ def head(lang, title, description, path, alternates, noindex=False, chooser=Fals
             '<meta property="og:image" content="%s/assets/goban/og-1200x630.jpg">' % base,
             '<meta property="og:image:width" content="1200">',
             '<meta property="og:image:height" content="630">',
-            '<meta property="og:locale" content="%s">' % LOCALES.get(lang, "en_US"),
+            '<meta property="og:locale" content="%s">' % langs.locale(lang),
             '<meta name="twitter:card" content="summary_large_image">',
             '<meta name="theme-color" content="#F7F4EE">',
             '<link rel="icon" href="/assets/site/favicon.svg" type="image/svg+xml">']
     if WITH_FONTS or os.path.isfile(fonts.CSS_OUT):
         out.append('<link rel="stylesheet" href="%s">' % asset("/assets/site/fonts.css"))
+        if langs.script(lang) and os.path.isfile(fonts.css_of(langs.script(lang))):
+            out.append('<link rel="stylesheet" href="%s">' % asset("/assets/site/fonts-%s.css" % langs.script(lang)))
     out += ['<link rel="stylesheet" href="%s">' % asset("/assets/site/site.css"),
             '<link rel="stylesheet" href="%s">' % asset("/assets/site/motion.css"),
-            '<script src="%s" defer></script>' % asset("/assets/site/site.js"),
+            '<script src="%s"%s defer></script>' % (asset("/assets/site/site.js"), ' data-count="%s"' % count if count else ""),
             '<script src="%s" defer></script>' % asset("/assets/site/motion.js")]
     if board3d:
         out += ['<script src="%s" defer></script>' % asset("/assets/site/goban3d-model.js"),
@@ -325,38 +345,38 @@ def head(lang, title, description, path, alternates, noindex=False, chooser=Fals
     return "\n".join(out)
 
 
-def lang_switch(lang, targets):
-    """targets : lang -> URL of the same page in that language."""
-    t = T[lang]
-    short = {"fr": "FR", "en": "EN", "ja": "日本語"}
-    links = []
-    for other in LANGS:
-        current = ' aria-current="true"' if other == lang else ""
-        name = e(T[other]["name"])
-        links.append('<a href="%s" hreflang="%s" lang="%s" data-lang="%s" aria-label="%s"%s><span class="lang-long" aria-hidden="true">%s</span>'
-                     '<span class="lang-short" aria-hidden="true">%s</span></a>' % (targets[other], other, other, other, name, current, name, e(short[other])))
-    return '<nav class="lang-switch" aria-label="%s">%s</nav>' % (e(t["langLabel"]), "".join(links))
+def lang_menu(lang, targets):
+    """The choice of the language, as in the game : the flag and the name of the current one, the list under it, each language
+    by its flag and its own name. A <details> of plain links : it opens without JavaScript ; site.js adds the arrows, Escape
+    and the click outside. targets : lang -> URL of the same page in that language."""
+    label = T[lang]["langLabel"]
+    links = "".join('<a href="%s" hreflang="%s" lang="%s" data-lang="%s"%s>%s<span class="lang-name">%s</span>%s</a>'
+                    % (targets[other], other, tag(other), other, ' aria-current="true"' if other == lang else "",
+                       flag(other, lazy=True), e(T[other]["name"]), CHECK if other == lang else "") for other in LANGS)
+    return ('<details class="lang-menu" data-lang-menu><summary title="%s"><span class="visually-hidden">%s : </span>%s'
+            '<span class="lang-name">%s</span>%s</summary><nav class="lang-list" aria-label="%s">%s</nav></details>'
+            % (e(label), e(label), flag(lang), e(T[lang]["name"]), CHEVRON, e(label), links))
 
 
 def header(lang, targets, on_home):
     t = T[lang]["home"]
-    prefix = "" if on_home else "/%s/" % lang
+    prefix = "" if on_home else "/%s/" % slug(lang)
     nav = "".join('<a href="%s#%s">%s</a>' % (prefix, anchor, e(t["nav"][key]))
                   for key, anchor in [("learn", "learn"), ("play", "play"), ("analysis", "analysis"), ("room", "room"), ("faq", "faq")])
     nav += '<a class="nav-download" href="%s#download">%s</a>' % (prefix, e(t["nav"]["download"]))
     return ('<header class="site-header"><div class="wrap header-row">'
             '<a class="brand" href="/%s/" aria-label="%s">%s<span class="wordmark">itamago<span class="dot">.</span></span></a>'
             '<nav class="main-nav" aria-label="%s">%s</nav>%s</div></header>'
-            % (lang, e(t["brandLabel"]), EGG, e(t["navLabel"]), nav, lang_switch(lang, targets)))
+            % (slug(lang), e(t["brandLabel"]), EGG, e(t["navLabel"]), nav, lang_menu(lang, targets)))
 
 
 def footer(lang, on_home):
     t = T[lang]["footer"]
-    prefix = "" if on_home else "/%s/" % lang
+    prefix = "" if on_home else "/%s/" % slug(lang)
     goban = [("%s#play" % prefix, t["links"]["play"]), ("%s#download" % prefix, t["links"]["download"]),
              ("%s#faq" % prefix, t["links"]["faq"]), (doc_url_for(DOC_BY_KEY["releaseNotes"], lang), t["links"]["releaseNotes"])]
     legal = [(doc_url_for(DOC_BY_KEY["eula"], lang), t["links"]["eula"]), (doc_url_for(DOC_BY_KEY["privacy"], lang), t["links"]["privacy"]),
-             (doc_url_for(DOC_BY_KEY["notices"], lang), t["links"]["notices"]), ("/%s/legal/" % lang, t["links"]["legalInfo"])]
+             (doc_url_for(DOC_BY_KEY["notices"], lang), t["links"]["notices"]), ("/%s/legal/" % slug(lang), t["links"]["legalInfo"])]
     column = lambda title, links: ('<nav class="footer-col" aria-label="%s"><p class="footer-title">%s</p>%s</nav>'
                                    % (e(title), e(title), "".join('<a href="%s">%s</a>' % (href, e(text)) for href, text in links)))
     return ('<footer class="site-footer"><div class="wrap footer-top">'
@@ -366,7 +386,7 @@ def footer(lang, on_home):
             '</div><div class="wrap footer-bottom"><span>© %d itamago · %s</span><span class="trademarks">%s</span></div>'
             # The commit online, written by tools/publish.py : empty in the pages of the repository
             '<span class="site-commit" aria-hidden="true" translate="no"></span></footer>'
-            % (lang, EGG, e(t["tagline"]), column(t["goban"], goban), column(t["legal"], legal),
+            % (slug(lang), EGG, e(t["tagline"]), column(t["goban"], goban), column(t["legal"], legal),
                e(t["contact"]), e(SITE["contact"]), e(SITE["contact"]), SITE["year"], e(SITE["publisher"]), e(t["trademarks"])))
 
 
@@ -464,6 +484,16 @@ def features(section):
     return '<dl class="features">%s</dl>' % rows
 
 
+def game_languages(lang, short=False):
+    """The languages of the published game, that of the page first ; in short, their number past three."""
+    d, codes = T[lang]["home"]["download"], SITE["goban"]["gameLanguages"]
+    if short and len(codes) > 3:
+        return d["languagesCount"].replace("{count}", str(len(codes)))
+    ordered = [code for code in codes if code == lang] + [code for code in codes if code != lang]
+    text = ("、" if lang in langs.WIDE else ", ").join(d["gameLanguages"][code] for code in ordered)
+    return text[:1].upper() + text[1:]
+
+
 def home(lang):
     """The page of Goban in one language : the goban in 3D beside its title, the banner of shots in the room."""
     t   = T[lang]["home"]
@@ -487,7 +517,8 @@ def home(lang):
             % (seal, e(t["sub"]), e(t["lead"]), e(t["meta"]), cta, e(t["ctaVisit"]), board))
 
     facts = ('<section class="facts" aria-label="%s"><ul class="wrap facts-list">%s</ul></section>'
-             % (e(t["factsLabel"]), "".join("<li>%s%s</li>" % (icon(name), e(text)) for name, text in zip(["tag", "shield", "chip", "globe"], t["facts"]))))
+             % (e(t["factsLabel"]), "".join("<li>%s%s</li>" % (icon(name), e(text)) for name, text in
+                                               zip(["tag", "shield", "chip", "globe"], t["facts"] + [game_languages(lang, short=True)]))))
 
     learn = gallery(lang, "learn", [("lesson", "lesson"), ("rules", "rules"), ("teaching", "teaching")], band=True)
 
@@ -537,17 +568,17 @@ def home(lang):
         return '<span class="store store-soon">%s%s</span>' % (mark, label)
 
     graphics = d["specs"]["graphics"][1] + (" · " + cfg["minSpecs"] if cfg["minSpecs"] else "")
-    separator = "、" if lang == "ja" else ", "
-    languages = separator.join(d["gameLanguages"][code] for code in cfg["gameLanguages"])
-    if lang != "ja":
-        languages = languages[:1].upper() + languages[1:]
-    specs = [("system", d["specs"]["system"][1]), ("graphics", graphics)]
+    languages = e(game_languages(lang))
+    if lang not in cfg["gameLanguages"]:
+        note = d["gameLanguageSoon"]
+        languages += '<span class="spec-note">%s</span>' % e(note[:1].upper() + note[1:])
+    specs = [("system", e(d["specs"]["system"][1])), ("graphics", e(graphics))]
     if cfg["diskSize"]:
         disk = d["specs"]["disk"][1]
         for key, value in cfg["diskSize"].items():      # sizes in GB, 10^9 bytes
-            disk = disk.replace("{%s}" % key, value.replace(".", ",") if lang == "fr" else value)
-        specs.append(("disk", disk))
-    specs += [("languages", languages), ("internet", d["specs"]["internet"][1])]
+            disk = disk.replace("{%s}" % key, value.replace(".", T[lang]["decimal"]))
+        specs.append(("disk", e(disk)))
+    specs += [("languages", languages), ("internet", e(d["specs"]["internet"][1]))]
     version = '<p class="download-by">itamago%s</p>' % (" · " + e(d["version"].replace("{version}", cfg["version"])) if cfg["version"] else "")
     download = ('<section class="download" id="download" aria-labelledby="download-title"><div class="wrap"><div class="download-card">'
                 '<div class="download-main"><div class="download-head"><span class="seal seal-medium" aria-hidden="true">碁</span>'
@@ -555,15 +586,14 @@ def home(lang):
                 '<dl class="specs" aria-label="%s">%s</dl></div></div></section>'
                 % (e(d["title"]), version, e(d["text"]), store("Steam", cfg["steamUrl"]),
                    store("Microsoft Store", cfg["msStoreUrl"]), e(d["specsLabel"]),
-                   "".join("<dt>%s</dt><dd>%s</dd>" % (e(d["specs"][key][0]), e(value)) for key, value in specs)))
+                   "".join("<dt>%s</dt><dd>%s</dd>" % (e(d["specs"][key][0]), value) for key, value in specs)))
 
     f = t["faq"]
     faq = ('<section class="section wrap faq" id="faq" aria-labelledby="faq-title"><h2 id="faq-title">%s</h2>%s</section>'
            % (e(f["title"]), "".join('<details><summary>%s</summary><p>%s</p></details>' % (e(item["q"]), rich(item, lang)) for item in f["items"])))
 
-    alternates = {l: "/%s/" % l for l in LANGS}
-    alternates["x-default"] = "/"
-    return page(lang, t["title"], t["description"], "/%s/" % lang, alternates, {l: "/%s/" % l for l in LANGS},
+    targets = {l: "/%s/" % slug(l) for l in LANGS}
+    return page(lang, t["title"], t["description"], targets[lang], dict(targets, **{"x-default": "/"}), targets,
                 hero + facts + learn + play + analysis(lang) + room + visit + games + image + download + faq + lightbox(t["zoom"]), on_home=True)
 
 
@@ -579,6 +609,8 @@ def legal(lang):
             tags.append(t["draft"])
         tag_html = "".join('<span class="tag">%s</span>' % e(tag) for tag in tags)
         rows.append('<li><a href="%s">%s</a>%s<p>%s</p></li>' % (doc_url_for(doc, lang), e(info["title"]), tag_html, e(info["desc"])))
+    # The visits counted or not : the first entry says it
+    site_privacy = t["sitePrivacyCounted"] + t["sitePrivacy"][1:] if COUNT_URL else t["sitePrivacy"]
     publisher = e(SITE["publisher"]) + " (itamago)" + (", " + e(SITE["publisherAddress"]) if SITE["publisherAddress"] else "")
     notice = [(t["rows"]["publisher"], publisher), (t["rows"]["contact"], '<a href="mailto:%s">%s</a>' % (e(SITE["contact"]), e(SITE["contact"]))),
               (t["rows"]["director"], e(SITE["publisher"])), (t["rows"]["host"], e(t["hostValue"]))]
@@ -589,11 +621,10 @@ def legal(lang):
             '<section aria-labelledby="legal-marks"><h2 id="legal-marks">%s</h2><p>%s</p></section></div>'
             % (e(t["title"]), e(t["gobanTitle"]), "".join(rows), e(t["noticeTitle"]),
                "".join("<dt>%s</dt><dd>%s</dd>" % (e(k), v) for k, v in notice), e(t["sitePrivacyTitle"]),
-               "".join("<li>%s</li>" % rich(item, lang, SITE["contact"]) for item in t["sitePrivacy"]),
+               "".join("<li>%s</li>" % rich(item, lang, SITE["contact"]) for item in site_privacy),
                e(t["trademarksTitle"]), e(T[lang]["footer"]["trademarks"])))
-    alternates = {l: "/%s/legal/" % l for l in LANGS}
-    return page(lang, "%s · itamago" % t["title"], t["description"], "/%s/legal/" % lang, alternates,
-                {l: "/%s/legal/" % l for l in LANGS}, main)
+    targets = {l: "/%s/legal/" % slug(l) for l in LANGS}
+    return page(lang, "%s · itamago" % t["title"], t["description"], targets[lang], targets, targets, main)
 
 
 def document(doc, lang):
@@ -610,14 +641,11 @@ def document(doc, lang):
     draft = is_draft(doc, lang)
     available = doc_langs(doc)
 
-    chips = []
-    for other in ["en"] + [l for l in LANGS if l != "en"]:
-        label = T[other]["name"] + (" · " + t["reference"] if other == "en" else "")
-        if other in available:
-            current = ' aria-current="true"' if other == lang else ""
-            chips.append('<a class="chip" href="%s" hreflang="%s" lang="%s" data-lang="%s"%s>%s</a>' % (doc_url(doc, other), other, other, other, current, e(label)))
-        else:
-            chips.append('<span class="chip chip-missing" lang="%s">%s <span class="chip-note">%s</span></span>' % (other, e(T[other]["name"]), e(T[other]["doc"]["missing"])))
+    # The menu of the header changes the language ; a translation names its reference
+    reference = ""
+    if lang != "en":
+        reference = ('<div class="doc-tools"><div class="chips" role="group" aria-label="%s"><a class="chip" href="%s" hreflang="en" lang="en" data-lang="en">%s</a></div></div>'
+                     % (e(t["translationsLabel"]), doc_url(doc, "en"), e("%s · %s" % (T["en"]["name"], T["en"]["doc"]["reference"]))))
     notes = ""
     if draft:
         notes += '<p class="banner banner-draft">%s</p>' % e(t["draft"])
@@ -626,39 +654,40 @@ def document(doc, lang):
         notes += '<p class="banner">%s</p>' % e(t["translation"] if doc["key"] == "eula" else t["translationOriginal"])
 
     nav = "".join('<a href="%s"%s>%s</a>' % (doc_url_for(other, lang), ' aria-current="page"' if other is doc else "", e(T[lang]["legal"]["docs"][other["key"]]["title"])) for other in DOCS)
-    nav += '<a href="/%s/legal/#notice">%s</a>' % (lang, e(t["siteLegal"]))
+    nav += '<a href="/%s/legal/#notice">%s</a>' % (slug(lang), e(t["siteLegal"]))
     url = doc_url(doc, lang)
     plain = "/content/goban/%s.%s.%s" % (doc["stem"], lang, doc["ext"])
     main = ('<div class="wrap page"><p class="breadcrumb"><a href="/%s/legal/">%s</a> › Goban</p>'
             '<div class="doc-layout"><nav class="doc-nav" aria-label="%s">%s</nav>'
-            '<article class="doc"><div class="doc-tools"><div class="chips" role="group" aria-label="%s">%s</div></div>%s'
+            '<article class="doc">%s%s'
             '<h1>%s</h1><div class="prose">%s</div>'
             '<p class="doc-foot">%s : <span class="url">%s%s</span> · <a href="%s">%s</a></p></article></div></div>'
-            % (lang, e(t["breadcrumb"]), e(t["docsLabel"]), nav, e(t["translationsLabel"]), "".join(chips), notes,
+            % (slug(lang), e(t["breadcrumb"]), e(t["docsLabel"]), nav, reference, notes,
                e(title), body, e(t["permanent"]), e(SITE["baseUrl"]), e(url), plain, e(t["plain"])))
     alternates = {other: doc_url(doc, other) for other in available}
-    targets = {l: (doc_url(doc, l) if l in available else "/%s/legal/" % l) for l in LANGS}
+    targets = {l: (doc_url(doc, l) if l in available else "/%s/legal/" % slug(l)) for l in LANGS}
     description = T[lang]["legal"]["docs"][doc["key"]]["desc"]
     return page(lang, "%s · Goban" % title, description, url, alternates, targets, main, noindex=draft)
 
 
 def chooser():
-    links = "".join('<a class="chooser-link" href="/%s/" hreflang="%s" lang="%s" data-lang="%s"><span class="chooser-name">%s</span><span class="chooser-sub">%s</span></a>'
-                    % (l, l, l, l, e(T[l]["name"]), e(T[l]["home"]["sub"])) for l in LANGS)
-    alternates = {l: "/%s/" % l for l in LANGS}
+    links = "".join('<a class="chooser-link" href="/%s/" hreflang="%s" lang="%s" data-lang="%s">%s<span class="chooser-name">%s</span></a>'
+                    % (slug(l), l, tag(l), l, flag(l), e(T[l]["name"])) for l in LANGS)
+    alternates = {l: "/%s/" % slug(l) for l in LANGS}
     alternates["x-default"] = "/"
     t = T["en"]["home"]
     return "\n".join([head("en", "itamago · Goban", t["description"], "/", alternates, chooser=True),
                       '<body class="chooser">',
                       '<main class="chooser-main"><p class="brand">%s<span class="wordmark">itamago<span class="dot">.</span></span></p>'
                       '<h1 class="chooser-title"><span class="seal seal-small" aria-hidden="true">碁</span>Goban</h1>'
-                      '<nav class="chooser-links" aria-label="Language · Langue · 言語">%s</nav></main>' % (EGG, links),
+                      '<nav class="chooser-links" aria-label="%s">%s</nav></main>' % (EGG, e(T["en"]["langLabel"]), links),
                       '</body>', '</html>', ""])
 
 
 def not_found():
-    blocks = "".join('<section lang="%s" class="nf-block"><h2>%s</h2><p>%s</p><a href="/%s/">%s</a></section>'
-                     % (l, e(T[l]["notFound"]["title"]), e(T[l]["notFound"]["text"]), l, e(T[l]["notFound"]["home"])) for l in LANGS)
+    """One text per language, the English one shown ; site.js shows the visitor's instead."""
+    blocks = "".join('<section lang="%s" class="nf-block" data-nf="%s"%s><h2>%s</h2><p>%s</p><a href="/%s/">%s</a></section>'
+                     % (tag(l), l, "" if l == "en" else " hidden", e(T[l]["notFound"]["title"]), e(T[l]["notFound"]["text"]), slug(l), e(T[l]["notFound"]["home"])) for l in LANGS)
     return "\n".join([head("en", "404 · itamago", T["en"]["notFound"]["text"], "/404.html", {}, noindex=True),
                       '<body class="chooser">',
                       '<main class="chooser-main"><a class="brand" href="/">%s<span class="wordmark">itamago<span class="dot">.</span></span></a>'
@@ -688,15 +717,23 @@ def check_sources():
                 sys.exit("Refused : %s %s" % (os.path.relpath(path, ROOT), refusal(text)))
 
 
+def check_translations():
+    """Every language has the keys, the lists and the placeholders of the English texts."""
+    for lang in LANGS:
+        errors, _ = check_i18n.compare(lang, T["en"], SITE["goban"]["gameLanguages"])
+        if errors:
+            sys.exit("Refused : src/i18n/%s.json\n  %s" % (lang, "\n  ".join(errors)))
+
+
 def write_site():
     del written[:], pages_html[:]
     public = []
     write("index.html", chooser())
     write("404.html", not_found())
     for lang in LANGS:
-        write("%s/index.html" % lang, home(lang))
-        write("%s/legal/index.html" % lang, legal(lang))
-        public += ["/%s/" % lang, "/%s/legal/" % lang]
+        write("%s/index.html" % slug(lang), home(lang))
+        write("%s/legal/index.html" % slug(lang), legal(lang))
+        public += ["/%s/" % slug(lang), "/%s/legal/" % slug(lang)]
     for doc in DOCS:
         for lang in doc_langs(doc):
             url = doc_url(doc, lang)
@@ -704,12 +741,12 @@ def write_site():
             if not is_draft(doc, lang):
                 public.append(url)
         for lang in LANGS:      # The page of a translation removed from content/goban
-            stale = os.path.join(ROOT, "goban", doc["slug"], lang, "index.html")
+            stale = os.path.join(ROOT, "goban", doc["slug"], slug(lang), "index.html")
             if lang != "en" and lang not in doc_langs(doc) and os.path.isfile(stale):
                 os.remove(stale)
                 if not os.listdir(os.path.dirname(stale)):
                     os.rmdir(os.path.dirname(stale))
-                print("Removed : goban/%s/%s/index.html (no translation left)" % (doc["slug"], lang))
+                print("Removed : goban/%s/%s/index.html (no translation left)" % (doc["slug"], slug(lang)))
     write("sitemap.xml", sitemap(public))
     write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE["baseUrl"])
 
@@ -717,6 +754,7 @@ def write_site():
 def main():
     sys.stdout.reconfigure(errors="backslashreplace")   # The warnings quote Japanese characters : a console in cp1252 must not stop the build
     check_sources()
+    check_translations()
     write_site()
     if WITH_FONTS:
         # The fonts cut to the characters of the pages, then the pages written again with the version of the new fonts.css

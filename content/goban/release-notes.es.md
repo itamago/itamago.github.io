@@ -1,0 +1,23 @@
+# Notas de la versión
+
+## 1.0.0 - 21 de diciembre de 2026
+
+La primera versión de Goban: un juego de go en una sala de té japonesa, con KataGo.
+
+- **Una bienvenida en el primer inicio**: una partida, las lecciones o las partidas en línea, y después un breve recorrido por la interfaz.
+- **Juegue contra KataGo**, desde su fuerza máxima hasta rangos de estilo humano, en la tarjeta gráfica (DirectML) o en el procesador; 9×9, 13×13 y 19×19, los conjuntos de reglas habituales, hándicap y komi.
+- **Una escala de rangos**: su rango frente a KataGo, partida tras partida.
+- **Aprender go**: diez capítulos breves sobre el propio tablero, con problemas, y después primeras partidas guiadas en 9×9 y 13×13.
+- **Un tablero libre** para dos jugadores en el mismo equipo.
+- **Después de una partida**: sus tres momentos clave, los puntos perdidos en cada jugada y el recuento dibujado a tinta sobre el tablero.
+- **Archivos SGF** abiertos donde están: sus comentarios, marcas y variantes se muestran, su análisis se escribe de nuevo en ellos y se leen los juegos de caracteres de los servidores chinos, japoneses y coreanos.
+- **Consejos de KataGo**: sus mejores jugadas y las zonas de influencia, dibujadas sobre el tablero.
+- **La partida en la vista**: los jugadores arriba, Pasar, Abandonar, Deshacer y la revisión de las jugadas bajo el tablero, una vista cenital con una sola tecla, el teclado para jugar.
+- **Online-Go.com**: inicie sesión, observe partidas en directo con sus relojes, envíe desafíos, byo-yomi incluido.
+- **Jugar en línea es una beta**, indicado así en el juego: los desafíos y sus propias partidas en Online-Go.com aún no están completamente probados; observar partidas en directo no se ve afectado.
+- **La sala de té**, iluminada por su ventana, con una cámara que gira alrededor del tablero o recorre la sala con la mirada; las horas avanzan (un día dura 24 minutos de forma predeterminada) y las estaciones pasan, con la lluvia, la escarcha y la nieve, los pájaros y las mariposas del jardín.
+- **Un modo foto** y **pantalla completa** (F11).
+- **Sonidos**: las piedras y los cuencos, el jardín a través de las estaciones y las horas, una interfaz silenciosa; sin música, para que nada distraiga la mente del tablero.
+- **En inglés, francés y japonés.**
+- **Preferencias**: la escala de la interfaz, el motor de KataGo, los volúmenes.
+- **Acerca de Goban**, que se abre con la versión de la barra de estado: los créditos, estas notas, el contrato de licencia, las licencias de terceros y la privacidad.

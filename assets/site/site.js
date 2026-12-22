@@ -1,9 +1,10 @@
-// itamago.com : the visitor's choice of language, kept in this browser only, and the choice made on the root page ;
+// itamago.com : the visitor's choice of language, kept in this browser only, and the choice made on the root page ; the count
+// of the visits ;
 // the banner of shots of Goban, and the video of the visit.
 (function () {
   "use strict";
   var KEY = "itamago.lang";
-  var SUPPORTED = ["fr", "en", "ja"];
+  var COUNT = document.currentScript && document.currentScript.getAttribute("data-count");   // Null : no visit is counted
 
   function read() {
     try { return window.localStorage.getItem(KEY); } catch (error) { return null; }
@@ -15,23 +16,101 @@
     try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (error) { return false; }
   }
 
+  // The count of the visits (GoatCounter, its documented /count address) : the page, and the site the visitor comes from. No
+  // cookie, nothing kept here, nothing else sent. Only on the site online ; not a browser that asks not to be tracked.
+  function count(path, referrer, isEvent) {
+    if (!COUNT || !navigator.sendBeacon || navigator.webdriver || !/(^|\.)itamago\.com$/.test(window.location.hostname)) return;
+    if (navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
+    try {
+      navigator.sendBeacon(COUNT + "?p=" + encodeURIComponent(path) + (referrer ? "&r=" + encodeURIComponent(referrer) : "")
+                           + (isEvent ? "&e=true" : "") + "&rnd=" + Math.random().toString(36).slice(2, 7));
+    } catch (error) { /* refused : the visit is not counted */ }
+  }
+  function countPage() {
+    var from = document.referrer;
+    count(window.location.pathname, from.indexOf(window.location.origin) === 0 ? "" : from, false);
+  }
+  if (document.prerendering) document.addEventListener("prerenderingchange", countPage, { once: true });
+  else countPage();
+
   document.addEventListener("click", function (event) {
-    var link = event.target && event.target.closest ? event.target.closest("a[data-lang]") : null;
-    if (link) save(link.getAttribute("data-lang"));
+    var link = event.target && event.target.closest ? event.target.closest("a[data-lang], a.store") : null;
+    if (!link) return;
+    if (link.hasAttribute("data-lang")) save(link.getAttribute("data-lang"));
+    else count("microsoft-store", window.location.pathname, true);
   });
 
-  if (document.documentElement.hasAttribute("data-lang-chooser")) {
-    var pick = read();
-    if (SUPPORTED.indexOf(pick) < 0) {
-      pick = null;
-      var wanted = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
-      for (var index = 0; index < wanted.length && !pick; index++) {
-        var code = String(wanted[index]).toLowerCase().slice(0, 2);
-        if (SUPPORTED.indexOf(code) >= 0) pick = code;
-      }
+  // The code of the site for a language of the browser (null when it has none) : Chinese by its script, else by its region
+  function codeOf(tag, codes) {
+    var lower = String(tag || "").toLowerCase();
+    var code = lower.split("-")[0];
+    if (code === "zh") {
+      var traditional = /hant/.test(lower) || (/-(tw|hk|mo)\b/.test(lower) && !/hans/.test(lower));
+      code = traditional ? "zh-Hant" : "zh-Hans";
     }
-    window.location.replace("/" + (pick || "en") + "/");
+    return codes.indexOf(code) >= 0 ? code : null;
+  }
+  // The visitor's language : the last one chosen here, else the first one of the browser that the site has, else English
+  function wantedLanguage(codes) {
+    var pick = read();
+    if (codes.indexOf(pick) >= 0) return pick;
+    var wanted = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    for (var index = 0; index < wanted.length; index++) {
+      var code = codeOf(wanted[index], codes);
+      if (code) return code;
+    }
+    return "en";
+  }
+
+  // The root page : to the page of that language
+  if (document.documentElement.hasAttribute("data-lang-chooser")) {
+    var choices = Array.prototype.slice.call(document.querySelectorAll(".chooser-link"));
+    var codes = choices.map(function (link) { return link.getAttribute("data-lang"); });
+    window.location.replace(choices[codes.indexOf(wantedLanguage(codes))].getAttribute("href"));
     return;
+  }
+
+  // The page of an address that names nothing : its text in the language of the address (/de/...), else the visitor's
+  var lost = Array.prototype.slice.call(document.querySelectorAll("[data-nf]"));
+  if (lost.length) {
+    var known = lost.map(function (block) { return block.getAttribute("data-nf"); });
+    var parts = window.location.pathname.toLowerCase().split("/");
+    var asked = known.filter(function (code) { return parts.indexOf(code.toLowerCase()) >= 0; })[0] || wantedLanguage(known);
+    lost.forEach(function (block) { block.hidden = block.getAttribute("data-nf") !== asked; });
+  }
+
+  // The menu of the languages : a list of links that opens without this script ; here the arrows, Escape, and a click elsewhere
+  var menu = document.querySelector("[data-lang-menu]");
+  if (menu) {
+    var opener = menu.querySelector("summary");
+    var items = Array.prototype.slice.call(menu.querySelectorAll(".lang-list a"));
+    var currentItem = menu.querySelector(".lang-list a[aria-current]");
+    var focusItem = function (index) { items[(index + items.length) % items.length].focus(); };
+    menu.addEventListener("toggle", function () {
+      if (menu.open && currentItem) currentItem.scrollIntoView({ block: "nearest" });
+    });
+    menu.addEventListener("keydown", function (event) {
+      var index = items.indexOf(document.activeElement);
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        if (!menu.open) menu.open = true;
+        if (index < 0) focusItem(Math.max(items.indexOf(currentItem), 0));
+        else focusItem(index + (event.key === "ArrowDown" ? 1 : -1));
+      } else if (menu.open && index >= 0 && (event.key === "Home" || event.key === "End")) {
+        focusItem(event.key === "Home" ? 0 : -1);
+      } else {
+        return;
+      }
+      event.preventDefault();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || !menu.open) return;
+      menu.open = false;
+      opener.focus();
+    });
+    document.addEventListener("click", function (event) { if (menu.open && !menu.contains(event.target)) menu.open = false; });
+    menu.addEventListener("focusout", function (event) {
+      if (menu.open && event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+    });
   }
 
   // Each section of captures behind tabs : the footprint of all its panels kept, so switching views never shifts the page.

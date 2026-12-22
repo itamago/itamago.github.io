@@ -1,0 +1,241 @@
+{
+  "name": "Español",
+  "langLabel": "Idioma",
+  "decimal": ",",
+  "skip": "Ir al contenido",
+  "home": {
+    "title": "Goban — juego de go en 3D para Windows · itamago",
+    "description": "Goban es un juego de go gratuito en 3D para Windows: lecciones para aprender, partidas contra KataGo, para dos en el mismo equipo o en línea en Online-Go.com. La sala de té sigue las estaciones y la hora.",
+    "brandLabel": "itamago, inicio",
+    "navLabel": "Navegación principal",
+    "nav": { "learn": "Aprender", "play": "Jugar", "analysis": "Análisis", "room": "La sala", "faq": "Preguntas", "download": "Descargar" },
+    "sub": "Juego de go en 3D para Windows",
+    "lead": "Lecciones para aprender go, partidas contra KataGo, entre dos jugadores en el mismo PC o en línea en Online-Go.com.",
+    "ctaDownload": "Descargar",
+    "ctaVisit": "Visitar la sala de té",
+    "meta": "Gratis · Windows 10 y 11 · Sin publicidad",
+    "reel": {
+      "scenes": "Escenas",
+      "seasons": {"spring": "Primavera", "summer": "Verano", "autumn": "Otoño", "winter": "Invierno", "night": "Noche"},
+      "label": "Imágenes de Goban",
+      "prev": "Imagen anterior",
+      "next": "Imagen siguiente",
+      "pause": "Pausar la presentación",
+      "play": "Reanudar la presentación"
+    },
+    "shots": {
+      "spring-room": { "caption": "La sala, con vistas al jardín · primavera, 13:30", "alt": "La sala de té, con los shoji abiertos al jardín y a su arce, una tarde de primavera" },
+      "summer-garden": { "caption": "El jardín, visto desde la sala · verano, 13:00", "alt": "El arce del jardín bajo un cielo de verano, entre el alero y un shoji" },
+      "autumn-light": { "caption": "La sala al final de la tarde · otoño, 16:50", "alt": "La luz baja del otoño sobre los tatamis, la consola baja y el jarrón" },
+      "spring-basin": { "caption": "La pila de piedra y su caño de bambú · primavera, 15:00", "alt": "La pila de piedra y su caño de bambú sobre la grava, bajo las hojas del arce" },
+      "autumn-maple": { "caption": "El arce del jardín · otoño, 13:00", "alt": "El arce del jardín con hojas rojas y anaranjadas, delante de la valla de madera" },
+      "night-house": { "caption": "La sala vista desde el jardín · verano, 22:00", "alt": "La sala iluminada de noche, vista desde el jardín entre dos faroles de papel" },
+      "winter-garden": { "caption": "La sala abierta al jardín · invierno, 10:30", "alt": "Los shoji abiertos al jardín nevado y al arce sin hojas" },
+      "drizzle-basin": { "caption": "La pila de piedra bajo la llovizna · otoño, 15:00", "alt": "La pila de piedra mojada por la llovizna de otoño, mientras caen hojas de arce" },
+      "night-room": { "caption": "La sala de noche · verano, 22:00", "alt": "El tablero y los cojines sobre los tatamis, de noche, a la luz de las lámparas" },
+      "autumn-room": { "caption": "La sala, la alcoba y la ventana redonda · otoño, 16:50", "alt": "La sala vista desde el umbral: la ventana redonda, la alcoba, el tablero y los cojines" },
+      "spring-tea": { "caption": "El cuenco de té junto al tablero · primavera, 15:00", "alt": "Un cuenco de té verde sobre el tatami, junto al tablero y a un cojín" },
+      "advice-wide": { "caption": "El análisis de KataGo: jugadas candidatas y zonas de influencia", "alt": "La pestaña Consejos: las jugadas candidatas de KataGo y los puntos que pierden, con las zonas de influencia en el tablero" }
+    },
+    "zoom": {"open": "Ampliar", "actual": "Tamaño real", "fit": "Ajustar", "close": "Cerrar"},
+    "board3d": {
+      "label": "Goban en 3D",
+      "alt": "Un goban de madera de kaya dibujado en 3D, en el que se reproduce una partida piedra a piedra"
+    },
+    "factsLabel": "En resumen",
+    "facts": ["Sin publicidad ni compras integradas", "Ningún dato enviado a itamago", "KataGo funciona en su PC"],
+    "learn": {
+      "title": "Aprender go",
+      "text": ["Diez capítulos, del tablero al recuento: 51 pasos para leer o jugar y 22 problemas. Cada término se define antes de usarse; pase el puntero sobre él para volver a ver su definición. Goban recuerda el paso en el que se detuvo."],
+      "tabs": ["Lecciones", "Reglas del go", "Partida de enseñanza"],
+      "descriptions": ["Después de los diez capítulos, dos partidas guiadas contra KataGo, en 9 × 9 y luego en 13 × 13, con cuatro piedras de ventaja.", "La ventana Reglas del go resume el juego, el final de la partida, el recuento y los seis conjuntos de reglas, con diagramas. Cada sección enlaza con las lecciones que la enseñan.", "Con la opción Enseñanza, KataGo juzga cada una de sus jugadas. A partir de una pérdida fijada según el nivel, lo interrumpe, muestra su secuencia y le propone deshacer la jugada."],
+      "shots": {
+        "lesson": { "alt": "El capítulo Libertades: la ficha del paso con la definición de una libertad, y el tablero visto desde arriba, con las cuatro libertades de una piedra numeradas", "caption": "Capítulo 2, Libertades: un paso para leer." },
+        "rules": { "alt": "La ventana Reglas del go, pestaña El juego: los turnos, las libertades y la captura, con sus diagramas y el enlace a las lecciones 1 a 4", "caption": "La ventana Reglas del go." },
+        "teaching": { "alt": "Una partida de enseñanza en 9 × 9: la ficha «Esta jugada pierde 5 puntos, KataGo jugó E5» y la secuencia de KataGo numerada en el tablero", "caption": "Partida de enseñanza: la jugada realizada, la de KataGo y su secuencia." }
+      }
+    },
+    "play": {
+      "title": "Jugar",
+      "cards": [
+        { "label": "Sin conexión", "title": "Contra KataGo", "text": "Con su fuerza máxima o en uno de los niveles de estilo humano de KataGo, de 20 kyu a 9 dan, que imitan el juego de un jugador de ese rango.", "note": "Se calcula en la tarjeta gráfica o en el procesador." },
+        { "label": "Sin conexión", "title": "Partida clasificatoria", "text": "Su rango se calcula a partir de sus partidas clasificatorias contra KataGo, que juega a su mismo rango. Colores al azar, sin hándicap.", "note": "Sin consejos, sin deshacer, sin estimación." },
+        { "label": "Sin conexión", "title": "Dos jugadores", "text": "Tablero libre: dos jugadores en el mismo equipo, o uno solo para probar jugadas.", "note": "No se necesita cuenta." },
+        { "label": "En línea", "title": "En Online-Go.com", "text": "Partidas en directo, ordenadas y filtradas por tamaño del tablero, nivel y ritmo, con el perfil de los jugadores. Desafíos a otros jugadores, con byo-yomi o Fischer. El chat con los jugadores llegará pronto: antes lo estamos adaptando a las normas de Microsoft Store.", "note": "Cuenta de OGS gratuita, solo para jugar en línea. El juego en línea está en versión beta. Goban no es un cliente oficial de OGS." }
+      ],
+      "features": [
+        ["Inicio", "Al iniciarse, Goban retoma la partida en curso contra KataGo; si no hay ninguna, la bienvenida propone jugar, aprender u observar una partida."],
+        ["Tablero", "9 × 9, 13 × 13 o 19 × 19."],
+        ["Reglas", "Japonesas, chinas, coreanas, AGA, neozelandesas o Tromp-Taylor."],
+        ["Equilibrio", "Ajuste el komi o dé un hándicap de 2 a 9 piedras."],
+        ["Recuento", "KataGo marca las cadenas muertas; un clic en una cadena la marca como muerta o viva."],
+        ["Teclado", "Las flechas mueven un cursor por el tablero, Intro coloca la piedra, P pasa."]
+      ],
+      "figAlt": "La ventana de una partida libre contra KataGo: el tamaño del tablero, el nivel, la opción Enseñanza, el color, las reglas, el komi y el hándicap",
+      "figCaption": "Una partida libre contra KataGo."
+    },
+    "analysis": {
+      "title": "Análisis",
+      "link": "Explorar una partida",
+      "hints": ["Seleccione la piedra rodeada de rojo para ver una a una las tres jugadas siguientes.", "Deslice el control para comparar el tablero con los consejos de KataGo.", "Deslice el control para ver la sala de té de día y de noche."],
+      "text": ["Siga la curva de KataGo jugada a jugada, como probabilidad de victoria o en puntos. Encuentre los momentos clave y siga jugando contra KataGo desde cualquier posición.", "KataGo estima la puntuación, las zonas de influencia y los puntos que pierde cada jugada candidata. Pase el puntero sobre una jugada para ver la secuencia. El análisis se guarda con la partida."],
+      "fairPlay": "En Online-Go.com, los consejos están desactivados mientras usted juega u observa una partida en directo. Podrá analizarla cuando termine.",
+      "preview": {
+        "label": "Vistas previas del análisis",
+        "endHint": "Compare ahora las jugadas que KataGo propone para Negro.",
+        "reviewTab": "Revisión de la partida",
+        "adviceTab": "Consejos",
+        "roomTab": "Sala de té",
+        "previous": "Jugada anterior",
+        "next": "Jugada siguiente",
+        "toAdvice": "Ver los consejos de KataGo",
+        "move": "Jugada {n} · {colour} {at}",
+        "black": "Negro",
+        "white": "Blanco",
+        "game": "Partida guardada contra KataGo (10 kyu), 13 × 13",
+        "stone": "Jugada siguiente: {colour} {at}",
+        "board": "Tablero",
+        "moves": "Jugadas candidatas",
+        "influence": "Zonas de influencia",
+        "movesDetail": "Jugada 16 · en bermellón, la mejor jugada de Negro y su ventaja; en las demás, los puntos que pierden",
+        "influenceDetail": "Jugada 16 · territorio e influencia estimados por KataGo",
+        "showInfluence": "Mostrar las zonas de influencia",
+        "showMoves": "Mostrar las jugadas candidatas",
+        "day": "Tarde",
+        "night": "Noche",
+        "roomTitle": "Tarde y noche",
+        "roomDetail": "La sala de té en verano",
+        "compare": "Comparar"
+      }
+    },
+    "games": {
+      "title": "Sus partidas",
+      "text": ["Goban guarda cada jugada en formato SGF en Documents\\Goban\\Games. Para importar una partida, arrastre su archivo a la ventana: sus comentarios y marcas aparecen en el tablero, y sus variantes en la lista de jugadas.", "También puede descargar las partidas que observa en Online-Go.com y analizarlas cuando terminen."],
+      "tabs": ["Lista", "Revisión", "Final de la partida"],
+      "descriptions": ["Encuentre una partida por jugador o por fecha y filtre la lista: contra KataGo, en línea o importadas. Pase el puntero sobre una partida para ver su posición, sus jugadores, sus reglas y su número de jugadas.", "Encuentre los momentos clave en la curva de KataGo. Pase el puntero sobre una jugada para volver a ver la posición, la puntuación y la probabilidad de victoria.", "Al final de una partida contra KataGo, KataGo la relee y muestra las tres jugadas con las que usted perdió más, junto con la que KataGo habría jugado. Un clic abre la revisión en esa jugada."],
+      "shots": {
+        "list": { "alt": "La lista de partidas y, al pasar el puntero, la ficha de una partida de 9 × 9 contra KataGo: el tablero, el estado, la fecha, los jugadores, el tamaño, las reglas, el komi, el hándicap y las 58 jugadas", "caption": "La lista de partidas y la ficha de una partida, al pasar el puntero." },
+        "timeline": { "alt": "La revisión de una partida de 13 × 13: la curva de KataGo, los momentos clave en bermellón y la información de la jugada 23, que pierde 7 puntos, con la ventaja de Blanco, la probabilidad de victoria de Negro y el tablero", "caption": "La revisión: la curva de KataGo y un momento clave." },
+        "summary": { "alt": "La ficha Tres jugadas para revisar, junto al tablero: las jugadas 23, 25 y 29, los puntos perdidos, la jugada de KataGo y la probabilidad de victoria antes y después", "caption": "Final de la partida: tres jugadas para revisar." }
+      }
+    },
+    "room": {
+      "title": "La sala",
+      "text": "Las partidas se juegan en una sala de té japonesa en 3D, abierta a un jardín y a su arce.",
+      "features": [
+        ["Estaciones", "Deje pasar las cuatro estaciones o quédese con su preferida."],
+        ["Luz", "Un día dura 24 minutos, o 6 o 12 si lo prefiere. De noche se encienden la lámpara del techo, el andon y los faroles."],
+        ["Tiempo", "Llovizna en otoño y nieve en invierno."],
+        ["Cámara", "Gire alrededor del tablero, vuelva la cabeza, cambie a la vista cenital con T. En el modo foto (F9), la cámara se mueve libremente y la foto se guarda en Imágenes › Goban."]
+      ],
+      "more": "Otros detalles cambian con la estación y la hora."
+    },
+    "visit": {
+      "title": "La visita",
+      "text": ["El botón Visita levanta la cámara: durante 60 a 90 segundos recorre la sala y el jardín, se detiene en algunos objetos y vuelve al tablero.", "La interfaz se desvanece; el enfoque sigue la mirada. Un clic o una tecla lo devuelve al tablero."],
+      "videoLabel": "Una visita en Goban: la sala al final de una tarde de otoño, la puerta abierta hacia el arce, y después el jardín",
+      "caption": "Una visita, otoño, 16:50 · 20 segundos, sin sonido.",
+      "pause": "Pausar el video",
+      "play": "Reproducir el video"
+    },
+    "image": {
+      "title": "Imagen y sonido",
+      "features": [
+        ["Calidad", "En el primer inicio, Goban mide su PC y elige Ligero, Equilibrado o Hermoso. El tablero y las piedras se ven igual con cualquier ajuste."],
+        ["Iluminación", "El sol, la luna y las lámparas proyectan sombras suaves."],
+        ["Enfoque", "Active la profundidad de campo en todo el juego, solo durante la visita o nunca."],
+        ["Sonido", "Las piedras y los cuencos, el jardín según las estaciones y las horas. Sin música, para que nada distraiga del tablero."]
+      ],
+      "figAlt": "La ventana Gráficos: los ajustes Ligero, Equilibrado y Hermoso, su fluidez y los efectos del ajuste elegido",
+      "figCaption": "La ventana Gráficos."
+    },
+    "download": {
+      "title": "Descargar Goban",
+      "version": "versión {version}",
+      "text": "Gratis. Sin publicidad, sin compras integradas, sin suscripción. Goban no envía ningún dato a su editor.",
+      "get": "Descargar",
+      "soon": "Próximamente",
+      "specsLabel": "Requisitos",
+      "specs": {
+        "system": ["Sistema", "Windows 10 (22H2) u 11, 64 bits"],
+        "graphics": ["Gráficos", "Tarjeta gráfica compatible con DirectX 12"],
+        "disk": ["Espacio en disco", "{installed} GB ({download} GB de descarga)"],
+        "languages": ["Idiomas del juego", ""],
+        "internet": ["Internet", "Opcional: solo para jugar en línea"]
+      },
+      "gameLanguages": {
+        "en": "inglés", "fr": "francés", "ja": "japonés", "de": "alemán", "es": "español",
+        "it": "italiano", "pt": "portugués (Brasil)", "pl": "polaco", "cs": "checo", "ru": "ruso",
+        "uk": "ucraniano", "vi": "vietnamita", "ko": "coreano", "zh-Hans": "chino simplificado", "zh-Hant": "chino tradicional"
+      },
+      "languagesCount": "{count} idiomas",
+      "gameLanguageSoon": "español en la próxima versión"
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "items": [
+        { "q": "¿Necesito una cuenta?", "a": "No. Solo hace falta una cuenta gratuita de Online-Go.com para jugar en línea. La sesión se inicia en la página de OGS, en su navegador: Goban nunca ve su contraseña." },
+        { "q": "¿Qué datos se recopilan?", "a": "Ninguno por parte de itamago. Las partidas contra KataGo se quedan en su equipo; en línea, solo OGS recibe sus jugadas y sus desafíos. Más detalles en la ", "link": { "doc": "privacy", "text": "política de privacidad" }, "after": "." },
+        { "q": "¿El juego es adecuado para principiantes?", "a": "Sí. Diez capítulos de lecciones enseñan las reglas en el tablero y después se juegan dos partidas guiadas contra KataGo, con cuatro piedras de ventaja. En el primer inicio, Primeros pasos presenta la interfaz en nueve pasos." },
+        { "q": "¿Qué tarjeta gráfica necesito?", "a": "Una tarjeta compatible con DirectX 12. Los requisitos mínimos aún no se han medido; en el primer inicio, Goban elige el ajuste adecuado para el equipo." },
+        { "q": "¿Mac, Linux, Steam Deck?", "a": "Goban solo funciona en Windows. No hay versión para Mac ni para Linux, y Steam Deck no es compatible." }
+      ]
+    }
+  },
+  "footer": {
+    "tagline": "Estudio independiente. Editor de Goban, un juego de go gratuito para Windows.",
+    "goban": "Goban",
+    "legal": "Legal",
+    "contact": "Contacto",
+    "links": { "play": "Jugar", "download": "Descargar", "faq": "Preguntas", "releaseNotes": "Notas de la versión", "eula": "Contrato de licencia", "privacy": "Privacidad", "notices": "Licencias de terceros", "legalInfo": "Información legal" },
+    "trademarks": "Online-Go.com (OGS) es un servicio de terceros, independiente de itamago. Steam es una marca de Valve Corporation; Microsoft Store, de Microsoft Corporation. Goban no ha sido creado ni aprobado por ellos."
+  },
+  "legal": {
+    "title": "Información legal",
+    "description": "Contrato de licencia, política de privacidad y licencias de terceros de Goban; aviso legal y privacidad del sitio itamago.com.",
+    "gobanTitle": "Goban",
+    "docs": {
+      "eula": { "title": "Contrato de licencia", "desc": "Condiciones de uso de Goban." },
+      "privacy": { "title": "Política de privacidad", "desc": "Datos que trata Goban y quién los recibe." },
+      "notices": { "title": "Licencias de terceros", "desc": "Software, fuentes, redes neuronales y contenidos incluidos en Goban, con sus licencias." },
+      "releaseNotes": { "title": "Notas de la versión", "desc": "Cambios de cada versión de Goban." }
+    },
+    "inEnglish": "en inglés",
+    "draft": "borrador, no vigente",
+    "noticeTitle": "Aviso legal",
+    "rows": { "publisher": "Editor", "contact": "Contacto", "director": "Director de la publicación", "host": "Alojamiento" },
+    "hostValue": "GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, Estados Unidos",
+    "sitePrivacyTitle": "Privacidad en este sitio",
+    "sitePrivacy": [
+      { "text": "Este sitio no utiliza cookies, ni medición de audiencia, ni publicidad." },
+      { "text": "Las fuentes y las imágenes se sirven desde itamago.com; no se carga nada desde otro sitio." },
+      { "text": "El idioma elegido se guarda en su navegador (almacenamiento local); nunca se envía a ninguna parte." },
+      { "text": "El proveedor de alojamiento, GitHub, recibe la dirección IP de los visitantes para servir las páginas, conforme a su ", "link": { "href": "https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement", "text": "declaración de privacidad" }, "after": "." },
+      { "text": "Para cualquier pregunta, o para ejercer sus derechos sobre sus datos: {contact}. También puede presentar una reclamación ante su autoridad de protección de datos; en Francia, la CNIL." }
+    ],
+    "sitePrivacyCounted": [
+      { "text": "Este sitio no utiliza cookies ni publicidad." },
+      { "text": "GoatCounter, un servicio independiente, cuenta las visitas para saber qué páginas se leen: la página, el sitio del que usted viene, el navegador y el sistema, el país o la región y los clics en el botón de Microsoft Store. Su dirección IP se mantiene en memoria durante 8 horas como máximo, para contar a cada visitante una sola vez; nunca se registra. Las estadísticas se almacenan en Finlandia y Alemania. Más detalles en la ", "link": { "href": "https://www.goatcounter.com/help/privacy", "text": "política de privacidad de GoatCounter" }, "after": " (en inglés). Un navegador que pide no ser rastreado (Do Not Track o Global Privacy Control) no se cuenta." }
+    ],
+    "trademarksTitle": "Marcas"
+  },
+  "doc": {
+    "breadcrumb": "Información legal",
+    "docsLabel": "Documentos",
+    "siteLegal": "Aviso legal de este sitio",
+    "reference": "Versión de referencia",
+    "translationsLabel": "Idioma del documento",
+    "draft": "Borrador, no vigente: este texto está pendiente de revisión jurídica. Se aplicará a partir del lanzamiento de Goban.",
+    "translation": "Traducción. En caso de discrepancia prevalece la versión en inglés, salvo que la ley de su país exija la versión en su idioma (sección 14 del contrato).",
+    "translationOriginal": "Traducción. El texto original es la versión en inglés.",
+    "permanent": "Dirección permanente",
+    "plain": "Texto sin formato",
+    "noticesTitle": "Licencias de terceros",
+    "licenseFile": "texto de la licencia"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "text": "Esta dirección no corresponde a ninguna página del sitio.",
+    "home": "Volver al inicio"
+  }
+}

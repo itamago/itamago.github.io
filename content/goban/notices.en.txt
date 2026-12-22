@@ -203,6 +203,27 @@ cannot use a Reserved Font Name.
   The section titles, the name "Goban" and the seal 碁, in the interface and
   in the icon of the executable.
 
+- Noto Sans KR, SC and TC 2.004, Regular and Medium
+  Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name
+  'Source'. From https://github.com/notofonts/noto-cjk, unmodified.
+  SIL Open Font License 1.1. licenses/NotoSansCJK-OFL.txt
+  The text of the interface in Korean and in Simplified and Traditional
+  Chinese. Shipped in Goban.assets, not embedded.
+
+- Noto Serif KR, SC and TC 2.003, SemiBold
+  Copyright 2017-2024 Adobe (http://www.adobe.com/), with Reserved Font Name
+  'Source'. From https://github.com/notofonts/noto-cjk, unmodified.
+  SIL Open Font License 1.1. licenses/NotoSerifCJK-OFL.txt
+  The section titles in Korean and in Simplified and Traditional Chinese.
+  Shipped in Goban.assets, not embedded.
+
+- Noto Sans 2.015, Regular and Medium ; Noto Serif 2.015, SemiBold
+  Copyright 2022 The Noto Project Authors
+  (https://github.com/notofonts/latin-greek-cyrillic), unmodified.
+  SIL Open Font License 1.1. licenses/NotoSans-NotoSerif-OFL.txt
+  The letters of Czech, Polish, Russian, Ukrainian and Vietnamese, in the
+  text and the section titles. Shipped in Goban.assets, not embedded.
+
 - DejaVu Sans 2.37
   Bitstream Vera Fonts, Copyright (c) 2003 by Bitstream, Inc.; Arev Fonts,
   Copyright (c) 2006 by Tavmjong Bah; DejaVu changes are in the public domain.

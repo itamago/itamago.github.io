@@ -23,14 +23,17 @@ import subprocess
 import sys
 from urllib.parse import unquote, urlsplit
 
+import fonts
+import langs
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOSTS = ("www.itamago.com", "itamago.com")
 
 # The pages of the site, as build.py writes them
 SITE_PAGES = ["index.html", "404.html", "robots.txt", "sitemap.xml"]
-SITE_FOLDERS = ["fr/", "en/", "ja/", "goban/"]
+SITE_FOLDERS = [langs.slug(lang) + "/" for lang in langs.CODES] + ["goban/"]
 # Published with the fonts, which no page names : their licences (OFL) go with them
-WITH_FONTS = ["assets/site/fonts/NOTICE.txt", "assets/site/fonts/NotoSansJP-OFL.txt", "assets/site/fonts/ShipporiMincho-OFL.txt"]
+WITH_FONTS = ["assets/site/fonts/NOTICE.txt"] + ["assets/site/fonts/" + name for name in fonts.LICENSES]
 
 # The old pages (blog, courses of mathematics, the mockup of 2026), with nothing to do with Goban : out of the publication
 # since 2026-12-01. True would put them back online at their addresses.
@@ -140,6 +143,7 @@ def pages(files, names, folders, kinds=(".html",)):
 
 
 def main():
+    sys.stdout.reconfigure(errors="backslashreplace")   # A console in cp1252 must not stop the publication on a Chinese or Japanese text
     out = os.path.abspath(os.path.join(ROOT, sys.argv[1] if len(sys.argv) > 1 else "_site"))
     files = tracked()
     # The folder is emptied first : never the repository, nor a folder that holds files of it

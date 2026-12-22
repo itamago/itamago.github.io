@@ -1,0 +1,241 @@
+{
+  "name": "简体中文",
+  "langLabel": "语言",
+  "decimal": ".",
+  "skip": "跳到正文",
+  "home": {
+    "title": "Goban — Windows 3D 围棋游戏 · itamago",
+    "description": "Goban 是一款免费的 Windows 3D 围棋游戏：有入门课程，可与 KataGo 对弈，两人可在同一台电脑上对弈，也可在 Online-Go.com 上在线对弈。茶室随季节与时刻而变化。",
+    "brandLabel": "itamago 首页",
+    "navLabel": "主导航",
+    "nav": { "learn": "学习", "play": "对弈", "analysis": "分析", "room": "茶室", "faq": "问答", "download": "下载" },
+    "sub": "Windows 3D 围棋游戏",
+    "lead": "学围棋的课程，与 KataGo 对弈，两人在同一台电脑上对弈，或在 Online-Go.com 上在线对弈。",
+    "ctaDownload": "下载",
+    "ctaVisit": "漫步茶室",
+    "meta": "免费 · Windows 10 和 11 · 无广告",
+    "reel": {
+      "scenes": "场景",
+      "seasons": {"spring": "春", "summer": "夏", "autumn": "秋", "winter": "冬", "night": "夜"},
+      "label": "Goban 的画面",
+      "prev": "上一张",
+      "next": "下一张",
+      "pause": "暂停轮播",
+      "play": "继续轮播"
+    },
+    "shots": {
+      "spring-room": { "caption": "面向庭院的茶室 · 春，13:30", "alt": "春日午后的茶室，障子朝庭院和枫树敞开" },
+      "summer-garden": { "caption": "从茶室望向庭院 · 夏，13:00", "alt": "夏日天空下庭院里的枫树，位于屋檐与障子之间" },
+      "autumn-light": { "caption": "傍晚的茶室 · 秋，16:50", "alt": "秋日的斜光照在榻榻米、矮几和花瓶上" },
+      "spring-basin": { "caption": "石钵与竹筒 · 春，15:00", "alt": "枫叶之下，砾石上的石钵与竹筒" },
+      "autumn-maple": { "caption": "庭院里的枫树 · 秋，13:00", "alt": "木围栏前，庭院里的枫树满是红色与橙色的叶子" },
+      "night-house": { "caption": "从庭院望向茶室 · 夏，22:00", "alt": "夜里亮着灯的茶室，从庭院的两盏纸灯笼之间望去" },
+      "winter-garden": { "caption": "向庭院敞开的茶室 · 冬，10:30", "alt": "障子朝积雪的庭院和落尽叶子的枫树敞开" },
+      "drizzle-basin": { "caption": "细雨中的石钵 · 秋，15:00", "alt": "被秋日细雨打湿的石钵，枫叶正在飘落" },
+      "night-room": { "caption": "夜晚的茶室 · 夏，22:00", "alt": "夜里，灯光映照着榻榻米上的棋盘和坐垫" },
+      "autumn-room": { "caption": "茶室、壁龛与圆窗 · 秋，16:50", "alt": "从门槛处看茶室：圆窗、壁龛、棋盘和坐垫" },
+      "spring-tea": { "caption": "棋盘旁的茶碗 · 春，15:00", "alt": "榻榻米上的一碗绿茶，旁边是棋盘和坐垫" },
+      "advice-wide": { "caption": "KataGo 的分析：候选着法与势力范围", "alt": "“建议”标签页：KataGo 的候选着法及其损失的目数，棋盘上显示势力范围" }
+    },
+    "zoom": {"open": "放大", "actual": "实际大小", "fit": "适应窗口", "close": "关闭"},
+    "board3d": {
+      "label": "3D 棋盘",
+      "alt": "以 3D 绘制的榧木棋盘，一局棋在上面逐子重现"
+    },
+    "factsLabel": "概要",
+    "facts": ["无广告，无应用内购买", "不向 itamago 发送数据", "KataGo 在您的电脑上运行"],
+    "learn": {
+      "title": "学围棋",
+      "text": ["十个章节，从棋盘到点目：51 个供阅读或落子的步骤，以及 22 道习题。每个术语都在使用之前先作解释；把鼠标移到术语上，即可再次查看释义。Goban 会记住您停下的步骤。"],
+      "tabs": ["课程", "围棋规则", "指导对局"],
+      "descriptions": ["学完十个章节后，与 KataGo 下两盘引导对局，先 9 × 9，再 13 × 13，让您四子。", "“围棋规则”窗口概述下法、终局、点目和六种规则，并配有图示。每一节都链接到讲解它的课程。", "开启“指导”选项后，KataGo 会评判您的每一手。损失超过按水平设定的限度时，它会叫停对局，显示它的变化，并建议收回这一手。"],
+      "shots": {
+        "lesson": { "alt": "“气”一章：带有“气”的释义的步骤卡片，以及俯视的棋盘，一颗棋子的四口气标有编号", "caption": "第 2 章“气”：一个供阅读的步骤。" },
+        "rules": { "alt": "“围棋规则”窗口的“对局”标签页：轮流落子、气与提子，配有图示和通往第 1 至 4 课的链接", "caption": "“围棋规则”窗口。" },
+        "teaching": { "alt": "9 × 9 的指导对局：卡片上写着“这一手损失 5 目，KataGo 下在 E5”，KataGo 的变化按序号标在棋盘上", "caption": "指导对局：所下的一手、KataGo 的一手及其变化。" }
+      }
+    },
+    "play": {
+      "title": "对弈",
+      "cards": [
+        { "label": "离线", "title": "对战 KataGo", "text": "KataGo 可使出全力，也可采用从 20 级到 9 段的仿人类水平，模仿该段位棋手的下法。", "note": "由显卡或处理器计算。" },
+        { "label": "离线", "title": "升降级对局", "text": "您的段级位根据您与 KataGo 的升降级对局计算，KataGo 以您的段级位对弈。黑白随机决定，不让子。", "note": "无建议，无悔棋，无形势判断。" },
+        { "label": "离线", "title": "两人对弈", "text": "自由棋盘：两人同用一台电脑，或独自试下各种着法。", "note": "无需账号。" },
+        { "label": "在线", "title": "在 Online-Go.com 上", "text": "直播对局可按棋盘大小、水平和用时排序与筛选，并可查看棋手资料。可向其他棋手发出挑战，采用读秒或 Fischer 计时。与棋手聊天的功能即将推出：我们正先让它符合 Microsoft Store 的规定。", "note": "免费的 OGS 账号，仅在线对弈时需要。在线对局为测试版。Goban 不是 OGS 的官方客户端。" }
+      ],
+      "features": [
+        ["首页", "启动时，Goban 会继续与 KataGo 未下完的对局；如果没有，欢迎页会让您选择对弈、学习或观战。"],
+        ["棋盘", "9 × 9、13 × 13 或 19 × 19。"],
+        ["规则", "日本、中国、韩国、AGA、新西兰或 Tromp-Taylor 规则。"],
+        ["平衡", "设定贴目，或让 2 至 9 子。"],
+        ["点目", "KataGo 标出死棋；点击一串棋，可把它标为死棋或活棋。"],
+        ["键盘", "方向键在棋盘上移动光标，Enter 落子，P 停一手。"]
+      ],
+      "figAlt": "与 KataGo 自由对局的窗口：棋盘大小、水平、“指导”选项、执子、规则、贴目和让子",
+      "figCaption": "与 KataGo 的自由对局。"
+    },
+    "analysis": {
+      "title": "分析",
+      "link": "查看一局棋",
+      "hints": ["选择红圈标出的棋子，逐一查看接下来的三手。", "拖动滑块，对比棋盘与 KataGo 的建议。", "拖动滑块，查看白天和夜晚的茶室。"],
+      "text": ["沿着 KataGo 的曲线逐手回顾，以胜率或目数显示。找出关键时刻，并可从任意局面继续与 KataGo 对弈。", "KataGo 会估算目数、势力范围，以及每个候选着法损失的目数。把鼠标移到一手棋上，即可查看变化。分析随对局一起保存。"],
+      "fairPlay": "在 Online-Go.com 上，对弈或观看直播对局期间，建议功能会停用。对局结束后即可分析。",
+      "preview": {
+        "label": "分析预览",
+        "endHint": "现在来比较 KataGo 为黑方推荐的着法。",
+        "reviewTab": "对局复盘",
+        "adviceTab": "建议",
+        "roomTab": "茶室",
+        "previous": "上一手",
+        "next": "下一手",
+        "toAdvice": "查看 KataGo 的建议",
+        "move": "第 {n} 手 · {colour} {at}",
+        "black": "黑方",
+        "white": "白方",
+        "game": "与 KataGo（10 级）对局的棋谱，13 × 13",
+        "stone": "下一手：{colour} {at}",
+        "board": "棋盘",
+        "moves": "候选着法",
+        "influence": "势力范围",
+        "movesDetail": "第 16 手 · 朱红色为黑方的最佳着法及黑方的领先目数；其余为各着法损失的目数",
+        "influenceDetail": "第 16 手 · KataGo 估算的地盘与势力",
+        "showInfluence": "显示势力范围",
+        "showMoves": "显示候选着法",
+        "day": "下午",
+        "night": "夜晚",
+        "roomTitle": "下午与夜晚",
+        "roomDetail": "夏日的茶室",
+        "compare": "对比"
+      }
+    },
+    "games": {
+      "title": "您的对局",
+      "text": ["Goban 以 SGF 格式把每一手保存到 Documents\\Goban\\Games。要导入对局，请把文件拖到窗口上：注释和标记显示在棋盘上，变化显示在着法列表中。", "您也可以下载在 Online-Go.com 上观看的对局，并在对局结束后进行分析。"],
+      "tabs": ["列表", "复盘", "对局结束"],
+      "descriptions": ["按棋手或日期查找对局，并筛选列表：对战 KataGo、在线或已导入。把鼠标移到一局棋上，即可查看局面、棋手、规则和手数。", "在 KataGo 的曲线上找出关键时刻。把鼠标移到一手棋上，即可再次查看局面、目数和胜率。", "与 KataGo 的对局结束后，它会重新读取整局棋，指出您损失最大的三手，以及它会选择的着法。点击即可从那一手打开复盘。"],
+      "shots": {
+        "list": { "alt": "对局列表，以及鼠标悬停时显示的一局 9 × 9 对 KataGo 的卡片：棋盘、状态、日期、棋手、大小、规则、贴目、让子和 58 手", "caption": "对局列表，以及鼠标悬停时显示的对局卡片。" },
+        "timeline": { "alt": "一局 13 × 13 的复盘：KataGo 的曲线、朱红色的关键时刻，以及第 23 手的提示框（损失 7 目，显示白方的领先目数、黑方的胜率和棋盘）", "caption": "复盘：KataGo 的曲线与一个关键时刻。" },
+        "summary": { "alt": "棋盘旁的“值得回看的三手棋”卡片：第 23、25 和 29 手，损失的目数，KataGo 的着法，以及前后的胜率", "caption": "对局结束：值得回看的三手棋。" }
+      }
+    },
+    "room": {
+      "title": "茶室",
+      "text": "对局在一间 3D 日式茶室中进行，茶室向庭院和院中的枫树敞开。",
+      "features": [
+        ["季节", "让四季流转，或停留在您喜爱的季节。"],
+        ["光线", "一天为 24 分钟，也可选 6 或 12 分钟。入夜后，吊灯、行灯和灯笼会亮起。"],
+        ["天气", "秋有细雨，冬有雪。"],
+        ["镜头", "绕棋盘旋转，转头环顾，按 T 切换到俯视。在拍照模式（F9）中，镜头可自由移动，照片保存在“图片 › Goban”中。"]
+      ],
+      "more": "还有其他细节随季节与时刻而变化。"
+    },
+    "visit": {
+      "title": "漫步",
+      "text": ["按下“漫步”按钮，镜头便会起身：在 60 至 90 秒里走过茶室和庭院，在几件物品前停留，然后回到棋盘。", "界面随之淡出，焦点跟随视线。点击或按任意键即可回到棋盘。"],
+      "videoLabel": "Goban 中的一次漫步：秋日傍晚的茶室，门朝枫树敞开，然后是庭院",
+      "caption": "一次漫步，秋，16:50 · 20 秒，无声。",
+      "pause": "暂停视频",
+      "play": "播放视频"
+    },
+    "image": {
+      "title": "画面与声音",
+      "features": [
+        ["画质", "首次启动时，Goban 会测量您的电脑，并选择“轻量”“均衡”或“精美”。棋盘和棋子在各档设置下看起来都一样。"],
+        ["光照", "太阳、月亮和灯投下柔和的影子。"],
+        ["对焦", "景深可全程开启、仅在漫步时开启或始终关闭。"],
+        ["声音", "棋子和棋罐的声音，以及随季节和时刻变化的庭院声。没有音乐，以免分散您对棋盘的专注。"]
+      ],
+      "figAlt": "“画面”窗口：“轻量”“均衡”和“精美”三档设置、各自的流畅度，以及所选设置的效果",
+      "figCaption": "“画面”窗口。"
+    },
+    "download": {
+      "title": "下载 Goban",
+      "version": "版本 {version}",
+      "text": "免费。无广告，无应用内购买，无订阅。Goban 不向其发行方发送任何数据。",
+      "get": "下载",
+      "soon": "即将推出",
+      "specsLabel": "系统要求",
+      "specs": {
+        "system": ["系统", "Windows 10（22H2）或 11，64 位"],
+        "graphics": ["显卡", "兼容 DirectX 12 的显卡"],
+        "disk": ["磁盘空间", "{installed} GB（下载 {download} GB）"],
+        "languages": ["游戏语言", ""],
+        "internet": ["网络", "可选：仅在线对弈时需要"]
+      },
+      "gameLanguages": {
+        "en": "英语", "fr": "法语", "ja": "日语", "de": "德语", "es": "西班牙语",
+        "it": "意大利语", "pt": "葡萄牙语（巴西）", "pl": "波兰语", "cs": "捷克语", "ru": "俄语",
+        "uk": "乌克兰语", "vi": "越南语", "ko": "韩语", "zh-Hans": "简体中文", "zh-Hant": "繁体中文"
+      },
+      "languagesCount": "{count} 种语言",
+      "gameLanguageSoon": "简体中文将在下一版本加入"
+    },
+    "faq": {
+      "title": "常见问题",
+      "items": [
+        { "q": "需要账号吗？", "a": "不需要。只有在线对弈时才需要免费的 Online-Go.com 账号。您在浏览器中的 OGS 页面上登录：Goban 绝不会看到您的密码。" },
+        { "q": "会收集哪些数据？", "a": "itamago 不收集任何数据。与 KataGo 的对局保留在您的电脑上；在线时，只有 OGS 会收到您的着法和挑战。详情见", "link": { "doc": "privacy", "text": "隐私政策" }, "after": "。" },
+        { "q": "这款游戏适合初学者吗？", "a": "适合。十个章节的课程在棋盘上讲解规则，然后与 KataGo 下两盘引导对局，让您四子。首次启动时，“上手指引”会分九步介绍界面。" },
+        { "q": "需要什么样的显卡？", "a": "兼容 DirectX 12 的显卡。最低配置尚未测定；首次启动时，Goban 会选择适合这台电脑的设置。" },
+        { "q": "支持 Mac、Linux、Steam Deck 吗？", "a": "Goban 仅在 Windows 上运行。没有 Mac 或 Linux 版本，也不支持 Steam Deck。" }
+      ]
+    }
+  },
+  "footer": {
+    "tagline": "独立工作室。Goban 的发行方，一款免费的 Windows 围棋游戏。",
+    "goban": "Goban",
+    "legal": "法律",
+    "contact": "联系方式",
+    "links": { "play": "对弈", "download": "下载", "faq": "问答", "releaseNotes": "发行说明", "eula": "许可协议", "privacy": "隐私", "notices": "第三方许可", "legalInfo": "法律信息" },
+    "trademarks": "Online-Go.com（OGS）是独立于 itamago 的第三方服务。Steam 是 Valve Corporation 的商标；Microsoft Store 是 Microsoft Corporation 的商标。Goban 并非由上述各方制作，也未获其认可。"
+  },
+  "legal": {
+    "title": "法律信息",
+    "description": "Goban 的许可协议、隐私政策和第三方许可；itamago.com 网站的法律声明与隐私。",
+    "gobanTitle": "Goban",
+    "docs": {
+      "eula": { "title": "许可协议", "desc": "Goban 的使用条款。" },
+      "privacy": { "title": "隐私政策", "desc": "Goban 处理的数据及其接收方。" },
+      "notices": { "title": "第三方许可", "desc": "Goban 包含的软件、字体、神经网络和内容，以及它们的许可。" },
+      "releaseNotes": { "title": "发行说明", "desc": "Goban 各版本的变更。" }
+    },
+    "inEnglish": "英文",
+    "draft": "草案，尚未生效",
+    "noticeTitle": "法律声明",
+    "rows": { "publisher": "发行方", "contact": "联系方式", "director": "出版负责人", "host": "托管" },
+    "hostValue": "GitHub, Inc.（GitHub Pages），88 Colin P. Kelly Jr. Street, San Francisco, CA 94107，美国",
+    "sitePrivacyTitle": "本网站的隐私",
+    "sitePrivacy": [
+      { "text": "本网站不使用 Cookie，不使用分析工具，也没有广告。" },
+      { "text": "字体和图片由 itamago.com 提供；不从其他网站加载任何内容。" },
+      { "text": "您选择的语言保存在您的浏览器中（本地存储）；绝不会发送到任何地方。" },
+      { "text": "托管方 GitHub 会接收访问者的 IP 地址以提供网页，详情见其", "link": { "href": "https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement", "text": "隐私声明" }, "after": "。" },
+      { "text": "如有任何疑问，或要行使您对自己数据的权利：{contact}。您也可以向您所在地的数据保护机构投诉；在法国，该机构为 CNIL。" }
+    ],
+    "sitePrivacyCounted": [
+      { "text": "本网站不使用 Cookie，也没有广告。" },
+      { "text": "访问量由独立服务 GoatCounter 统计，以了解哪些页面有人阅读：所访问的页面、您从哪个网站而来、浏览器和系统、国家或地区，以及对 Microsoft Store 按钮的点击。您的 IP 地址最多在内存中保留 8 小时，以便每位访问者只计一次；绝不会被记录。统计数据存储在芬兰和德国。详情见", "link": { "href": "https://www.goatcounter.com/help/privacy", "text": "GoatCounter 的隐私政策" }, "after": "（英文）。要求不被跟踪的浏览器（Do Not Track 或 Global Privacy Control）不计入统计。" }
+    ],
+    "trademarksTitle": "商标"
+  },
+  "doc": {
+    "breadcrumb": "法律信息",
+    "docsLabel": "文件",
+    "siteLegal": "本网站的法律声明",
+    "reference": "基准版本",
+    "translationsLabel": "文件语言",
+    "draft": "草案，尚未生效：本文正在等待法律审阅，将自 Goban 发布之日起适用。",
+    "translation": "译文。如各版本有出入，以英文版为准，除非您所在国家的法律要求采用您所用语言的版本（协议第 14 条）。",
+    "translationOriginal": "译文。原文为英文版。",
+    "permanent": "永久地址",
+    "plain": "纯文本",
+    "noticesTitle": "第三方许可",
+    "licenseFile": "许可全文"
+  },
+  "notFound": {
+    "title": "未找到页面",
+    "text": "本网站没有与此地址对应的页面。",
+    "home": "返回首页"
+  }
+}

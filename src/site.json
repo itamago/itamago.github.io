@@ -1,11 +1,12 @@
 {
   "baseUrl": "https://www.itamago.com",
-  "langs": ["fr", "en", "ja"],
+  "langs": ["cs", "de", "en", "es", "fr", "it", "pl", "pt", "vi", "ru", "uk", "ja", "ko", "zh-Hans", "zh-Hant"],
   "defaultLang": "en",
   "year": 2026,
   "contact": "contact@itamago.com",
   "publisher": "Pacôme Danhiez",
   "publisherAddress": null,
+  "goatcounter": null,
   "goban": {
     "version": "1.0.0",
     "steamUrl": null,
