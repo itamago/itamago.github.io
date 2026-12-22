@@ -1,0 +1,241 @@
+{
+  "name": "Tiếng Việt",
+  "langLabel": "Ngôn ngữ",
+  "decimal": ",",
+  "skip": "Chuyển đến nội dung",
+  "home": {
+    "title": "Goban — trò chơi cờ vây 3D cho Windows · itamago",
+    "description": "Goban là trò chơi cờ vây 3D miễn phí cho Windows: các bài học, ván đấu với KataGo, hai người trên một máy tính hoặc trực tuyến trên Online-Go.com. Phòng trà đổi theo mùa và theo giờ trong ngày.",
+    "brandLabel": "itamago, trang chủ",
+    "navLabel": "Điều hướng chính",
+    "nav": { "learn": "Học", "play": "Chơi", "analysis": "Phân tích", "room": "Phòng trà", "faq": "Hỏi đáp", "download": "Tải xuống" },
+    "sub": "Trò chơi cờ vây 3D cho Windows",
+    "lead": "Các bài học để học cờ vây, các ván đấu với KataGo, hai người trên cùng một máy tính hoặc trực tuyến trên Online-Go.com.",
+    "ctaDownload": "Tải xuống",
+    "ctaVisit": "Dạo quanh phòng trà",
+    "meta": "Miễn phí · Windows 10 và 11 · Không quảng cáo",
+    "reel": {
+      "scenes": "Khung cảnh",
+      "seasons": {"spring": "Xuân", "summer": "Hạ", "autumn": "Thu", "winter": "Đông", "night": "Đêm"},
+      "label": "Hình ảnh của Goban",
+      "prev": "Hình trước",
+      "next": "Hình tiếp theo",
+      "pause": "Tạm dừng trình chiếu",
+      "play": "Tiếp tục trình chiếu"
+    },
+    "shots": {
+      "spring-room": { "caption": "Căn phòng nhìn ra khu vườn · mùa xuân, 13:30", "alt": "Phòng trà với các cửa shoji mở ra khu vườn và cây phong, vào một buổi chiều mùa xuân" },
+      "summer-garden": { "caption": "Khu vườn nhìn từ căn phòng · mùa hạ, 13:00", "alt": "Cây phong trong vườn dưới bầu trời mùa hạ, giữa mái hiên và một cửa shoji" },
+      "autumn-light": { "caption": "Căn phòng lúc cuối chiều · mùa thu, 16:50", "alt": "Nắng thu xiên thấp trên chiếu tatami, chiếc kệ thấp và bình hoa" },
+      "spring-basin": { "caption": "Chậu đá và ống tre · mùa xuân, 15:00", "alt": "Chậu đá và ống tre trên nền sỏi, dưới tán lá phong" },
+      "autumn-maple": { "caption": "Cây phong trong vườn · mùa thu, 13:00", "alt": "Cây phong trong vườn với lá đỏ và cam, trước hàng rào gỗ" },
+      "night-house": { "caption": "Căn phòng nhìn từ khu vườn · mùa hạ, 22:00", "alt": "Căn phòng sáng đèn ban đêm, nhìn từ khu vườn giữa hai chiếc đèn lồng giấy" },
+      "winter-garden": { "caption": "Căn phòng mở ra khu vườn · mùa đông, 10:30", "alt": "Các cửa shoji mở ra khu vườn phủ tuyết và cây phong trụi lá" },
+      "drizzle-basin": { "caption": "Chậu đá dưới mưa phùn · mùa thu, 15:00", "alt": "Chậu đá ướt mưa phùn mùa thu, những chiếc lá phong đang rơi" },
+      "night-room": { "caption": "Căn phòng ban đêm · mùa hạ, 22:00", "alt": "Bàn cờ và các tấm đệm ngồi trên chiếu tatami ban đêm, dưới ánh đèn" },
+      "autumn-room": { "caption": "Căn phòng, hốc tường và cửa sổ tròn · mùa thu, 16:50", "alt": "Căn phòng nhìn từ ngưỡng cửa: cửa sổ tròn, hốc tường, bàn cờ và các tấm đệm ngồi" },
+      "spring-tea": { "caption": "Bát trà bên bàn cờ · mùa xuân, 15:00", "alt": "Một bát trà xanh trên chiếu tatami, bên cạnh bàn cờ và một tấm đệm ngồi" },
+      "advice-wide": { "caption": "Phân tích của KataGo: các nước ứng viên và vùng ảnh hưởng", "alt": "Thẻ Gợi ý: các nước ứng viên của KataGo và số điểm chúng làm mất, trên bàn cờ là các vùng ảnh hưởng" }
+    },
+    "zoom": {"open": "Phóng to", "actual": "Kích thước thật", "fit": "Vừa khung", "close": "Đóng"},
+    "board3d": {
+      "label": "Bàn cờ vây 3D",
+      "alt": "Một bàn cờ vây bằng gỗ kaya vẽ 3D, trên đó một ván cờ được diễn lại từng quân một"
+    },
+    "factsLabel": "Tóm tắt",
+    "facts": ["Không quảng cáo, không mua hàng trong ứng dụng", "Không gửi dữ liệu cho itamago", "KataGo chạy trên máy tính của bạn"],
+    "learn": {
+      "title": "Học cờ vây",
+      "text": ["Mười chương, từ bàn cờ đến cách đếm điểm: 51 bước để đọc hoặc để chơi và 22 bài tập. Mỗi thuật ngữ đều được giải thích trước khi dùng; di chuột lên thuật ngữ để xem lại định nghĩa. Goban ghi nhớ bước mà bạn đã dừng lại."],
+      "tabs": ["Bài học", "Luật cờ vây", "Ván dạy cờ"],
+      "descriptions": ["Sau mười chương là hai ván có hướng dẫn với KataGo, trên bàn 9 × 9 rồi 13 × 13, bạn được chấp bốn quân.", "Cửa sổ Luật cờ vây tóm tắt cách chơi, lúc kết thúc ván, cách đếm điểm và sáu bộ luật, kèm hình minh họa. Mỗi phần dẫn đến các bài học dạy phần đó.", "Với tùy chọn Dạy cờ, KataGo đánh giá từng nước đi của bạn. Khi số điểm mất vượt quá mức đặt theo trình độ, KataGo dừng bạn lại, cho xem chuỗi nước đi của nó và đề nghị đi lại nước đó."],
+      "shots": {
+        "lesson": { "alt": "Chương Khí: khung của bước với định nghĩa về khí, và bàn cờ nhìn từ trên, bốn khí của một quân được đánh số", "caption": "Chương 2, Khí: một bước để đọc." },
+        "rules": { "alt": "Cửa sổ Luật cờ vây, thẻ Ván cờ: lượt đi, khí và bắt quân, kèm hình minh họa và liên kết đến các bài học 1 đến 4", "caption": "Cửa sổ Luật cờ vây." },
+        "teaching": { "alt": "Một ván dạy cờ trên bàn 9 × 9: khung “Nước này mất 5 điểm, KataGo đã đi E5” và chuỗi nước đi của KataGo được đánh số trên bàn cờ", "caption": "Ván dạy cờ: nước đã đi, nước của KataGo và chuỗi nước đi tiếp theo." }
+      }
+    },
+    "play": {
+      "title": "Chơi",
+      "cards": [
+        { "label": "Ngoại tuyến", "title": "Với KataGo", "text": "KataGo chơi hết sức, hoặc ở một trong các trình độ giống con người, từ 20 kyu đến 9 dan, mô phỏng lối chơi của một người ở hạng đó.", "note": "Tính toán trên card đồ họa hoặc bộ xử lý." },
+        { "label": "Ngoại tuyến", "title": "Ván xếp hạng", "text": "Thứ hạng của bạn được tính từ các ván xếp hạng với KataGo, vốn chơi ở đúng hạng của bạn. Màu quân được bốc ngẫu nhiên, không chấp quân.", "note": "Không gợi ý, không đi lại, không ước lượng." },
+        { "label": "Ngoại tuyến", "title": "Hai người chơi", "text": "Bàn cờ tự do: hai người trên cùng một máy tính, hoặc một mình để thử nước đi.", "note": "Không cần tài khoản." },
+        { "label": "Trực tuyến", "title": "Trên Online-Go.com", "text": "Các ván trực tiếp, được sắp xếp và lọc theo cỡ bàn cờ, trình độ và tốc độ, kèm hồ sơ của người chơi. Thách đấu người chơi khác, theo byo-yomi hoặc Fischer. Tính năng trò chuyện với người chơi sắp ra mắt: trước hết chúng tôi đang điều chỉnh cho đúng quy định của Microsoft Store.", "note": "Tài khoản OGS miễn phí, chỉ cần khi chơi trực tuyến. Chơi trực tuyến là bản beta. Goban không phải là ứng dụng chính thức của OGS." }
+      ],
+      "features": [
+        ["Trang chủ", "Khi khởi động, Goban tiếp tục ván đang dở với KataGo; nếu không có, màn hình chào mừng mời bạn chơi, học hoặc xem một ván."],
+        ["Bàn cờ", "9 × 9, 13 × 13 hoặc 19 × 19."],
+        ["Luật", "Nhật Bản, Trung Quốc, Hàn Quốc, AGA, New Zealand hoặc Tromp-Taylor."],
+        ["Cân bằng", "Đặt komi hoặc chấp từ 2 đến 9 quân."],
+        ["Đếm điểm", "KataGo đánh dấu các chuỗi chết; nhấp vào một chuỗi để đánh dấu chết hoặc sống."],
+        ["Bàn phím", "Các phím mũi tên di chuyển con trỏ trên bàn cờ, Enter đặt quân, P bỏ lượt."]
+      ],
+      "figAlt": "Cửa sổ của một ván tự do với KataGo: cỡ bàn cờ, trình độ, tùy chọn Dạy cờ, màu quân, luật, komi và chấp quân",
+      "figCaption": "Một ván tự do với KataGo."
+    },
+    "analysis": {
+      "title": "Phân tích",
+      "link": "Khám phá một ván cờ",
+      "hints": ["Chọn quân được khoanh đỏ để lần lượt xem ba nước tiếp theo.", "Kéo thanh trượt để so sánh bàn cờ với gợi ý của KataGo.", "Kéo thanh trượt để xem phòng trà ban ngày và ban đêm."],
+      "text": ["Theo dõi đường cong của KataGo qua từng nước đi, tính bằng tỷ lệ thắng hoặc bằng điểm. Tìm các thời khắc then chốt và chơi tiếp với KataGo từ bất kỳ thế cờ nào.", "KataGo ước lượng tỷ số, các vùng ảnh hưởng và số điểm mà mỗi nước ứng viên làm mất. Di chuột lên một nước để xem chuỗi nước đi. Phần phân tích được lưu cùng ván cờ."],
+      "fairPlay": "Trên Online-Go.com, gợi ý bị tắt trong khi bạn chơi hoặc xem một ván trực tiếp. Bạn có thể phân tích ván đó khi nó kết thúc.",
+      "preview": {
+        "label": "Xem trước phần phân tích",
+        "endHint": "Giờ hãy so sánh các nước mà KataGo đề xuất cho Đen.",
+        "reviewTab": "Xem lại ván cờ",
+        "adviceTab": "Gợi ý",
+        "roomTab": "Phòng trà",
+        "previous": "Nước trước",
+        "next": "Nước tiếp theo",
+        "toAdvice": "Xem gợi ý của KataGo",
+        "move": "Nước {n} · {colour} {at}",
+        "black": "Đen",
+        "white": "Trắng",
+        "game": "Ván đã ghi với KataGo (10 kyu), 13 × 13",
+        "stone": "Nước tiếp theo: {colour} {at}",
+        "board": "Bàn cờ",
+        "moves": "Các nước ứng viên",
+        "influence": "Vùng ảnh hưởng",
+        "movesDetail": "Nước 16 · màu son: nước tốt nhất của Đen và mức dẫn trước của Đen; trên các nước khác: số điểm chúng làm mất",
+        "influenceDetail": "Nước 16 · đất và ảnh hưởng do KataGo ước lượng",
+        "showInfluence": "Hiện các vùng ảnh hưởng",
+        "showMoves": "Hiện các nước ứng viên",
+        "day": "Buổi chiều",
+        "night": "Ban đêm",
+        "roomTitle": "Buổi chiều và ban đêm",
+        "roomDetail": "Phòng trà vào mùa hạ",
+        "compare": "So sánh"
+      }
+    },
+    "games": {
+      "title": "Các ván cờ của bạn",
+      "text": ["Goban lưu từng nước đi ở định dạng SGF trong Documents\\Goban\\Games. Để nhập một ván, hãy thả tệp của ván đó lên cửa sổ: chú thích và dấu hiện trên bàn cờ, các biến hiện trong danh sách nước đi.", "Bạn cũng có thể tải xuống các ván đang xem trên Online-Go.com và phân tích chúng khi đã kết thúc."],
+      "tabs": ["Danh sách", "Xem lại", "Kết thúc ván cờ"],
+      "descriptions": ["Tìm một ván theo người chơi hoặc theo ngày, và lọc danh sách: với KataGo, trực tuyến hoặc đã nhập. Di chuột lên một ván để xem thế cờ, người chơi, luật và số nước đi.", "Tìm các thời khắc then chốt trên đường cong của KataGo. Di chuột lên một nước để xem lại thế cờ, tỷ số và tỷ lệ thắng.", "Khi một ván với KataGo kết thúc, KataGo đọc lại ván cờ và chỉ ra ba nước mà bạn mất nhiều điểm nhất, cùng nước mà nó sẽ đi. Một cú nhấp mở phần xem lại ở nước đó."],
+      "shots": {
+        "list": { "alt": "Danh sách các ván và, khi di chuột, khung thông tin của một ván 9 × 9 với KataGo: bàn cờ, trạng thái, ngày, người chơi, cỡ bàn, luật, komi, chấp quân và 58 nước đi", "caption": "Danh sách các ván và khung thông tin của một ván, khi di chuột." },
+        "timeline": { "alt": "Phần xem lại một ván 13 × 13: đường cong của KataGo, các thời khắc then chốt màu son và khung chú giải của nước 23, nước làm mất 7 điểm, với mức dẫn trước của Trắng, tỷ lệ thắng của Đen và bàn cờ", "caption": "Phần xem lại: đường cong của KataGo và một thời khắc then chốt." },
+        "summary": { "alt": "Khung Ba nước đáng xem lại, bên cạnh bàn cờ: các nước 23, 25 và 29, số điểm đã mất, nước của KataGo và tỷ lệ thắng trước và sau", "caption": "Kết thúc ván cờ: ba nước đáng xem lại." }
+      }
+    },
+    "room": {
+      "title": "Phòng trà",
+      "text": "Các ván cờ diễn ra trong một phòng trà Nhật Bản 3D, mở ra một khu vườn và cây phong của nó.",
+      "features": [
+        ["Mùa", "Để bốn mùa nối tiếp nhau hoặc giữ lại mùa bạn thích."],
+        ["Ánh sáng", "Một ngày kéo dài 24 phút, hoặc 6 hay 12 phút nếu bạn muốn. Ban đêm, đèn trần, đèn andon và các đèn lồng được thắp sáng."],
+        ["Thời tiết", "Mưa phùn vào mùa thu và tuyết vào mùa đông."],
+        ["Máy quay", "Xoay quanh bàn cờ, ngoảnh nhìn xung quanh, chuyển sang góc nhìn từ trên bằng phím T. Trong chế độ chụp ảnh (F9), máy quay di chuyển tự do và ảnh được lưu trong Ảnh › Goban."]
+      ],
+      "more": "Nhiều chi tiết khác cũng thay đổi theo mùa và giờ trong ngày."
+    },
+    "visit": {
+      "title": "Dạo chơi",
+      "text": ["Nút Dạo chơi nâng máy quay lên: trong 60 đến 90 giây, máy quay đi qua căn phòng và khu vườn, dừng lại ở vài đồ vật, rồi trở về bàn cờ.", "Giao diện mờ dần rồi biến mất; tiêu điểm đi theo ánh nhìn. Một cú nhấp hoặc một phím đưa bạn trở lại bàn cờ."],
+      "videoLabel": "Một chuyến dạo chơi trong Goban: căn phòng cuối một buổi chiều mùa thu, cánh cửa mở ra cây phong, rồi khu vườn",
+      "caption": "Một chuyến dạo chơi, mùa thu, 16:50 · 20 giây, không có âm thanh.",
+      "pause": "Tạm dừng video",
+      "play": "Phát video"
+    },
+    "image": {
+      "title": "Hình ảnh và âm thanh",
+      "features": [
+        ["Chất lượng", "Ở lần khởi động đầu tiên, Goban đo máy tính của bạn và chọn Nhẹ, Cân bằng hoặc Đẹp nhất. Bàn cờ và quân cờ trông như nhau ở mọi thiết lập."],
+        ["Chiếu sáng", "Mặt trời, mặt trăng và các ngọn đèn đổ bóng mềm."],
+        ["Lấy nét", "Bật độ sâu trường ảnh trong suốt trò chơi, chỉ khi dạo chơi hoặc không bao giờ."],
+        ["Âm thanh", "Tiếng quân cờ và hộp quân, khu vườn qua các mùa và các giờ. Không có nhạc, để không điều gì làm tâm trí rời khỏi bàn cờ."]
+      ],
+      "figAlt": "Cửa sổ Đồ họa: các thiết lập Nhẹ, Cân bằng và Đẹp nhất, độ mượt của chúng và các hiệu ứng của thiết lập được chọn",
+      "figCaption": "Cửa sổ Đồ họa."
+    },
+    "download": {
+      "title": "Tải xuống Goban",
+      "version": "phiên bản {version}",
+      "text": "Miễn phí. Không quảng cáo, không mua hàng trong ứng dụng, không thuê bao. Goban không gửi dữ liệu nào cho nhà phát hành.",
+      "get": "Tải xuống",
+      "soon": "Sắp ra mắt",
+      "specsLabel": "Yêu cầu",
+      "specs": {
+        "system": ["Hệ điều hành", "Windows 10 (22H2) hoặc 11, 64 bit"],
+        "graphics": ["Đồ họa", "Card đồ họa tương thích DirectX 12"],
+        "disk": ["Dung lượng đĩa", "{installed} GB (tải xuống {download} GB)"],
+        "languages": ["Ngôn ngữ của trò chơi", ""],
+        "internet": ["Internet", "Không bắt buộc: chỉ cần khi chơi trực tuyến"]
+      },
+      "gameLanguages": {
+        "en": "tiếng Anh", "fr": "tiếng Pháp", "ja": "tiếng Nhật", "de": "tiếng Đức", "es": "tiếng Tây Ban Nha",
+        "it": "tiếng Ý", "pt": "tiếng Bồ Đào Nha (Brazil)", "pl": "tiếng Ba Lan", "cs": "tiếng Séc", "ru": "tiếng Nga",
+        "uk": "tiếng Ukraina", "vi": "tiếng Việt", "ko": "tiếng Hàn", "zh-Hans": "tiếng Trung giản thể", "zh-Hant": "tiếng Trung phồn thể"
+      },
+      "languagesCount": "{count} ngôn ngữ",
+      "gameLanguageSoon": "tiếng Việt trong phiên bản tới"
+    },
+    "faq": {
+      "title": "Câu hỏi thường gặp",
+      "items": [
+        { "q": "Tôi có cần tài khoản không?", "a": "Không. Tài khoản Online-Go.com miễn phí chỉ cần khi chơi trực tuyến. Bạn đăng nhập trên trang của OGS, trong trình duyệt của mình: Goban không bao giờ thấy mật khẩu của bạn." },
+        { "q": "Những dữ liệu nào được thu thập?", "a": "itamago không thu thập dữ liệu nào. Các ván với KataGo ở lại trên máy tính của bạn; khi trực tuyến, chỉ OGS nhận các nước đi và lời thách đấu của bạn. Chi tiết có trong ", "link": { "doc": "privacy", "text": "chính sách quyền riêng tư" }, "after": "." },
+        { "q": "Trò chơi có phù hợp với người mới không?", "a": "Có. Mười chương bài học dạy luật ngay trên bàn cờ, sau đó là hai ván có hướng dẫn với KataGo, bạn được chấp bốn quân. Ở lần khởi động đầu tiên, phần Làm quen giới thiệu giao diện qua chín bước." },
+        { "q": "Tôi cần card đồ họa nào?", "a": "Một card tương thích DirectX 12. Cấu hình tối thiểu chưa được đo; ở lần khởi động đầu tiên, Goban chọn thiết lập phù hợp với máy tính." },
+        { "q": "Mac, Linux, Steam Deck?", "a": "Goban chỉ chạy trên Windows. Không có phiên bản cho Mac hay Linux, và Steam Deck không được hỗ trợ." }
+      ]
+    }
+  },
+  "footer": {
+    "tagline": "Studio độc lập. Nhà phát hành của Goban, trò chơi cờ vây miễn phí cho Windows.",
+    "goban": "Goban",
+    "legal": "Pháp lý",
+    "contact": "Liên hệ",
+    "links": { "play": "Chơi", "download": "Tải xuống", "faq": "Hỏi đáp", "releaseNotes": "Ghi chú phát hành", "eula": "Thỏa thuận cấp phép", "privacy": "Quyền riêng tư", "notices": "Giấy phép của bên thứ ba", "legalInfo": "Thông tin pháp lý" },
+    "trademarks": "Online-Go.com (OGS) là dịch vụ của bên thứ ba, độc lập với itamago. Steam là nhãn hiệu của Valve Corporation; Microsoft Store là nhãn hiệu của Microsoft Corporation. Goban không do các bên này làm ra hay bảo trợ."
+  },
+  "legal": {
+    "title": "Thông tin pháp lý",
+    "description": "Thỏa thuận cấp phép, chính sách quyền riêng tư và giấy phép của bên thứ ba của Goban; thông báo pháp lý và quyền riêng tư của trang itamago.com.",
+    "gobanTitle": "Goban",
+    "docs": {
+      "eula": { "title": "Thỏa thuận cấp phép", "desc": "Điều khoản sử dụng Goban." },
+      "privacy": { "title": "Chính sách quyền riêng tư", "desc": "Dữ liệu mà Goban xử lý và bên nhận dữ liệu." },
+      "notices": { "title": "Giấy phép của bên thứ ba", "desc": "Phần mềm, phông chữ, mạng nơ-ron và nội dung có trong Goban, kèm giấy phép của chúng." },
+      "releaseNotes": { "title": "Ghi chú phát hành", "desc": "Các thay đổi trong từng phiên bản của Goban." }
+    },
+    "inEnglish": "bằng tiếng Anh",
+    "draft": "bản nháp, chưa có hiệu lực",
+    "noticeTitle": "Thông báo pháp lý",
+    "rows": { "publisher": "Nhà phát hành", "contact": "Liên hệ", "director": "Người chịu trách nhiệm xuất bản", "host": "Lưu trữ web" },
+    "hostValue": "GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, Hoa Kỳ",
+    "sitePrivacyTitle": "Quyền riêng tư trên trang này",
+    "sitePrivacy": [
+      { "text": "Trang này không dùng cookie, không dùng công cụ phân tích và không có quảng cáo." },
+      { "text": "Phông chữ và hình ảnh do itamago.com cung cấp; không có gì được tải từ trang khác." },
+      { "text": "Ngôn ngữ bạn chọn được lưu trong trình duyệt của bạn (bộ nhớ cục bộ); nó không bao giờ được gửi đi đâu." },
+      { "text": "Nhà cung cấp dịch vụ lưu trữ, GitHub, nhận địa chỉ IP của khách truy cập để cung cấp các trang, theo ", "link": { "href": "https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement", "text": "tuyên bố về quyền riêng tư" }, "after": " của họ." },
+      { "text": "Với mọi câu hỏi, hoặc để thực hiện các quyền của bạn đối với dữ liệu của mình: {contact}. Bạn cũng có thể khiếu nại với cơ quan bảo vệ dữ liệu của mình; tại Pháp, đó là CNIL." }
+    ],
+    "sitePrivacyCounted": [
+      { "text": "Trang này không dùng cookie và không có quảng cáo." },
+      { "text": "Lượt truy cập được đếm bởi GoatCounter, một dịch vụ độc lập, để biết những trang nào được đọc: trang được xem, trang web mà bạn đến từ đó, trình duyệt và hệ điều hành, quốc gia hoặc khu vực, và các lượt nhấp vào nút Microsoft Store. Địa chỉ IP của bạn được giữ trong bộ nhớ tối đa 8 giờ, để mỗi khách truy cập chỉ được đếm một lần; địa chỉ này không bao giờ được ghi lại. Số liệu thống kê được lưu trữ tại Phần Lan và Đức. Chi tiết có trong ", "link": { "href": "https://www.goatcounter.com/help/privacy", "text": "chính sách quyền riêng tư của GoatCounter" }, "after": " (bằng tiếng Anh). Trình duyệt yêu cầu không bị theo dõi (Do Not Track hoặc Global Privacy Control) không được đếm." }
+    ],
+    "trademarksTitle": "Nhãn hiệu"
+  },
+  "doc": {
+    "breadcrumb": "Thông tin pháp lý",
+    "docsLabel": "Tài liệu",
+    "siteLegal": "Thông báo pháp lý của trang này",
+    "reference": "Bản gốc tham chiếu",
+    "translationsLabel": "Ngôn ngữ của tài liệu",
+    "draft": "Bản nháp, chưa có hiệu lực: văn bản này đang chờ rà soát pháp lý. Văn bản sẽ áp dụng từ khi Goban phát hành.",
+    "translation": "Bản dịch. Nếu các bản có khác biệt, bản tiếng Anh được ưu tiên, trừ khi luật của quốc gia bạn yêu cầu bản bằng ngôn ngữ của bạn (mục 14 của thỏa thuận).",
+    "translationOriginal": "Bản dịch. Văn bản gốc là bản tiếng Anh.",
+    "permanent": "Địa chỉ cố định",
+    "plain": "Văn bản thuần",
+    "noticesTitle": "Giấy phép của bên thứ ba",
+    "licenseFile": "văn bản giấy phép"
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "text": "Địa chỉ này không ứng với trang nào của trang web.",
+    "home": "Về trang chủ"
+  }
+}

@@ -1,13 +1,14 @@
 """Copies the texts of Goban that the site publishes from the Ease repository into content/goban/.
 
-    py -3 tools/sync_goban.py [--ease <path of Ease, ..\ease by default>]
+    py -3 tools/sync_goban.py [--ease <path of Ease, ../ease by default>]
 
 Reads, never writes, in Ease:
   projects/Goban/package/EULA.txt, PRIVACY.md, RELEASE_NOTES.md, THIRD_PARTY_NOTICES.txt
   projects/Goban/package/<name>.<lang>.<ext>, their translations when they exist : EULA.fr.txt, PRIVACY.ja.md, RELEASE_NOTES.fr.md...
+  projects/Goban/assets/flags/flag-<lang>.png, the flags of the menu of the languages
   work_dir/deliverables/Goban-*/licenses/*  (the newest package : the texts package-Goban gathers)
 
-Writes content/goban/<doc>.<lang>.<ext>, and goban/licenses/* where the site serves them. The site is then built by tools/build.py.
+Writes content/goban/<doc>.<lang>.<ext>, assets/site/flags/<lang>.png, and goban/licenses/* where the site serves them. The site is then built by tools/build.py.
 A translation that Ease no longer has is removed from content/goban : the site stops publishing it.
 The review block at the top of a draft (the lines between two rows of '=') holds internal notes : it is never copied,
 and content/goban/drafts.json records which texts still had one, so that the site shows them as drafts, not in force.
@@ -22,10 +23,12 @@ import re
 import shutil
 import sys
 
+import langs
+
 ROOT         = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FOLDER_OUT   = os.path.join(ROOT, "content", "goban")
 DEFAULT_EASE = os.path.join(os.path.dirname(ROOT), "ease")
-LANGS        = ["en", "fr", "ja"]
+LANGS        = ["en"] + [lang for lang in langs.CODES if lang != "en"]
 
 # Source name in projects/Goban/package -> name in content/goban (English, the reference). A translation has the same
 # names with its language before the extension : EULA.fr.txt -> eula.fr.md.
@@ -109,6 +112,11 @@ def main():
     with open(os.path.join(FOLDER_OUT, "drafts.json"), "w", encoding="utf-8", newline="\n") as file:
         json.dump(drafts, file, indent=2, sort_keys=True)
         file.write("\n")
+
+    print("Flags")
+    for lang in LANGS:
+        copy(os.path.join(args.ease, "projects", "Goban", "assets", "flags", "flag-%s.png" % lang),
+             os.path.join(ROOT, "assets", "site", "flags", langs.slug(lang) + ".png"))
 
     packages = sorted(glob.glob(os.path.join(args.ease, "work_dir", "deliverables", "Goban-*", "licenses")), key=os.path.getmtime)
     if not packages:

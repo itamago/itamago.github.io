@@ -1,6 +1,7 @@
 {
   "name": "Français",
   "langLabel": "Langue",
+  "decimal": ",",
   "skip": "Aller au contenu",
   "home": {
     "title": "Goban — jeu de go en 3D pour Windows · itamago",
@@ -42,7 +43,7 @@
       "alt": "Un goban en bois de kaya, dessiné en 3D, sur lequel une partie se rejoue pierre après pierre"
     },
     "factsLabel": "En bref",
-    "facts": ["Sans publicité ni achat intégré", "Aucune donnée envoyée à itamago", "KataGo sur votre PC", "Français, anglais, japonais"],
+    "facts": ["Sans publicité ni achat intégré", "Aucune donnée envoyée à itamago", "KataGo sur votre PC"],
     "learn": {
       "title": "Apprendre le go",
       "text": ["Dix chapitres, du plateau au décompte : 51 étapes à lire ou à jouer et 22 problèmes. Chaque mot est défini avant d’être employé ; survolé, il rappelle sa définition. Goban garde l’étape où vous vous êtes arrêté."],
@@ -143,7 +144,7 @@
         ["Qualité", "Au premier lancement, Goban mesure votre PC et choisit un réglage parmi Léger, Équilibré et Magnifique. Le plateau et les pierres restent identiques."],
         ["Éclairage", "Le soleil, la lune et les lampes projettent des ombres douces."],
         ["Mise au point", "Activez la profondeur de champ en permanence, uniquement pendant la visite ou jamais."],
-        ["Son", "Cinq sons de pierre, l’ambiance du jardin et deux morceaux de musique. La musique est coupée par défaut."]
+        ["Son", "Les pierres et les bols, le jardin au fil des saisons et des heures. Aucune musique, pour que rien ne détourne du goban."]
       ],
       "figAlt": "La fenêtre Graphismes : les réglages Léger, Équilibré et Magnifique, leur fluidité et les effets du réglage choisi",
       "figCaption": "La fenêtre Graphismes."
@@ -162,14 +163,19 @@
         "languages": ["Langues du jeu", ""],
         "internet": ["Internet", "Facultatif : seulement pour jouer en ligne"]
       },
-      "gameLanguages": { "en": "anglais", "fr": "français", "ja": "japonais" }
+      "gameLanguages": {
+        "en": "anglais", "fr": "français", "ja": "japonais", "de": "allemand", "es": "espagnol",
+        "it": "italien", "pt": "portugais (Brésil)", "pl": "polonais", "cs": "tchèque", "ru": "russe",
+        "uk": "ukrainien", "vi": "vietnamien", "ko": "coréen", "zh-Hans": "chinois simplifié", "zh-Hant": "chinois traditionnel"
+      },
+      "languagesCount": "{count} langues"
     },
     "faq": {
       "title": "Questions fréquentes",
       "items": [
         { "q": "Faut-il un compte ?", "a": "Non. Un compte Online-Go.com, gratuit, sert seulement à jouer en ligne. La connexion se fait sur la page d’OGS, dans votre navigateur : Goban ne voit jamais votre mot de passe." },
         { "q": "Quelles données sont collectées ?", "a": "Aucune par itamago. Les parties contre KataGo restent sur votre ordinateur ; en ligne, seul OGS reçoit vos coups et vos défis. Détail dans la ", "link": { "doc": "privacy", "text": "politique de confidentialité" }, "after": "." },
-        { "q": "Le jeu convient-il aux débutants ?", "a": "Oui. Dix chapitres de leçons enseignent les règles sur le goban, puis deux parties guidées se jouent contre KataGo avec quatre pierres d’avance. Au premier lancement, une prise en main de huit étapes présente l’interface." },
+        { "q": "Le jeu convient-il aux débutants ?", "a": "Oui. Dix chapitres de leçons enseignent les règles sur le goban, puis deux parties guidées se jouent contre KataGo avec quatre pierres d’avance. Au premier lancement, une prise en main de neuf étapes présente l’interface." },
         { "q": "Quelle carte graphique faut-il ?", "a": "Une carte compatible DirectX 12. La configuration minimale n’est pas encore mesurée ; au premier lancement, Goban choisit le réglage adapté à l’ordinateur." },
         { "q": "Mac, Linux, Steam Deck ?", "a": "Goban fonctionne sous Windows uniquement. Il n’existe pas de version Mac ou Linux, et le Steam Deck n’est pas pris en charge." }
       ]
@@ -206,6 +212,10 @@
       { "text": "L’hébergeur, GitHub, reçoit l’adresse IP des visiteurs pour servir les pages, selon sa ", "link": { "href": "https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement", "text": "déclaration de confidentialité" }, "after": "." },
       { "text": "Pour toute question, ou pour exercer vos droits sur vos données : {contact}. Vous pouvez aussi saisir la CNIL." }
     ],
+    "sitePrivacyCounted": [
+      { "text": "Ce site n’utilise ni cookie, ni publicité." },
+      { "text": "Les visites sont comptées par GoatCounter, un service indépendant, pour savoir quelles pages sont lues : la page, le site d’où vous venez, le navigateur et le système, le pays ou la région, et les clics sur le bouton Microsoft Store. Votre adresse IP est gardée en mémoire 8 heures au plus, pour ne compter un visiteur qu’une fois ; elle n’est jamais enregistrée. Les statistiques sont conservées en Finlande et en Allemagne. Détails dans la ", "link": { "href": "https://www.goatcounter.com/help/privacy", "text": "politique de confidentialité de GoatCounter" }, "after": " (en anglais). Un navigateur qui demande à ne pas être suivi (Do Not Track ou Global Privacy Control) n’est pas compté." }
+    ],
     "trademarksTitle": "Marques"
   },
   "doc": {
@@ -214,7 +224,6 @@
     "siteLegal": "Mentions légales du site",
     "reference": "Version de référence",
     "translationsLabel": "Langue du document",
-    "missing": "traduction en préparation",
     "draft": "Brouillon, non en vigueur : ce texte attend sa relecture juridique. Il s’appliquera à la sortie de Goban.",
     "translation": "Traduction. En cas de différence, la version anglaise prévaut, sauf si la loi de votre pays impose la version dans votre langue (article 14 du contrat).",
     "translationOriginal": "Traduction. Le texte original est la version anglaise.",

@@ -4,6 +4,18 @@ noto-sans-jp-*.woff2
   Noto Sans JP 2.004, Regular and Medium. Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font
   Name 'Source'. From https://github.com/notofonts/noto-cjk. SIL Open Font License 1.1 : NotoSansJP-OFL.txt.
 
+noto-sans-kr-*.woff2, noto-sans-sc-*.woff2, noto-sans-tc-*.woff2
+  Noto Sans KR, SC and TC 2.004, Regular and Medium. Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved
+  Font Name 'Source'. From https://github.com/notofonts/noto-cjk. SIL Open Font License 1.1 : NotoSansCJK-OFL.txt.
+
+noto-serif-kr-*.woff2, noto-serif-sc-*.woff2, noto-serif-tc-*.woff2
+  Noto Serif KR, SC and TC 2.003, SemiBold. Copyright 2017-2024 Adobe (http://www.adobe.com/), with Reserved Font
+  Name 'Source'. From https://github.com/notofonts/noto-cjk. SIL Open Font License 1.1 : NotoSerifCJK-OFL.txt.
+
+noto-sans-400-*.woff2, noto-sans-500-*.woff2, noto-serif-600-*.woff2
+  Noto Sans, Regular and Medium, and Noto Serif, SemiBold. Copyright 2022 The Noto Project Authors
+  (https://github.com/notofonts/latin-greek-cyrillic). SIL Open Font License 1.1 : NotoSans-OFL.txt.
+
 shippori-mincho-*.woff2
   Shippori Mincho 3.110, SemiBold. Copyright 2021 The Shippori Mincho Project Authors
   (https://github.com/fontdasu/ShipporiMincho). SIL Open Font License 1.1 : ShipporiMincho-OFL.txt.
