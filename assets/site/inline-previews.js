@@ -1,8 +1,9 @@
-/* itamago · Goban — the previews of the Analysis section (build.py, analysis) : three views of one frame.
+/* itamago · Goban — the previews of the Analysis section (build.py, analysis) : two views of one frame, in the place chosen.
      review  the moves of a recorded game one after the other ; the next one, a stone ringed in vermilion, played by a click
      advice  KataGo's advice on the last of them, its candidate moves or its areas of influence, compared with the board alone
-     room    the tea room in the afternoon and at night, compared
-   The scenes are captured in Goban by tools/capture_scenes.py ; build.py names their files on the figure. Without JavaScript the frame shows the advice and its caption. */
+   The scenes are captured in Goban by tools/capture_places.py, the camera the same in the three places ; build.py names their
+   files on the figure. The place follows the one chosen elsewhere on the page (places.js). Without JavaScript the frame shows
+   the advice and its caption. */
 (function () {
   "use strict";
 
@@ -10,13 +11,13 @@
   if (!figure) return;
 
   var RATIO  = 2000 / 1130;          // Of the scenes of the board
-  var STONE  = 0.035;                // The diameter of a stone, of the width of a scene
+  var STONE  = 0.033;                // The diameter of a stone, of the width of a scene
   // The moves shown, and where each lies on its scene (fractions of it) : measured on the captures, again when they change
   var MOVES  = [
-    { n: 13, colour: "black", at: "B4" },
-    { n: 14, colour: "white", at: "D3", x: 0.380,  y: 0.724 },
-    { n: 15, colour: "black", at: "D5", x: 0.386,  y: 0.599 },
-    { n: 16, colour: "white", at: "F4", x: 0.461,  y: 0.660 }
+    { n: 13, colour: "black", at: "G10" },
+    { n: 14, colour: "white", at: "K4", x: 0.612, y: 0.651 },
+    { n: 15, colour: "black", at: "L3", x: 0.654, y: 0.712 },
+    { n: 16, colour: "white", at: "K6", x: 0.606, y: 0.540 }
   ];
 
   var hint = document.querySelector(".demo-hint");
@@ -37,7 +38,7 @@
   var next     = figure.querySelector("[data-preview-next]");
   var variant  = figure.querySelector("[data-preview-variant]");
 
-  var view = "review", move = 0, influence = false, split = { advice: null, room: 50 }, token = 0;
+  var view = "review", place = "tea", move = 0, influence = false, split = { advice: null }, token = 0;
   var loaded = {};
 
   function fill(text, values) {
@@ -45,7 +46,7 @@
   }
   // The files of a scene : named by the page (build.py), so that tools/publish.py takes them
   function sources(name) {
-    return figure.getAttribute("data-scene-" + name + "-srcset");
+    return figure.getAttribute("data-scene-" + name + "-srcset");         // <place>-<scene>
   }
   // A scene decoded before it shows : the caption and the image change together
   function load(name) {
@@ -72,16 +73,14 @@
         following: following
       };
     }
-    if (view === "advice") {
-      var shown = influence ? copy.influence : copy.moves;
-      return { scenes: [influence ? "influence" : "advice", "board"], title: shown, detail: influence ? copy.influenceDetail : copy.movesDetail,
-               left: copy.board, right: shown };
-    }
-    return { scenes: ["night", "day"], title: copy.roomTitle, detail: copy.roomDetail, left: copy.day, right: copy.night };
+    var shown = influence ? copy.influence : copy.moves;
+    return { scenes: [influence ? "influence" : "advice", "board"], title: shown, detail: influence ? copy.influenceDetail : copy.movesDetail,
+             left: copy.board, right: shown };
   }
 
   function render(immediate) {
     var state = describe(), mine = ++token;
+    state.scenes = state.scenes.map(function (name) { return place + "-" + name; });
     var ready = immediate ? Promise.resolve() : Promise.all(state.scenes.map(load));
     ready.then(function () {
       if (mine !== token) return;            // A later choice already
@@ -120,7 +119,7 @@
       }
       if (!immediate) {
         load(state.scenes[0]);
-        if (view === "review" && MOVES[move + 1]) load("m" + MOVES[move + 1].n);   // One move ahead
+        if (view === "review" && MOVES[move + 1]) load(place + "-m" + MOVES[move + 1].n);   // One move ahead
       }
     });
   }
@@ -222,6 +221,25 @@
     });
   });
 
+  // The place : its buttons here, or the choice made elsewhere on the page
+  var picker  = figure.querySelector(".place-picker");
+  var choices = Array.prototype.slice.call(picker.querySelectorAll("button[data-place]"));
+  function settle(name) {
+    if (name === place) return;
+    place = name;
+    choices.forEach(function (button) { button.setAttribute("aria-pressed", String(button.getAttribute("data-place") === name)); });
+    render();
+  }
+  choices.forEach(function (button) {
+    button.addEventListener("click", function () {
+      var name = button.getAttribute("data-place");
+      settle(name);
+      document.dispatchEvent(new CustomEvent("goban:place", { detail: { place: name, from: "analysis" } }));
+    });
+  });
+  document.addEventListener("goban:place", function (event) { if (event.detail.from !== "analysis") settle(event.detail.place); });
+
+  picker.hidden = false;
   figure.querySelector(".preview-tabs").hidden = false;
   document.querySelector(".demo-link").hidden = false;
   hint.hidden = controls.hidden = false;

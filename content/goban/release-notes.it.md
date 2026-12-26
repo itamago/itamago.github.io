@@ -1,5 +1,19 @@
 # Note di rilascio
 
+## 1.1.0 - 26 dicembre 2026
+
+Due nuovi luoghi in cui giocare, e Goban in 15 lingue.
+
+- **Un’aula**, disegnata come in un manga: il club di go di una scuola giapponese, dopo le lezioni. Le tende si muovono al vento e il cortile vive con le ore e le stagioni, con i suoi alunni, il suo ciliegio, la sua pioggia e la sua neve. Gli alberi si piegano al vento, e le impronte restano nella neve finché non le ricopre. Gli alunni fanno scorrere la porta, si siedono e parlano di una partita, la gente passa nella strada dietro la recinzione e la sera le aule si spengono una dopo l’altra.
+- **Un bar notturno**, in cima a una città sotto la pioggia: le insegne al neon, i vicini nelle loro case, il treno e i veicoli che passano, un gatto che dorme, un cabinato arcade con cui si può giocare.
+- **Il luogo si sceglie nella barra in alto**, in qualsiasi momento, anche durante una partita.
+- **12 lingue in più**: tedesco, spagnolo, italiano, portoghese, polacco, ceco, russo, ucraino, vietnamita, coreano, cinese semplificato e cinese tradizionale.
+- **Le coordinate del goban** su piccole tessere d’avorio, mostrate da un pulsante o dal tasto C.
+- **Il grado di un giocatore** su una targhetta di legno, la stessa ovunque.
+- **Un avvio più rapido**: la sala da tè si carica in circa metà del tempo.
+- **La modalità foto** ruota più dolcemente sotto il mouse, e ciò che nasconde non risponde più al mouse.
+- **La sfocatura del primo piano** non mostra più una linea nel punto in cui comincia.
+
 ## 1.0.0 - 21 dicembre 2026
 
 La prima versione di Goban: un gioco del go in una sala da tè giapponese, con KataGo.

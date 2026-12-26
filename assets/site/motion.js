@@ -8,8 +8,8 @@
   document.documentElement.classList.add("motion");
 
   var GROUPS = [
-    ["main section h2, .room-intro > p, .split-text > p, .card, .plain-list li, .faq details, .download-card, .facts-list li, .room-more, .reel-bar, .note-box", "will-reveal"],
-    ["main .shot, .visit-video, .reel-frame", "will-reveal-image"],
+    ["main section h2, .places-head p, .split-text > p, .card, .plain-list li, .faq details, .download-card, .facts-list li, .place-text > p, .features > div, .film-caption, .note-box", "will-reveal"],
+    ["main .shot, .day-frame, .film-stage", "will-reveal-image"],
     ["main .seal-medium", "will-stamp"]
   ];
   var observer = new IntersectionObserver(function (entries) {
@@ -23,7 +23,7 @@
   var bottom = window.innerHeight;
   GROUPS.forEach(function (group) {
     Array.prototype.forEach.call(document.querySelectorAll(group[0]), function (node) {
-      if (node.closest(".hero, .gallery-panel") || node.getBoundingClientRect().top < bottom) return;
+      if (node.closest(".scene-hero, .gallery-panel, [hidden]") || node.getBoundingClientRect().top < bottom) return;
       node.classList.add(group[1]);
       // Its rank among its siblings : the cards of a row, the points of a list come one after another
       var order = Array.prototype.indexOf.call(node.parentNode.children, node);

@@ -1,5 +1,19 @@
 # Poznámky k vydání
 
+## 1.1.0 - 26. prosince 2026
+
+Dvě nová místa ke hře a Goban v 15 jazycích.
+
+- **Školní třída**, nakreslená jako v manze: klub go japonské školy po vyučování. Závěsy se pohybují ve větru a dvůr žije s hodinami a ročními obdobími, se svými žáky, třešní, deštěm a sněhem. Stromy se ohýbají ve větru a stopy zůstávají ve sněhu, dokud je nezasype. Žáci odsunou dveře, posadí se a povídají si o partii, za plotem chodí po ulici lidé a večer se v učebnách jedno po druhém zhasíná.
+- **Noční bar** vysoko nad deštivým městem: neony, sousedé ve svých bytech, projíždějící vlak a vozidla, spící kočka, herní automat, na kterém si můžete zahrát.
+- **Místo se vybírá v horní liště**, kdykoli, i během partie.
+- **Dalších 12 jazyků**: němčina, španělština, italština, portugalština, polština, čeština, ruština, ukrajinština, vietnamština, korejština, zjednodušená a tradiční čínština.
+- **Souřadnice desky** na malých destičkách ze slonoviny, zobrazené tlačítkem nebo klávesou C.
+- **Úroveň hráče** na dřevěné cedulce, všude stejné.
+- **Rychlejší spuštění**: čajovna se načte přibližně za polovinu času.
+- **Fotorežim** se pod myší otáčí jemněji a to, co skryje, už na myš nereaguje.
+- **Rozostření popředí** už neukazuje čáru tam, kde začíná.
+
 ## 1.0.0 - 21. prosince 2026
 
 První verze Gobanu: hra go v japonské čajovně, s KataGo.

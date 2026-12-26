@@ -5,43 +5,38 @@
   "skip": "Ir al contenido",
   "home": {
     "title": "Goban — juego de go en 3D para Windows · itamago",
-    "description": "Goban es un juego de go gratuito en 3D para Windows: lecciones para aprender, partidas contra KataGo, para dos en el mismo equipo o en línea en Online-Go.com. La sala de té sigue las estaciones y la hora.",
+    "description": "Goban es un juego de go gratuito en 3D para Windows: lecciones para aprender, partidas contra KataGo, para dos en el mismo equipo o en línea en Online-Go.com. Tres lugares a elegir: una sala de té, un aula, un bar nocturno.",
     "brandLabel": "itamago, inicio",
     "navLabel": "Navegación principal",
-    "nav": { "learn": "Aprender", "play": "Jugar", "analysis": "Análisis", "room": "La sala", "faq": "Preguntas", "download": "Descargar" },
+    "nav": { "learn": "Aprender", "play": "Jugar", "analysis": "Análisis", "places": "Los lugares", "faq": "Preguntas", "download": "Descargar" },
     "sub": "Juego de go en 3D para Windows",
-    "lead": "Lecciones para aprender go, partidas contra KataGo, entre dos jugadores en el mismo PC o en línea en Online-Go.com.",
+    "lead": "Lecciones para aprender go, partidas contra KataGo, entre dos jugadores en el mismo PC o en línea en Online-Go.com. Tres lugares a elegir: una sala de té, un aula, un bar nocturno.",
     "ctaDownload": "Descargar",
-    "ctaVisit": "Visitar la sala de té",
+    "ctaPlaces": "Ver los tres lugares",
     "meta": "Gratis · Windows 10 y 11 · Sin publicidad",
     "reel": {
-      "scenes": "Escenas",
-      "seasons": {"spring": "Primavera", "summer": "Verano", "autumn": "Otoño", "winter": "Invierno", "night": "Noche"},
-      "label": "Imágenes de Goban",
+      "seasons": { "spring": "Primavera", "summer": "Verano", "autumn": "Otoño", "winter": "Invierno" },
       "prev": "Imagen anterior",
-      "next": "Imagen siguiente",
-      "pause": "Pausar la presentación",
-      "play": "Reanudar la presentación"
+      "next": "Imagen siguiente"
     },
     "shots": {
-      "spring-room": { "caption": "La sala, con vistas al jardín · primavera, 13:30", "alt": "La sala de té, con los shoji abiertos al jardín y a su arce, una tarde de primavera" },
-      "summer-garden": { "caption": "El jardín, visto desde la sala · verano, 13:00", "alt": "El arce del jardín bajo un cielo de verano, entre el alero y un shoji" },
-      "autumn-light": { "caption": "La sala al final de la tarde · otoño, 16:50", "alt": "La luz baja del otoño sobre los tatamis, la consola baja y el jarrón" },
-      "spring-basin": { "caption": "La pila de piedra y su caño de bambú · primavera, 15:00", "alt": "La pila de piedra y su caño de bambú sobre la grava, bajo las hojas del arce" },
+      "tea-goban": { "caption": "Una partida en 19 × 19 · otoño, 13:00", "alt": "Una partida en 19 × 19 · Sala de té" },
       "autumn-maple": { "caption": "El arce del jardín · otoño, 13:00", "alt": "El arce del jardín con hojas rojas y anaranjadas, delante de la valla de madera" },
-      "night-house": { "caption": "La sala vista desde el jardín · verano, 22:00", "alt": "La sala iluminada de noche, vista desde el jardín entre dos faroles de papel" },
       "winter-garden": { "caption": "La sala abierta al jardín · invierno, 10:30", "alt": "Los shoji abiertos al jardín nevado y al arce sin hojas" },
+      "summer-garden": { "caption": "El jardín, visto desde la sala · verano, 13:00", "alt": "El arce del jardín bajo un cielo de verano, entre el alero y un shoji" },
+      "night-house": { "caption": "La sala vista desde el jardín · verano, 22:00", "alt": "La sala iluminada de noche, vista desde el jardín entre dos faroles de papel" },
       "drizzle-basin": { "caption": "La pila de piedra bajo la llovizna · otoño, 15:00", "alt": "La pila de piedra mojada por la llovizna de otoño, mientras caen hojas de arce" },
-      "night-room": { "caption": "La sala de noche · verano, 22:00", "alt": "El tablero y los cojines sobre los tatamis, de noche, a la luz de las lámparas" },
-      "autumn-room": { "caption": "La sala, la alcoba y la ventana redonda · otoño, 16:50", "alt": "La sala vista desde el umbral: la ventana redonda, la alcoba, el tablero y los cojines" },
-      "spring-tea": { "caption": "El cuenco de té junto al tablero · primavera, 15:00", "alt": "Un cuenco de té verde sobre el tatami, junto al tablero y a un cojín" },
-      "advice-wide": { "caption": "El análisis de KataGo: jugadas candidatas y zonas de influencia", "alt": "La pestaña Consejos: las jugadas candidatas de KataGo y los puntos que pierden, con las zonas de influencia en el tablero" }
+      "class-goban": { "caption": "Una partida de go en un tablero de 19×19 en el aula de un club de go, con dos cuencos en forma de gato al lado.", "alt": "Una partida de go en un tablero de 19×19 en el aula de un club de go, con dos cuencos en forma de gato al lado." },
+      "bar-goban": { "caption": "Una partida de go en un bar nocturno, con las ventanas iluminadas de una ciudad bajo la lluvia tras el balcón y un gato sobre su máquina tibia.", "alt": "Una partida de go en un bar nocturno, con las ventanas iluminadas de una ciudad bajo la lluvia tras el balcón y un gato sobre su máquina tibia." },
+      "class-yard": { "caption": "El patio de la escuela un mediodía de primavera, bajo el cerezo.", "alt": "El patio de la escuela un mediodía de primavera, bajo el cerezo." },
+      "bar-fish": { "caption": "La calle bajo la lluvia vista desde el bar; un gran pez dorado de luz nada entre las torres.", "alt": "La calle bajo la lluvia vista desde el bar; un gran pez dorado de luz nada entre las torres." },
+      "bar-patrol": { "caption": "Una nave patrulla pasa ante la ventana del bar, de noche y bajo la lluvia.", "alt": "Una nave patrulla pasa ante la ventana del bar, de noche y bajo la lluvia." },
+      "class-snow": { "caption": "La escuela al anochecer, en invierno, con huellas en la nieve bajo las farolas.", "alt": "La escuela al anochecer, en invierno, con huellas en la nieve bajo las farolas." },
+      "bar-room": { "caption": "El bar nocturno, con su letrero de neón, su cocinero robot, su gato dormido y la ciudad bajo la lluvia.", "alt": "El bar nocturno, con su letrero de neón, su cocinero robot, su gato dormido y la ciudad bajo la lluvia." },
+      "class-club": { "caption": "El aula una mañana de primavera; unos alumnos comentan una partida dibujada en la pizarra.", "alt": "El aula una mañana de primavera; unos alumnos comentan una partida dibujada en la pizarra." },
+      "bar-city": { "caption": "La ciudad a los pies del bar, con sus neones bajo la lluvia.", "alt": "La ciudad a los pies del bar, con sus neones bajo la lluvia." }
     },
-    "zoom": {"open": "Ampliar", "actual": "Tamaño real", "fit": "Ajustar", "close": "Cerrar"},
-    "board3d": {
-      "label": "Goban en 3D",
-      "alt": "Un goban de madera de kaya dibujado en 3D, en el que se reproduce una partida piedra a piedra"
-    },
+    "zoom": { "open": "Ampliar", "actual": "Tamaño real", "fit": "Ajustar", "close": "Cerrar" },
     "factsLabel": "En resumen",
     "facts": ["Sin publicidad ni compras integradas", "Ningún dato enviado a itamago", "KataGo funciona en su PC"],
     "learn": {
@@ -52,7 +47,7 @@
       "shots": {
         "lesson": { "alt": "El capítulo Libertades: la ficha del paso con la definición de una libertad, y el tablero visto desde arriba, con las cuatro libertades de una piedra numeradas", "caption": "Capítulo 2, Libertades: un paso para leer." },
         "rules": { "alt": "La ventana Reglas del go, pestaña El juego: los turnos, las libertades y la captura, con sus diagramas y el enlace a las lecciones 1 a 4", "caption": "La ventana Reglas del go." },
-        "teaching": { "alt": "Una partida de enseñanza en 9 × 9: la ficha «Esta jugada pierde 5 puntos, KataGo jugó E5» y la secuencia de KataGo numerada en el tablero", "caption": "Partida de enseñanza: la jugada realizada, la de KataGo y su secuencia." }
+        "teaching": { "alt": "Una partida de enseñanza en 9 × 9: la ficha «Esta jugada pierde 4 puntos, KataGo jugó F4» y la secuencia de KataGo numerada en el tablero", "caption": "Partida de enseñanza: la jugada realizada, la de KataGo y su secuencia." }
       }
     },
     "play": {
@@ -69,7 +64,8 @@
         ["Reglas", "Japonesas, chinas, coreanas, AGA, neozelandesas o Tromp-Taylor."],
         ["Equilibrio", "Ajuste el komi o dé un hándicap de 2 a 9 piedras."],
         ["Recuento", "KataGo marca las cadenas muertas; un clic en una cadena la marca como muerta o viva."],
-        ["Teclado", "Las flechas mueven un cursor por el tablero, Intro coloca la piedra, P pasa."]
+        ["Teclado", "Las flechas mueven un cursor por el tablero, Intro coloca la piedra, P pasa."],
+        ["Coordenadas", "Pequeñas fichas alrededor del tablero, que se muestran con un botón o con la tecla C."]
       ],
       "figAlt": "La ventana de una partida libre contra KataGo: el tamaño del tablero, el nivel, la opción Enseñanza, el color, las reglas, el komi y el hándicap",
       "figCaption": "Una partida libre contra KataGo."
@@ -77,7 +73,7 @@
     "analysis": {
       "title": "Análisis",
       "link": "Explorar una partida",
-      "hints": ["Seleccione la piedra rodeada de rojo para ver una a una las tres jugadas siguientes.", "Deslice el control para comparar el tablero con los consejos de KataGo.", "Deslice el control para ver la sala de té de día y de noche."],
+      "hints": ["Seleccione la piedra rodeada de rojo para ver una a una las tres jugadas siguientes.", "Deslice el control para comparar el tablero con los consejos de KataGo."],
       "text": ["Siga la curva de KataGo jugada a jugada, como probabilidad de victoria o en puntos. Encuentre los momentos clave y siga jugando contra KataGo desde cualquier posición.", "KataGo estima la puntuación, las zonas de influencia y los puntos que pierde cada jugada candidata. Pase el puntero sobre una jugada para ver la secuencia. El análisis se guarda con la partida."],
       "fairPlay": "En Online-Go.com, los consejos están desactivados mientras usted juega u observa una partida en directo. Podrá analizarla cuando termine.",
       "preview": {
@@ -85,14 +81,13 @@
         "endHint": "Compare ahora las jugadas que KataGo propone para Negro.",
         "reviewTab": "Revisión de la partida",
         "adviceTab": "Consejos",
-        "roomTab": "Sala de té",
         "previous": "Jugada anterior",
         "next": "Jugada siguiente",
         "toAdvice": "Ver los consejos de KataGo",
         "move": "Jugada {n} · {colour} {at}",
         "black": "Negro",
         "white": "Blanco",
-        "game": "Partida guardada contra KataGo (10 kyu), 13 × 13",
+        "game": "Partida de ejemplo, 13 × 13",
         "stone": "Jugada siguiente: {colour} {at}",
         "board": "Tablero",
         "moves": "Jugadas candidatas",
@@ -101,10 +96,6 @@
         "influenceDetail": "Jugada 16 · territorio e influencia estimados por KataGo",
         "showInfluence": "Mostrar las zonas de influencia",
         "showMoves": "Mostrar las jugadas candidatas",
-        "day": "Tarde",
-        "night": "Noche",
-        "roomTitle": "Tarde y noche",
-        "roomDetail": "La sala de té en verano",
         "compare": "Comparar"
       }
     },
@@ -114,29 +105,73 @@
       "tabs": ["Lista", "Revisión", "Final de la partida"],
       "descriptions": ["Encuentre una partida por jugador o por fecha y filtre la lista: contra KataGo, en línea o importadas. Pase el puntero sobre una partida para ver su posición, sus jugadores, sus reglas y su número de jugadas.", "Encuentre los momentos clave en la curva de KataGo. Pase el puntero sobre una jugada para volver a ver la posición, la puntuación y la probabilidad de victoria.", "Al final de una partida contra KataGo, KataGo la relee y muestra las tres jugadas con las que usted perdió más, junto con la que KataGo habría jugado. Un clic abre la revisión en esa jugada."],
       "shots": {
-        "list": { "alt": "La lista de partidas y, al pasar el puntero, la ficha de una partida de 9 × 9 contra KataGo: el tablero, el estado, la fecha, los jugadores, el tamaño, las reglas, el komi, el hándicap y las 58 jugadas", "caption": "La lista de partidas y la ficha de una partida, al pasar el puntero." },
-        "timeline": { "alt": "La revisión de una partida de 13 × 13: la curva de KataGo, los momentos clave en bermellón y la información de la jugada 23, que pierde 7 puntos, con la ventaja de Blanco, la probabilidad de victoria de Negro y el tablero", "caption": "La revisión: la curva de KataGo y un momento clave." },
-        "summary": { "alt": "La ficha Tres jugadas para revisar, junto al tablero: las jugadas 23, 25 y 29, los puntos perdidos, la jugada de KataGo y la probabilidad de victoria antes y después", "caption": "Final de la partida: tres jugadas para revisar." }
+        "list": { "alt": "La lista de partidas y, al pasar el puntero, la ficha de una partida de 9 × 9 contra KataGo: el tablero, el estado, la fecha, los jugadores, el tamaño, las reglas, el komi, el hándicap y las 34 jugadas", "caption": "La lista de partidas y la ficha de una partida, al pasar el puntero." },
+        "timeline": { "alt": "La revisión de una partida de 13 × 13: la curva de KataGo, los momentos clave en bermellón y la información de la jugada 39, que pierde 10,5 puntos, con la ventaja de Blanco, la probabilidad de victoria de Negro y el tablero", "caption": "La revisión: la curva de KataGo y un momento clave." },
+        "summary": { "alt": "La ficha Tres jugadas para revisar, junto al tablero: las jugadas 31, 39 y 47, los puntos perdidos, la jugada de KataGo y la probabilidad de victoria antes y después", "caption": "Final de la partida: tres jugadas para revisar." }
       }
     },
-    "room": {
-      "title": "La sala",
-      "text": "Las partidas se juegan en una sala de té japonesa en 3D, abierta a un jardín y a su arce.",
-      "features": [
-        ["Estaciones", "Deje pasar las cuatro estaciones o quédese con su preferida."],
-        ["Luz", "Un día dura 24 minutos, o 6 o 12 si lo prefiere. De noche se encienden la lámpara del techo, el andon y los faroles."],
-        ["Tiempo", "Llovizna en otoño y nieve en invierno."],
-        ["Cámara", "Gire alrededor del tablero, vuelva la cabeza, cambie a la vista cenital con T. En el modo foto (F9), la cámara se mueve libremente y la foto se guarda en Imágenes › Goban."]
-      ],
-      "more": "Otros detalles cambian con la estación y la hora."
+    "places": {
+      "choose": "¿Dónde jugar?",
+      "names": { "tea": "Sala de té", "class": "Aula", "bar": "Bar nocturno" },
+      "scene": {
+        "alts": { "tea": "Una partida en 19 × 19 · Sala de té", "class": "Una partida de go en un tablero de 19×19 en el aula de un club de go, con dos cuencos en forma de gato al lado.", "bar": "Una partida de go en un bar nocturno, con las ventanas iluminadas de una ciudad bajo la lluvia tras el balcón y un gato sobre su máquina tibia." },
+        "pause": "Pausar la animación",
+        "play": "Reanudar la animación"
+      },
+      "title": "Tres lugares",
+      "text": "El lugar se elige en la barra superior, en cualquier momento, incluso durante una partida. El tablero, las piedras y los cuencos cambian con él.",
+      "day": { "label": "Un día en cada lugar", "hour": "Hora", "seasons": "Estación", "pause": "Parar el reloj", "play": "Dejar pasar las horas" },
+      "items": {
+        "tea": {
+          "text": "Una sala de té japonesa, abierta a un jardín y su arce.",
+          "features": [
+            ["Estaciones", "Las cuatro estaciones se suceden, o usted se queda con la que prefiera."],
+            ["Luz", "Un día dura 24 minutos, o 6 o 12 si lo prefiere. Al anochecer se encienden las lámparas y los faroles."],
+            ["Tiempo", "Llovizna en otoño, escarcha y nieve en invierno."],
+            ["Tablero", "De madera de kaya, con cuatro patas, sobre el tatami."]
+          ]
+        },
+        "class": {
+          "text": "El club de go de una escuela japonesa después de clase, dibujado como en un manga.",
+          "features": [
+            ["Estaciones", "Un cerezo en flor en primavera; en invierno, la nieve guarda las huellas."],
+            ["Luz", "Al anochecer se encienden las farolas del patio y las aulas se apagan una a una."],
+            ["Tiempo", "Lluvia fina, nieve, viento en las cortinas y en los árboles."],
+            ["Tablero", "Dibujado a tinta, como el aula. Los cuencos cambian de un inicio a otro."]
+          ]
+        },
+        "bar": {
+          "text": "Un bar nocturno en lo alto de una ciudad, bajo la lluvia.",
+          "features": [
+            ["Horas", "La luz del exterior cambia con la hora. El bar no tiene estaciones."],
+            ["Ciudad", "Neones, un tren y vehículos que pasan delante del balcón."],
+            ["Máquina recreativa", "Al fondo de la sala, una máquina recreativa a la que se puede jugar."],
+            ["Tablero", "Un tablero de madera gastada y piedras envejecidas."]
+          ]
+        }
+      }
     },
     "visit": {
       "title": "La visita",
-      "text": ["El botón Visita levanta la cámara: durante 60 a 90 segundos recorre la sala y el jardín, se detiene en algunos objetos y vuelve al tablero.", "La interfaz se desvanece; el enfoque sigue la mirada. Un clic o una tecla lo devuelve al tablero."],
-      "videoLabel": "Una visita en Goban: la sala al final de una tarde de otoño, la puerta abierta hacia el arce, y después el jardín",
-      "caption": "Una visita, otoño, 16:50 · 20 segundos, sin sonido.",
       "pause": "Pausar el video",
-      "play": "Reproducir el video"
+      "play": "Reproducir el video",
+      "items": {
+        "tea": {
+          "text": ["El botón Visita levanta la cámara: durante 60 a 90 segundos recorre la sala y el jardín, se detiene en algunos objetos y vuelve al tablero.", "La interfaz se desvanece; el enfoque sigue la mirada. Un clic o una tecla lo devuelve al tablero."],
+          "label": "Una visita en Goban: la sala al final de una tarde de otoño, la puerta abierta hacia el arce, y después el jardín",
+          "caption": "Una visita, otoño, 16:50 · 20 segundos, sin sonido."
+        },
+        "class": {
+          "text": ["En el aula, la visita sale por la ventana y rodea la escuela y su terreno.", "La interfaz se desvanece; el enfoque sigue la mirada. Un clic o una tecla lo devuelve al tablero."],
+          "label": "Una visita en Goban: el aula una mañana de primavera y después el patio de la escuela",
+          "caption": "Una visita, primavera, 10:00 · 20 segundos, sin sonido."
+        },
+        "bar": {
+          "text": ["El bar nocturno no tiene visita. En el modo foto (F9), la cámara se mueve allí libremente."],
+          "label": "El bar nocturno filmado en modo foto: el tablero y después la ciudad bajo la lluvia",
+          "caption": "Modo foto, 22:30 · 20 segundos, sin sonido."
+        }
+      }
     },
     "image": {
       "title": "Imagen y sonido",
@@ -144,7 +179,7 @@
         ["Calidad", "En el primer inicio, Goban mide su PC y elige Ligero, Equilibrado o Hermoso. El tablero y las piedras se ven igual con cualquier ajuste."],
         ["Iluminación", "El sol, la luna y las lámparas proyectan sombras suaves."],
         ["Enfoque", "Active la profundidad de campo en todo el juego, solo durante la visita o nunca."],
-        ["Sonido", "Las piedras y los cuencos, el jardín según las estaciones y las horas. Sin música, para que nada distraiga del tablero."]
+        ["Sonido", "Las piedras y los cuencos, y luego el jardín, la escuela o la ciudad bajo la lluvia, según el lugar y la hora. Sin música, para que nada distraiga del tablero."]
       ],
       "figAlt": "La ventana Gráficos: los ajustes Ligero, Equilibrado y Hermoso, su fluidez y los efectos del ajuste elegido",
       "figCaption": "La ventana Gráficos."
@@ -163,11 +198,7 @@
         "languages": ["Idiomas del juego", ""],
         "internet": ["Internet", "Opcional: solo para jugar en línea"]
       },
-      "gameLanguages": {
-        "en": "inglés", "fr": "francés", "ja": "japonés", "de": "alemán", "es": "español",
-        "it": "italiano", "pt": "portugués (Brasil)", "pl": "polaco", "cs": "checo", "ru": "ruso",
-        "uk": "ucraniano", "vi": "vietnamita", "ko": "coreano", "zh-Hans": "chino simplificado", "zh-Hant": "chino tradicional"
-      },
+      "gameLanguages": { "en": "inglés", "fr": "francés", "ja": "japonés", "de": "alemán", "es": "español", "it": "italiano", "pt": "portugués (Brasil)", "pl": "polaco", "cs": "checo", "ru": "ruso", "uk": "ucraniano", "vi": "vietnamita", "ko": "coreano", "zh-Hans": "chino simplificado", "zh-Hant": "chino tradicional" },
       "languagesCount": "{count} idiomas",
       "gameLanguageSoon": "español en la próxima versión"
     },
@@ -175,7 +206,12 @@
       "title": "Preguntas frecuentes",
       "items": [
         { "q": "¿Necesito una cuenta?", "a": "No. Solo hace falta una cuenta gratuita de Online-Go.com para jugar en línea. La sesión se inicia en la página de OGS, en su navegador: Goban nunca ve su contraseña." },
-        { "q": "¿Qué datos se recopilan?", "a": "Ninguno por parte de itamago. Las partidas contra KataGo se quedan en su equipo; en línea, solo OGS recibe sus jugadas y sus desafíos. Más detalles en la ", "link": { "doc": "privacy", "text": "política de privacidad" }, "after": "." },
+        {
+          "q": "¿Qué datos se recopilan?",
+          "a": "Ninguno por parte de itamago. Las partidas contra KataGo se quedan en su equipo; en línea, solo OGS recibe sus jugadas y sus desafíos. Más detalles en la ",
+          "link": { "doc": "privacy", "text": "política de privacidad" },
+          "after": "."
+        },
         { "q": "¿El juego es adecuado para principiantes?", "a": "Sí. Diez capítulos de lecciones enseñan las reglas en el tablero y después se juegan dos partidas guiadas contra KataGo, con cuatro piedras de ventaja. En el primer inicio, Primeros pasos presenta la interfaz en nueve pasos." },
         { "q": "¿Qué tarjeta gráfica necesito?", "a": "Una tarjeta compatible con DirectX 12. Los requisitos mínimos aún no se han medido; en el primer inicio, Goban elige el ajuste adecuado para el equipo." },
         { "q": "¿Mac, Linux, Steam Deck?", "a": "Goban solo funciona en Windows. No hay versión para Mac ni para Linux, y Steam Deck no es compatible." }
@@ -210,12 +246,20 @@
       { "text": "Este sitio no utiliza cookies, ni medición de audiencia, ni publicidad." },
       { "text": "Las fuentes y las imágenes se sirven desde itamago.com; no se carga nada desde otro sitio." },
       { "text": "El idioma elegido se guarda en su navegador (almacenamiento local); nunca se envía a ninguna parte." },
-      { "text": "El proveedor de alojamiento, GitHub, recibe la dirección IP de los visitantes para servir las páginas, conforme a su ", "link": { "href": "https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement", "text": "declaración de privacidad" }, "after": "." },
+      {
+        "text": "El proveedor de alojamiento, GitHub, recibe la dirección IP de los visitantes para servir las páginas, conforme a su ",
+        "link": { "href": "https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement", "text": "declaración de privacidad" },
+        "after": "."
+      },
       { "text": "Para cualquier pregunta, o para ejercer sus derechos sobre sus datos: {contact}. También puede presentar una reclamación ante su autoridad de protección de datos; en Francia, la CNIL." }
     ],
     "sitePrivacyCounted": [
       { "text": "Este sitio no utiliza cookies ni publicidad." },
-      { "text": "GoatCounter, un servicio independiente, cuenta las visitas para saber qué páginas se leen: la página, el sitio del que usted viene, el navegador y el sistema, el país o la región y los clics en el botón de Microsoft Store. Su dirección IP se mantiene en memoria durante 8 horas como máximo, para contar a cada visitante una sola vez; nunca se registra. Las estadísticas se almacenan en Finlandia y Alemania. Más detalles en la ", "link": { "href": "https://www.goatcounter.com/help/privacy", "text": "política de privacidad de GoatCounter" }, "after": " (en inglés). Un navegador que pide no ser rastreado (Do Not Track o Global Privacy Control) no se cuenta." }
+      {
+        "text": "GoatCounter, un servicio independiente, cuenta las visitas para saber qué páginas se leen: la página, el sitio del que usted viene, el navegador y el sistema, el país o la región y los clics en el botón de Microsoft Store. Su dirección IP se mantiene en memoria durante 8 horas como máximo, para contar a cada visitante una sola vez; nunca se registra. Las estadísticas se almacenan en Finlandia y Alemania. Más detalles en la ",
+        "link": { "href": "https://www.goatcounter.com/help/privacy", "text": "política de privacidad de GoatCounter" },
+        "after": " (en inglés). Un navegador que pide no ser rastreado (Do Not Track o Global Privacy Control) no se cuenta."
+      }
     ],
     "trademarksTitle": "Marcas"
   },

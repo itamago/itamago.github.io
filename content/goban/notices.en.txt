@@ -1,7 +1,7 @@
 GOBAN THIRD-PARTY NOTICES
 =========================
 
-Goban 1.0.0 is built on the EaseSDK, Copyright (c) 2007-2026 Pacome Danhiez.
+Goban 1.1.0 is built on the EaseSDK, Copyright (c) 2007-2026 Pacome Danhiez.
 
 Goban includes the third-party software, fonts, neural networks and assets
 listed below. Their license texts are in the "licenses" folder next to
@@ -303,6 +303,8 @@ cannot use a Reserved Font Name.
   - the sparrow : "Song Sparrow - in Flight" by osuecampus, Oregon State
     University Ecampus
     (https://sketchfab.com/3d-models/song-sparrow-in-flight-1617172435ed42cbbf2d410450398f85).
+  The movements of the crow are also those of the crow and of the sparrow of
+  the classroom, two models drawn for Goban.
 
 - The maple of the garden is grown for Goban. Its leaves are made from two
   photogrammetry scans by ffish.asia / floraZia.com:
@@ -327,6 +329,34 @@ cannot use a Reserved Font Name.
     "Shrub Sorrel 01" by Rico Cilliers, and "Periwinkle Plant" by Amal Kumar;
   - the textures of the gravel come from "Clean Pebbles" by Dario Barresi and
     Charlotte Baglioni.
+
+- The night bar is modelled for Goban. Its metals, woods, concretes, leathers
+  and fabrics are made from textures of Poly Haven (https://polyhaven.com), and
+  four tools of its workbench from its models, all dedicated to the public
+  domain under CC0 1.0 and credited here with thanks:
+  - metals: Blue Metal Plate, Green Metal Rust, Metal Plate 02, Rust Coarse 01,
+    Rusty Metal 02, 04 and 05, Rusty Metal Sheet;
+  - woods: Cherry Veneer, Dark Wooden Planks, Fine Grained Wood, Old Planks 02,
+    Rosewood Veneer 1, Rough Wood, Stained Pine, Teak Veneer, Walnut Veneer 02,
+    Weathered Brown Planks, Wood Cabinet Worn Long;
+  - walls and floors: Brick Wall 001, Brushed Concrete 2, Concrete Wall 006 and
+    007, Cracked Concrete 02, Cracked Concrete Wall, Damaged Concrete Floor,
+    Damaged Plaster, Dirty Concrete;
+  - leathers and fabrics: Brown Leather, Fabric Leather 02, Rough Linen;
+  - tools: Combination Wrench, Pliers, Screwdriver, Tongue Groove Pliers.
+
+- The pupils in the classroom and in its corridor are modelled for Goban. Their
+  hands are made from "Hand - Stylized" of the Human Base Meshes by Blender
+  Studio (https://www.blender.org/download/demo-files/), dedicated to the
+  public domain under CC0 1.0 and credited here with thanks.
+
+
+MOVEMENTS
+---------
+
+- The jumps of the pupils come from the Motion Capture Database of the Carnegie
+  Mellon University Graphics Lab (http://mocap.cs.cmu.edu), created with funding
+  from NSF EIA-0196217, credited here with thanks.
 
 
 PAINTINGS

@@ -8,12 +8,12 @@
   "publisherAddress": null,
   "goatcounter": "itamago",
   "goban": {
-    "version": "1.0.0",
+    "version": "1.1.0",
     "steamUrl": null,
     "msStoreUrl": "https://apps.microsoft.com/detail/9NM1PKSW8KH2",
-    "diskSize": { "installed": "1.8", "download": "1.2" },
+    "diskSize": { "installed": "3.5", "download": "2.2" },
     "minSpecs": null,
-    "gameLanguages": ["en", "fr", "ja"],
+    "gameLanguages": ["en", "fr", "de", "es", "it", "pt", "pl", "cs", "vi", "ru", "uk", "ja", "ko", "zh-Hans", "zh-Hant"],
     "showFairPlay": true
   }
 }

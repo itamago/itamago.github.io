@@ -1,5 +1,19 @@
 # Ghi chú phát hành
 
+## 1.1.0 - ngày 26 tháng 12 năm 2026
+
+Hai địa điểm mới để chơi, và Goban bằng 15 ngôn ngữ.
+
+- **Một lớp học**, được vẽ như trong truyện manga: câu lạc bộ cờ vây của một trường học Nhật Bản, sau giờ học. Rèm cửa lay động trong gió, sân trường sống theo giờ và theo mùa, với học sinh, cây anh đào, mưa và tuyết. Cây cối nghiêng mình trong gió, và dấu chân in trên tuyết cho đến khi tuyết lấp đầy. Học sinh kéo cửa bước vào, ngồi xuống và bàn về một ván cờ, người qua lại trên con phố sau hàng rào, và buổi tối các phòng học lần lượt tắt đèn.
+- **Một quán bar đêm**, trên cao giữa một thành phố dưới mưa: những biển đèn neon, hàng xóm trong nhà của họ, đoàn tàu và những phương tiện bay qua, một chú mèo đang ngủ, một máy arcade có thể chơi được.
+- **Địa điểm được chọn ở thanh trên cùng**, bất cứ lúc nào, ngay cả trong một ván cờ.
+- **Thêm 12 ngôn ngữ**: tiếng Đức, Tây Ban Nha, Ý, Bồ Đào Nha, Ba Lan, Séc, Nga, Ukraina, Việt, Hàn, Trung giản thể và Trung phồn thể.
+- **Tọa độ của bàn cờ** trên những miếng ngà nhỏ, hiện bằng một nút hoặc phím C.
+- **Hạng của người chơi** trên một thẻ gỗ, giống nhau ở mọi nơi.
+- **Khởi động nhanh hơn**: phòng trà tải trong khoảng một nửa thời gian.
+- **Chế độ chụp ảnh** xoay êm hơn theo chuột, và những gì nó ẩn đi không còn phản hồi chuột nữa.
+- **Độ mờ của tiền cảnh** không còn hiện một đường kẻ ở nơi nó bắt đầu.
+
 ## 1.0.0 - ngày 21 tháng 12 năm 2026
 
 Phiên bản đầu tiên của Goban: một trò chơi cờ vây trong một phòng trà Nhật Bản, cùng KataGo.

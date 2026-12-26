@@ -73,7 +73,7 @@ STORE_MARKS = {
 CHEVRON = '<svg class="lang-chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 4.5l3 3 3-3"/></svg>'
 CHECK   = '<svg class="lang-check" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5l3 3 6-7"/></svg>'
 
-CONTROLS = {    # Filled icons of the controls of the reel and of the video
+CONTROLS = {    # Filled icons of the controls of the photos and of the films
     "prev":  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
     "next":  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
     "pause": '<svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>',
@@ -96,14 +96,18 @@ IMAGES = {
 # The captures of a gallery : all cut at 16:10 (the rules window, taller, shown from its top), in the column beside the
 # text at most this wide (CSS pixels), across the page below 961 pixels (site.css)
 GALLERY_SHOWN = 712
-LOCALIZED = set(IMAGES) | {"advice-wide"}   # advice-wide : the analysis among the shots of the banner
-# The shots of the banner, 2.44 : 1, each in 1200 and 2000 px : photos taken in Goban (its photo mode, the hour and the season held), and the analysis
-SHOT_SIZE = (2000, 820)
-SHOT_WIDTHS = [1200, 2000]
-# The banner : the shots one after the other
-REEL_SHOTS = ["spring-room", "summer-garden", "autumn-light", "spring-basin", "autumn-maple", "night-house",
-              "winter-garden", "drizzle-basin", "night-room", "autumn-room", "spring-tea", "advice-wide"]
-VIDEO_VISIT = ("visit-autumn-1440", 1440, 590)   # MP4 and its poster in assets/goban
+LOCALIZED = set(IMAGES)
+# The places of the game (tools/captures) : the opening, a day in each one, their photos, their films
+PLACES = ("tea", "class", "bar")
+SCENE_WIDTHS = [1200, 2000, 2880]                      # The three scenes of the opening, 16:9
+DAY_HOURS = [1, 6, 8, 11, 14, 17, 18.5, 20.5]          # The moments of a day captured, the page fades from one to the next
+DAY_SEASONS = {"tea": ("spring", "summer", "autumn", "winter"), "class": ("spring", "summer", "autumn", "winter"), "bar": ("none",)}
+DAY_FIRST = {"tea": "autumn", "class": "spring", "bar": "none"}
+DAY_WIDTHS = [900, 1600]
+PHOTO_WIDTHS = [900, 1800]
+PHOTOS = {"tea": ("tea-goban", "autumn-maple", "winter-garden", "summer-garden", "night-house", "drizzle-basin"),
+          "class": ("class-goban", "class-yard", "class-club", "class-snow"),
+          "bar": ("bar-goban", "bar-room", "bar-fish", "bar-patrol", "bar-city")}
 
 written     = []
 pages_html  = []      # (path, html) of every page written, for the web fonts
@@ -237,45 +241,6 @@ def lightbox(t):
             % (e(t["fit"]), e(t["actual"]), e(t["actual"]), e(t["close"])))
 
 
-def shot_img(name, alt, caption, current, lang):
-    """One shot of the reel. Only the first is loaded with the page ; site.js loads the others one step ahead (data-src)."""
-    season = "autumn" if name == "drizzle-basin" else name.split("-")[0]
-    name = stem(name, lang)
-    srcset = ", ".join("/assets/goban/%s-%d.jpg %dw" % (name, w, w) for w in SHOT_WIDTHS)
-    src = "/assets/goban/%s-%d.jpg" % (name, SHOT_WIDTHS[-1])
-    sizes = "(min-width: 1280px) 1200px, (max-width: 600px) calc((100vw - 32px) * 1.525), calc(100vw - 32px)"
-    data = ' data-caption="%s" data-season="%s"' % (e(caption), season)
-    if current:
-        return ('<img class="reel-img is-current" src="%s" srcset="%s" sizes="%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async"%s>'
-                % (src, srcset, sizes, SHOT_SIZE[0], SHOT_SIZE[1], e(alt), data))
-    return ('<img class="reel-img" data-src="%s" data-srcset="%s" sizes="%s" width="%d" height="%d" alt="%s" aria-hidden="true" decoding="async"%s>'
-            % (src, srcset, sizes, SHOT_SIZE[0], SHOT_SIZE[1], e(alt), data))
-
-
-def reel(lang):
-    """The banner of the home page : the shots one after the other. Without JavaScript, the first shot and its caption ;
-    site.js shows the controls and turns the shots."""
-    t = T[lang]["home"]
-    r = t["reel"]
-    names = REEL_SHOTS
-    choices = {"spring": "spring-room", "summer": "summer-garden", "autumn": "autumn-maple",
-               "winter": "winter-garden", "night": "night-house"}
-    shortcuts = "".join('<button type="button" data-season="%s" data-index="%d">%s</button>'
-                        % (key, names.index(name), e(r["seasons"][key])) for key, name in choices.items())
-    imgs = "".join(shot_img(n, t["shots"][n]["alt"], t["shots"][n]["caption"], i == 0, lang) for i, n in enumerate(names))
-    toggle = ('<button type="button" class="reel-button" data-reel-toggle aria-label="%s" data-label-pause="%s" data-label-play="%s">%s%s</button>'
-              % (e(r["pause"]), e(r["pause"]), e(r["play"]), CONTROLS["pause"], CONTROLS["play"]))
-    controls = ('<span class="reel-controls" data-reel-controls hidden><span class="reel-count" data-reel-count>1 / %d</span>'
-                '<button type="button" class="reel-button" data-reel-prev aria-label="%s">%s</button>%s'
-                '<button type="button" class="reel-button" data-reel-next aria-label="%s">%s</button></span>'
-                % (len(names), e(r["prev"]), CONTROLS["prev"], toggle, e(r["next"]), CONTROLS["next"]))
-    progress = '<div class="reel-progress" data-reel-progress aria-hidden="true">%s</div>' % ("<span></span>" * len(names))
-    return ('<figure class="reel" data-reel data-seconds="6" id="scenes" aria-label="%s">'
-            '<div class="preview-tabs seasons" role="group" aria-label="%s" hidden>%s</div><div class="reel-frame">%s</div>'
-            '<figcaption class="reel-bar"><span class="reel-caption" data-reel-caption aria-live="off">%s</span>%s</figcaption>%s</figure>'
-            % (e(r["label"]), e(r["scenes"]), shortcuts, imgs, e(t["shots"][names[0]]["caption"]), controls, progress))
-
-
 def rich(entry, lang, contact=None):
     """A text with an optional link ({"text", "link": {"doc" | "href", "text"}, "after"}) and a {contact} mail link."""
     def fill(text):
@@ -297,8 +262,8 @@ def rich(entry, lang, contact=None):
 # ----------------------------------------------------------------------------------------------------------------------
 # Layout
 
-def head(lang, title, description, path, alternates, noindex=False, chooser=False, board3d=False):
-    """board3d : the page of Goban, its goban in 3D (goban3d.js and its model) ; every page has the motion (motion.css, motion.js)."""
+def head(lang, title, description, path, alternates, noindex=False, chooser=False, is_home=False):
+    """is_home : the page of Goban, its places (places.js) and its previews ; every page has the motion (motion.css, motion.js)."""
     base = SITE["baseUrl"]
     count = COUNT_URL if path != "/404.html" else None
     out = ['<!doctype html>',
@@ -336,11 +301,11 @@ def head(lang, title, description, path, alternates, noindex=False, chooser=Fals
             '<link rel="stylesheet" href="%s">' % asset("/assets/site/motion.css"),
             '<script src="%s"%s defer></script>' % (asset("/assets/site/site.js"), ' data-count="%s"' % count if count else ""),
             '<script src="%s" defer></script>' % asset("/assets/site/motion.js")]
-    if board3d:
-        out += ['<script src="%s" defer></script>' % asset("/assets/site/goban3d-model.js"),
-                '<script src="%s" defer></script>' % asset("/assets/site/goban3d.js"),
-                '<link rel="stylesheet" href="%s">' % asset("/assets/site/inline-previews.css"),
-                '<script src="%s" defer></script>' % asset("/assets/site/inline-previews.js")]
+    if is_home:
+        out += ['<link rel="stylesheet" href="%s">' % asset("/assets/site/inline-previews.css"),
+                '<link rel="stylesheet" href="%s">' % asset("/assets/site/places.css"),
+                '<script src="%s" defer></script>' % asset("/assets/site/inline-previews.js"),
+                '<script src="%s" defer></script>' % asset("/assets/site/places.js")]
     out.append('</head>')
     return "\n".join(out)
 
@@ -362,7 +327,7 @@ def header(lang, targets, on_home):
     t = T[lang]["home"]
     prefix = "" if on_home else "/%s/" % slug(lang)
     nav = "".join('<a href="%s#%s">%s</a>' % (prefix, anchor, e(t["nav"][key]))
-                  for key, anchor in [("learn", "learn"), ("play", "play"), ("analysis", "analysis"), ("room", "room"), ("faq", "faq")])
+                  for key, anchor in [("learn", "learn"), ("play", "play"), ("analysis", "analysis"), ("places", "places"), ("faq", "faq")])
     nav += '<a class="nav-download" href="%s#download">%s</a>' % (prefix, e(t["nav"]["download"]))
     return ('<header class="site-header"><div class="wrap header-row">'
             '<a class="brand" href="/%s/" aria-label="%s">%s<span class="wordmark">itamago<span class="dot">.</span></span></a>'
@@ -392,7 +357,7 @@ def footer(lang, on_home):
 
 def page(lang, title, description, path, alternates, targets, main, on_home=False, noindex=False):
     t = T[lang]
-    return "\n".join([head(lang, title, description, path, alternates, noindex, board3d=on_home),
+    return "\n".join([head(lang, title, description, path, alternates, noindex, is_home=on_home),
                       '<body>',
                       '<a class="skip-link" href="#content">%s</a>' % e(t["skip"]),
                       header(lang, targets, on_home),
@@ -405,28 +370,25 @@ def page(lang, title, description, path, alternates, targets, main, on_home=Fals
 # Pages
 
 def analysis(lang):
-    """The Analysis section : three previews of the game (inline-previews.js)
-    in one frame : a game reviewed move by move, KataGo's advice on its last move compared with the board alone, the tea room
-    by day and by night. Without JavaScript : the advice and its caption ; the tabs and the controls stay hidden."""
+    """The Analysis section : two previews of the game (inline-previews.js)
+    in one frame : a game reviewed move by move, KataGo's advice on its last move compared with the board alone, in the place
+    chosen. Without JavaScript : the advice and its caption ; the tabs and the controls stay hidden."""
     a = T[lang]["home"]["analysis"]
     p = a["preview"]
     fair = ('<div class="note-box">%s<p>%s</p></div>' % (icon("check"), e(a["fairPlay"]))) if SITE["goban"]["showFairPlay"] else ""
     tabs = "".join('<button type="button" role="tab" id="preview-tab-%s" data-view="%s" aria-controls="preview-panel" aria-selected="%s" tabindex="%d">%s</button>'
                    % (key, key, "true" if i == 0 else "false", 0 if i == 0 else -1, e(p[label]))
-                   for i, (key, label) in enumerate([("review", "reviewTab"), ("advice", "adviceTab"), ("room", "roomTab")]))
-    # The scenes : 2000 x 1130, cropped from Goban by tools/capture_scenes.py ; on a phone the frame is narrower than they are
+                   for i, (key, label) in enumerate([("review", "reviewTab"), ("advice", "adviceTab")]))
+    # The scenes : 2000 x 1130, cropped from Goban by tools/captures ; on a phone the frame is narrower than they are
     sizes = "(max-width: 600px) calc((100vw - 32px) * 1.87), (min-width: 1200px) 724px, (min-width: 961px) 60vw, 92vw"
     def sources(name):
-        for width in (1200, 2000):
-            if not os.path.isfile(os.path.join(ROOT, "assets", "goban", "scenes", "%s-%d.webp" % (name, width))):
-                sys.exit("Missing scene : assets/goban/scenes/%s-%d.webp (tools/capture_scenes.py)" % (name, width))
-        return "/assets/goban/scenes/%s-1200.webp 1200w, /assets/goban/scenes/%s-2000.webp 2000w" % (name, name)
+        return webp("scenes", name, (1200, 2000))
     def scene(name, alt, extra=""):
         return ('<img src="/assets/goban/scenes/%s-2000.webp" srcset="%s" sizes="%s" width="2000" height="1130" alt="%s" loading="lazy" decoding="async"%s>'
                 % (name, sources(name), sizes, e(alt), extra))
     # Every scene the script may show, named in the page : publish.py takes the files a page names
-    scenes = " ".join('data-scene-%s-srcset="%s"' % (name, sources(name))
-                      for name in ["m13", "m14", "m15", "m16", "board", "advice", "influence", "day", "night"])
+    scenes = " ".join('data-scene-%s-%s-srcset="%s"' % (place, name, sources("%s-%s" % (place, name)))
+                      for place in PLACES for name in ["m13", "m14", "m15", "m16", "board", "advice", "influence"])
     seam = ('<div class="preview-seam" hidden><span class="preview-handle" aria-hidden="true"><svg viewBox="0 0 32 18" aria-hidden="true" focusable="false">'
             '<path d="M9 4 4 9l5 5M23 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
             '<path d="M14 5v8m4-8v8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>'
@@ -434,24 +396,131 @@ def analysis(lang):
     stage = ('<div class="preview-stage" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab-review">'
              '<div class="preview-picture">%s%s%s<button type="button" class="preview-stone" hidden></button></div>'
              '<div class="preview-labels" aria-hidden="true" hidden><span></span><span></span></div></div>'
-             % (scene("advice", p["moves"]), scene("board", "", ' class="preview-layer" hidden'), seam))
+             % (scene("tea-advice", p["moves"]), scene("tea-board", "", ' class="preview-layer" hidden'), seam))
     caption = ('<span class="preview-caption" aria-live="polite"><span class="preview-title">%s</span><span class="preview-detail">%s</span></span>'
                % (e(p["moves"]), e(p["movesDetail"])))
     controls = ('<span class="preview-controls" hidden>'
-                '<button type="button" class="reel-button" data-preview-previous aria-label="%s">%s</button>'
+                '<button type="button" class="round-button" data-preview-previous aria-label="%s">%s</button>'
                 '<button type="button" class="preview-button" data-preview-next><span></span>%s</button>'
                 '<button type="button" class="preview-button" data-preview-variant></button></span>'
                 % (e(p["previous"]), CONTROLS["prev"], CONTROLS["next"]))
     copy = {key: value for key, value in p.items() if isinstance(value, str)}
-    copy.update(zip(["reviewHint", "adviceHint", "roomHint"], a["hints"]))
+    copy.update(zip(["reviewHint", "adviceHint"], a["hints"]))
     return ('<section class="band" id="analysis" aria-labelledby="analysis-title"><div class="wrap analysis-layout" id="demo">'
             '<div class="analysis-heading"><h2 id="analysis-title">%s</h2><p class="demo-hint" hidden></p></div>'
             '<figure class="preview" aria-label="%s" data-preview data-copy="%s" %s>'
-            '<div class="preview-tabs" role="tablist" aria-label="%s" hidden>%s</div>%s'
+            '<div class="preview-top"><div class="preview-tabs" role="tablist" aria-label="%s" hidden>%s</div>%s</div>%s'
             '<figcaption class="preview-bar">%s%s</figcaption></figure>'
             '<div class="analysis-copy">%s%s</div></div></section>'
             % (e(a["title"]), e(p["label"]), e(json.dumps(copy, ensure_ascii=False)), scenes, e(p["label"]), tabs,
-               stage, caption, controls, "".join("<p>%s</p>" % e(text) for text in a["text"]), fair))
+               place_picker(lang, " is-line"), stage, caption, controls, "".join("<p>%s</p>" % e(text) for text in a["text"]), fair))
+
+
+def place_picker(lang, extra="", eager=False):
+    """The choice of the place, as in the game : its picture, its name, the seal on the one chosen (places.js). Hidden without
+    JavaScript, which draws the three places one under the other."""
+    p = T[lang]["home"]["places"]
+    buttons = "".join('<button type="button" data-place="%s" aria-pressed="%s"><img src="%s" width="320" height="180" alt=""%s>'
+                      '<span>%s</span><span class="place-seal" aria-hidden="true">碁</span></button>'
+                      % (place, "true" if i == 0 else "false", asset("/assets/goban/places/%s-thumb.webp" % place), "" if eager else ' loading="lazy"',
+                         e(p["names"][place])) for i, place in enumerate(PLACES))
+    return '<div class="place-picker%s" role="group" aria-label="%s" hidden>%s</div>' % (extra, e(p["choose"]), buttons)
+
+
+def webp(folder, name, widths):
+    """The srcset of an image of a place ; a missing file stops the build."""
+    entries = []
+    for width in widths:
+        url = "/assets/goban/%s/%s-%d.webp" % (folder, name, width)
+        if not os.path.isfile(os.path.join(ROOT, *url.strip("/").split("/"))):
+            sys.exit("Missing image : %s (tools/captures)" % url[1:])
+        entries.append("%s %dw" % (asset(url), width))
+    return ", ".join(entries)
+
+
+def scene_hero(lang, plate):
+    """The opening : the same board, game and camera in the three places, one after the other ; the plate of the page over it."""
+    p = T[lang]["home"]["places"]
+    scenes = []
+    for i, place in enumerate(PLACES):
+        files = webp("places", place, SCENE_WIDTHS)
+        src = files.split(", ")[-1].split(" ")[0]
+        image = ('<img src="%s" srcset="%s" sizes="100vw" width="2880" height="1620" alt="%s" fetchpriority="high">' % (src, files, e(p["scene"]["alts"][place])) if i == 0 else
+                 '<img data-srcset="%s" sizes="100vw" width="2880" height="1620" alt="%s">' % (files, e(p["scene"]["alts"][place])))
+        film = ('<video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="%s" data-src-small="%s"></video>'
+                % (asset("/assets/goban/places/%s-1920.mp4" % place), asset("/assets/goban/places/%s-960.mp4" % place)))
+        scenes.append('<div class="scene%s" data-place="%s">%s%s</div>' % (" is-shown" if i == 0 else "", place, image, film))
+    toggle = ('<button type="button" class="video-toggle scene-toggle" data-scene-toggle aria-label="%s" data-label-pause="%s" data-label-play="%s" hidden>%s%s</button>'
+              % (e(p["scene"]["pause"]), e(p["scene"]["pause"]), e(p["scene"]["play"]), CONTROLS["pause"], CONTROLS["play"]))
+    return ('<section class="scene-hero" data-hero data-seconds="9" aria-labelledby="title"><div class="scene-stage">%s%s</div>'
+            '<div class="wrap scene-content"><div class="scene-column"><div class="hero-plate">%s</div>'
+            '<div class="scene-places">%s</div></div></div></section>'
+            % ("".join(scenes), toggle, plate, place_picker(lang, eager=True)))
+
+
+def places(lang):
+    """The places : the day of each one, its camera still (a cursor of 24 hours, its seasons), what it is, its photos."""
+    t = T[lang]["home"]
+    p, d = t["places"], t["places"]["day"]
+    sets = []
+    for place in PLACES:
+        for season in DAY_SEASONS[place]:
+            first = place == "tea" and season == DAY_FIRST["tea"]
+            images = "".join('<img %s="%s" sizes="(min-width: 1200px) 1120px, calc(100vw - 32px)" alt="%s"%s>'
+                             % ("srcset" if first and i == 3 else "data-srcset", webp("days", "%s-%s-%d" % (place, season, i), DAY_WIDTHS), "",
+                                ' src="/assets/goban/days/%s-%s-%d-%d.webp" loading="lazy"' % (place, season, i, DAY_WIDTHS[-1]) if first and i == 3 else "")
+                             for i in range(len(DAY_HOURS)))
+            sets.append('<div class="day-set%s" data-place="%s" data-season="%s"%s>%s</div>'
+                        % (" is-shown" if first else "", place, season, " data-first" if season == DAY_FIRST[place] else "", images))
+    seasons = "".join('<button type="button" data-season="%s" aria-pressed="false">%s</button>' % (key, e(t["reel"]["seasons"][key]))
+                      for key in ("spring", "summer", "autumn", "winter"))
+    bar = ('<div class="day-bar" data-day-control hidden>'
+           '<button type="button" class="video-toggle" data-day-toggle aria-label="%s" data-label-pause="%s" data-label-play="%s">%s%s</button>'
+           '<div class="day-range"><span class="day-track" aria-hidden="true"></span><input type="range" min="0" max="24" step="0.05" value="%s" aria-label="%s">'
+           '<span class="day-ticks" aria-hidden="true">%s</span></div>'
+           '<div class="preview-tabs seasons day-seasons" role="group" aria-label="%s">%s</div></div>'
+           % (e(d["pause"]), e(d["pause"]), e(d["play"]), CONTROLS["pause"], CONTROLS["play"], DAY_HOURS[3], e(d["hour"]),
+              "".join("<span>%d</span>" % hour for hour in (0, 6, 12, 18, 24)), e(d["seasons"]), seasons))
+    stage = ('<figure class="day" aria-label="%s"><div class="day-stage">%s<div class="day-plate" data-day-control aria-hidden="true" hidden><span data-day-clock></span><span data-day-season></span></div></div>%s</figure>'
+             % (e(d["label"]), "".join(sets), bar))
+    texts = "".join('<div class="place-text" data-place-text="%s"><p>%s</p>%s</div>' % (place, e(p["items"][place]["text"]), features(p["items"][place])) for place in PLACES)
+    strips = "".join(photo_strip(lang, place) for place in PLACES)
+    return ('<section class="section" id="places" aria-labelledby="places-title"><div class="wrap" data-day data-hours="%s">'
+            '<div class="places-head"><div><h2 id="places-title">%s</h2><p>%s</p></div>%s</div>%s%s%s</div></section>'
+            % (e(json.dumps(DAY_HOURS)), e(p["title"]), e(p["text"]), place_picker(lang), stage, texts, strips))
+
+
+def photo_strip(lang, place):
+    """The photos of a place, a row to scroll : those of the Store carry its texts, those of the tea room their own."""
+    t = T[lang]["home"]
+    figures = []
+    for name in PHOTOS[place]:
+        shot = t["shots"][name]
+        figures.append('<figure><img class="shot" srcset="%s" src="/assets/goban/photos/%s-%d.webp" sizes="(min-width: 900px) 740px, 84vw" width="1800" height="1012" alt="%s" loading="lazy" decoding="async">'
+                       '<figcaption>%s</figcaption></figure>' % (webp("photos", name, PHOTO_WIDTHS), name, PHOTO_WIDTHS[-1], e(shot["alt"]), e(shot["caption"])))
+    r = t["reel"]
+    return ('<div class="strip" data-place-strip="%s" data-strip role="group" aria-label="%s"><div class="strip-row" tabindex="0">%s</div>'
+            '<div class="strip-buttons" hidden><button type="button" class="round-button" data-step="-1" aria-label="%s">%s</button>'
+            '<button type="button" class="round-button" data-step="1" aria-label="%s">%s</button></div></div>'
+            % (place, e(t["places"]["names"][place]), "".join(figures), e(r["prev"]), CONTROLS["prev"], e(r["next"]), CONTROLS["next"]))
+
+
+def films(lang):
+    """A film of each place : the visit of the tea room and of the school, the camera of the photo mode in the bar, which has no visit."""
+    v = T[lang]["home"]["visit"]
+    names = T[lang]["home"]["places"]["names"]
+    texts = "".join('<div class="film-text" data-film-text="%s">%s</div>' % (place, "".join("<p>%s</p>" % e(text) for text in v["items"][place]["text"])) for place in PLACES)
+    frames = "".join('<div data-film="%s"><div class="video-frame"><video class="visit-video" controls muted loop playsinline preload="none" poster="%s" width="1440" height="810" aria-label="%s" data-src="%s" data-src-small="%s">'
+                     '<source src="%s" type="video/mp4"></video></div></div>'
+                     % (place, asset("/assets/goban/films/%s-1440.webp" % place), e(v["items"][place]["label"]), asset("/assets/goban/films/%s-1440.mp4" % place),
+                        asset("/assets/goban/films/%s-720.mp4" % place), asset("/assets/goban/films/%s-720.mp4" % place)) for place in PLACES)
+    captions = "".join('<p class="film-caption" data-film-text="%s">%s</p>' % (place, e(v["items"][place]["caption"])) for place in PLACES)
+    toggle = ('<button type="button" class="video-toggle" data-film-toggle aria-label="%s" data-label-pause="%s" data-label-play="%s" hidden>%s%s</button>'
+              % (e(v["pause"]), e(v["pause"]), e(v["play"]), CONTROLS["pause"], CONTROLS["play"]))
+    return ('<section class="band" id="visit" aria-labelledby="visit-title"><div class="wrap films-layout" data-films>'
+            '<div class="films-copy"><h2 id="visit-title">%s</h2>%s</div>'
+            '<div class="films-side">%s<div class="film-stage">%s%s</div>%s</div></div></section>'
+            % (e(v["title"]), texts, place_picker(lang, " is-line"), frames, toggle, captions))
 
 
 def gallery(lang, key, entries, band=False):
@@ -495,26 +564,14 @@ def game_languages(lang, short=False):
 
 
 def home(lang):
-    """The page of Goban in one language : the goban in 3D beside its title, the banner of shots in the room."""
+    """The page of Goban in one language, opened by the same board in its three places."""
     t   = T[lang]["home"]
     cfg = SITE["goban"]
     seal = '<span class="seal seal-hero" aria-hidden="true">碁</span>'
     cta = '<a class="button button-primary" href="#download">%s</a>' % e(t["ctaDownload"])
-    # The goban in 3D : the images of its model (tools/goban_model.py), the kaya, its larger version on a large canvas, the
-    # occlusion ; a shot of the room while WebGL 2 or the model is missing
-    b = t["board3d"]
-    textures = " ".join('%s="%s"' % (name, asset("/assets/goban/%s" % file)) for name, file in
-                        [("data-kaya", "goban3d-kaya-1024.jpg"), ("data-kaya-large", "goban3d-kaya-2048.jpg"),
-                         ("data-ao", "goban3d-ao.jpg")])
-    board = ('<figure class="board3d" aria-label="%s"><canvas data-goban3d %s role="img" aria-label="%s"></canvas>'
-             '<img class="board3d-still" src="/assets/goban/spring-room-1200.jpg" width="1200" height="492" alt="%s"></figure>'
-             % (e(b["label"]), textures, e(b["alt"]), e(t["shots"]["spring-room"]["alt"])))
-    hero = ('<section class="hero wrap" aria-labelledby="title"><div class="hero-stage"><div class="hero-copy">'
-            '<div class="hero-name">%s<div><h1 id="title">Goban</h1><p class="hero-sub">%s</p></div></div>'
-            '<p class="hero-lead">%s</p><p class="hero-meta">%s</p><div class="hero-actions">%s'
-            '<a class="link-quiet" href="#visit"><img src="/assets/goban/spring-room-1200.jpg" width="74" height="48" alt="">%s</a>'
-            '</div></div>%s</div></section>'
-            % (seal, e(t["sub"]), e(t["lead"]), e(t["meta"]), cta, e(t["ctaVisit"]), board))
+    hero = scene_hero(lang, '<div class="hero-name">%s<div><h1 id="title">Goban</h1><p class="hero-sub">%s</p></div></div>'
+                            '<p class="hero-lead">%s</p><p class="hero-meta">%s</p><div class="hero-actions">%s<a class="link-quiet" href="#places">%s</a></div>'
+                            % (seal, e(t["sub"]), e(t["lead"]), e(t["meta"]), cta, e(t["ctaPlaces"])))
 
     facts = ('<section class="facts" aria-label="%s"><ul class="wrap facts-list">%s</ul></section>'
              % (e(t["factsLabel"]), "".join("<li>%s%s</li>" % (icon(name), e(text)) for name, text in
@@ -531,23 +588,6 @@ def home(lang):
             '<figure class="split-figure split-figure-dialog">%s<figcaption>%s</figcaption></figure></div></section>'
             % (e(p["title"]), e(t["analysis"]["link"]), cards, features(p),
                img("new-game", p["figAlt"], "(min-width: 960px) 460px, calc(100vw - 32px)", "shot shot-dialog", lang), e(p["figCaption"])))
-
-    r = t["room"]
-    room = ('<section class="section wrap" id="room" aria-labelledby="room-title"><div class="room-intro">'
-            '<h2 id="room-title">%s</h2><p>%s</p></div>%s%s<p class="room-more">%s</p></section>'
-            % (e(r["title"]), e(r["text"]), reel(lang), features(r), e(r["more"])))
-
-    v = t["visit"]
-    name, width, height = VIDEO_VISIT
-    visit = ('<section class="band" id="visit" aria-labelledby="visit-title"><div class="wrap split split-visit">'
-             '<div class="split-text"><h2 id="visit-title">%s</h2>%s</div>'
-             '<figure class="split-figure split-figure-large"><div class="video-frame">'
-             '<video class="visit-video" data-visit-video controls muted loop playsinline preload="none" poster="/assets/goban/%s.jpg" width="%d" height="%d" aria-label="%s">'
-             '<source src="/assets/goban/%s.mp4" type="video/mp4"></video>'
-             '<button type="button" class="video-toggle" data-video-toggle aria-label="%s" data-label-pause="%s" data-label-play="%s" hidden>%s%s</button></div>'
-             '<figcaption>%s</figcaption></figure></div></section>'
-             % (e(v["title"]), "".join("<p>%s</p>" % e(text) for text in v["text"]), name, width, height, e(v["videoLabel"]), name,
-                e(v["play"]), e(v["pause"]), e(v["play"]), CONTROLS["pause"], CONTROLS["play"], e(v["caption"])))
 
     games = gallery(lang, "games", [("list", "games"), ("timeline", "review-timeline"), ("summary", "summary")])
 
@@ -594,7 +634,7 @@ def home(lang):
 
     targets = {l: "/%s/" % slug(l) for l in LANGS}
     return page(lang, t["title"], t["description"], targets[lang], dict(targets, **{"x-default": "/"}), targets,
-                hero + facts + learn + play + analysis(lang) + room + visit + games + image + download + faq + lightbox(t["zoom"]), on_home=True)
+                hero + facts + learn + play + analysis(lang) + places(lang) + films(lang) + games + image + download + faq + lightbox(t["zoom"]), on_home=True)
 
 
 def legal(lang):

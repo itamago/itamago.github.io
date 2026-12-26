@@ -71,8 +71,8 @@
 .preview-button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .preview-button svg { width: 18px; height: 18px; }
 .preview-button[data-preview-variant] { padding-inline: 16px; }
-.preview-controls .reel-button:disabled { opacity: 0.4; cursor: default; }
-.preview-controls .reel-button:disabled:hover { background: var(--surface); }
+.preview-controls .round-button:disabled { opacity: 0.4; cursor: default; }
+.preview-controls .round-button:disabled:hover { background: var(--surface); }
 
 @media (max-width: 600px) {
   .preview-tabs { display: flex; }

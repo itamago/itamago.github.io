@@ -1,5 +1,19 @@
 # Informacje o wydaniu
 
+## 1.1.0 - 26 grudnia 2026
+
+Dwa nowe miejsca do gry i Goban w 15 językach.
+
+- **Klasa szkolna**, narysowana jak w mandze: klub go w japońskiej szkole, po lekcjach. Zasłony poruszają się na wietrze, a dziedziniec żyje wraz z godzinami i porami roku, ze swoimi uczniami, wiśnią, deszczem i śniegiem. Drzewa uginają się na wietrze, a ślady stóp zostają na śniegu, dopóki ich nie zasypie. Uczniowie rozsuwają drzwi, siadają i rozmawiają o partii, za ogrodzeniem ulicą przechodzą ludzie, a wieczorem światła w salach gasną jedno po drugim.
+- **Nocny bar** wysoko nad miastem w deszczu: neony, sąsiedzi w swoich mieszkaniach, przejeżdżający pociąg i pojazdy, śpiący kot, automat do gier, na którym można zagrać.
+- **Miejsce wybiera się na górnym pasku**, w każdej chwili, nawet w trakcie partii.
+- **12 kolejnych języków**: niemiecki, hiszpański, włoski, portugalski, polski, czeski, rosyjski, ukraiński, wietnamski, koreański, chiński uproszczony i chiński tradycyjny.
+- **Współrzędne planszy** na małych płytkach z kości słoniowej, pokazywane przyciskiem lub klawiszem C.
+- **Ranga gracza** na drewnianej tabliczce, wszędzie takiej samej.
+- **Szybszy start**: herbaciarnia wczytuje się w mniej więcej o połowę krótszym czasie.
+- **Tryb zdjęć** obraca się łagodniej za myszą, a to, co ukrywa, nie reaguje już na mysz.
+- **Rozmycie pierwszego planu** nie pokazuje już linii w miejscu, gdzie się zaczyna.
+
 ## 1.0.0 - 21 grudnia 2026
 
 Pierwsza wersja Gobana: gra w go w japońskiej herbaciarni, z KataGo.

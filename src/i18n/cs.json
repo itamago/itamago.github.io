@@ -5,43 +5,38 @@
   "skip": "Přejít k obsahu",
   "home": {
     "title": "Goban — hra go ve 3D pro Windows · itamago",
-    "description": "Goban je hra go ve 3D pro Windows, zdarma: lekce pro začátek, partie proti KataGo, ve dvou na jednom počítači nebo online na Online-Go.com. Čajovna se mění s ročními obdobími a denní dobou.",
+    "description": "Goban je hra go ve 3D pro Windows, zdarma: lekce pro začátek, partie proti KataGo, ve dvou na jednom počítači nebo online na Online-Go.com. Tři místa na výběr: čajovna, třída, noční bar.",
     "brandLabel": "itamago, úvodní stránka",
     "navLabel": "Hlavní navigace",
-    "nav": { "learn": "Výuka", "play": "Hra", "analysis": "Analýza", "room": "Čajovna", "faq": "Dotazy", "download": "Stáhnout" },
+    "nav": { "learn": "Výuka", "play": "Hra", "analysis": "Analýza", "places": "Místa", "faq": "Dotazy", "download": "Stáhnout" },
     "sub": "Hra go ve 3D pro Windows",
-    "lead": "Lekce, ve kterých se naučíte go, partie proti KataGo, ve dvou na tomtéž počítači nebo online na Online-Go.com.",
+    "lead": "Lekce, ve kterých se naučíte go, partie proti KataGo, ve dvou na tomtéž počítači nebo online na Online-Go.com. Tři místa na výběr: čajovna, třída, noční bar.",
     "ctaDownload": "Stáhnout",
-    "ctaVisit": "Prohlídka čajovny",
+    "ctaPlaces": "Zobrazit tři místa",
     "meta": "Zdarma · Windows 10 a 11 · Bez reklam",
     "reel": {
-      "scenes": "Scény",
-      "seasons": {"spring": "Jaro", "summer": "Léto", "autumn": "Podzim", "winter": "Zima", "night": "Noc"},
-      "label": "Obrázky z Gobanu",
+      "seasons": { "spring": "Jaro", "summer": "Léto", "autumn": "Podzim", "winter": "Zima" },
       "prev": "Předchozí obrázek",
-      "next": "Další obrázek",
-      "pause": "Pozastavit promítání",
-      "play": "Pokračovat v promítání"
+      "next": "Další obrázek"
     },
     "shots": {
-      "spring-room": { "caption": "Místnost s výhledem do zahrady · jaro, 13:30", "alt": "Čajovna za jarního odpoledne, šódži otevřené do zahrady s javorem" },
-      "summer-garden": { "caption": "Zahrada při pohledu z místnosti · léto, 13:00", "alt": "Javor v zahradě pod letní oblohou, mezi okapem a šódži" },
-      "autumn-light": { "caption": "Místnost pozdě odpoledne · podzim, 16:50", "alt": "Nízké podzimní světlo na tatami, nízkém stolku a váze" },
-      "spring-basin": { "caption": "Kamenná nádrž a její bambusový žlab · jaro, 15:00", "alt": "Kamenná nádrž a její bambusový žlab na štěrku, pod listím javoru" },
+      "tea-goban": { "caption": "Partie na 19 × 19 · podzim, 13:00", "alt": "Partie na 19 × 19 · Čajovna" },
       "autumn-maple": { "caption": "Javor v zahradě · podzim, 13:00", "alt": "Javor v zahradě s červenými a oranžovými listy, před dřevěným plotem" },
-      "night-house": { "caption": "Místnost při pohledu ze zahrady · léto, 22:00", "alt": "V noci osvětlená místnost, viděná ze zahrady mezi dvěma papírovými lucernami" },
       "winter-garden": { "caption": "Místnost otevřená do zahrady · zima, 10:30", "alt": "Šódži otevřené do zasněžené zahrady s holým javorem" },
+      "summer-garden": { "caption": "Zahrada při pohledu z místnosti · léto, 13:00", "alt": "Javor v zahradě pod letní oblohou, mezi okapem a šódži" },
+      "night-house": { "caption": "Místnost při pohledu ze zahrady · léto, 22:00", "alt": "V noci osvětlená místnost, viděná ze zahrady mezi dvěma papírovými lucernami" },
       "drizzle-basin": { "caption": "Kamenná nádrž v mrholení · podzim, 15:00", "alt": "Kamenná nádrž mokrá od podzimního mrholení a padající listy javoru" },
-      "night-room": { "caption": "Místnost v noci · léto, 22:00", "alt": "Deska a polštáře na tatami v noci, ve světle lamp" },
-      "autumn-room": { "caption": "Místnost, výklenek a kulaté okno · podzim, 16:50", "alt": "Místnost při pohledu od prahu: kulaté okno, výklenek, deska a polštáře" },
-      "spring-tea": { "caption": "Miska čaje vedle desky · jaro, 15:00", "alt": "Miska zeleného čaje na tatami, vedle desky a polštáře" },
-      "advice-wide": { "caption": "Analýza KataGo: kandidátské tahy a zóny vlivu", "alt": "Karta Rady: kandidátské tahy KataGo a body, které ztrácejí, na desce zóny vlivu" }
+      "class-goban": { "caption": "Partie go na desce 19×19 v učebně klubu go, vedle ní dvě misky ve tvaru koček.", "alt": "Partie go na desce 19×19 v učebně klubu go, vedle ní dvě misky ve tvaru koček." },
+      "bar-goban": { "caption": "Partie go v nočním baru, za balkonem rozsvícená okna deštivého města, kočka na svém teplém přístroji.", "alt": "Partie go v nočním baru, za balkonem rozsvícená okna deštivého města, kočka na svém teplém přístroji." },
+      "class-yard": { "caption": "Školní dvůr v jarním poledni, pod třešní.", "alt": "Školní dvůr v jarním poledni, pod třešní." },
+      "bar-fish": { "caption": "Deštivá ulice viděná z baru; mezi mrakodrapy plave velká zlatá rybka ze světla.", "alt": "Deštivá ulice viděná z baru; mezi mrakodrapy plave velká zlatá rybka ze světla." },
+      "bar-patrol": { "caption": "Kolem okna baru prolétá v noci a v dešti hlídková loď.", "alt": "Kolem okna baru prolétá v noci a v dešti hlídková loď." },
+      "class-snow": { "caption": "Škola za zimního večera, stopy ve sněhu pod lampami.", "alt": "Škola za zimního večera, stopy ve sněhu pod lampami." },
+      "bar-room": { "caption": "Noční bar: neonový nápis, robotický kuchař, spící kočka a město v dešti.", "alt": "Noční bar: neonový nápis, robotický kuchař, spící kočka a město v dešti." },
+      "class-club": { "caption": "Třída za jarního rána, žáci si povídají o partii nakreslené na tabuli.", "alt": "Třída za jarního rána, žáci si povídají o partii nakreslené na tabuli." },
+      "bar-city": { "caption": "Město pod barem, jeho neony v dešti.", "alt": "Město pod barem, jeho neony v dešti." }
     },
-    "zoom": {"open": "Zvětšit", "actual": "Skutečná velikost", "fit": "Přizpůsobit", "close": "Zavřít"},
-    "board3d": {
-      "label": "Goban ve 3D",
-      "alt": "Goban ze dřeva kaja vykreslený ve 3D, na kterém se kámen po kameni přehrává partie"
-    },
+    "zoom": { "open": "Zvětšit", "actual": "Skutečná velikost", "fit": "Přizpůsobit", "close": "Zavřít" },
     "factsLabel": "Ve zkratce",
     "facts": ["Bez reklam a nákupů v aplikaci", "itamago nedostává žádná data", "KataGo běží na vašem počítači"],
     "learn": {
@@ -52,7 +47,7 @@
       "shots": {
         "lesson": { "alt": "Kapitola Svobody: kartička kroku s vysvětlením svobody a deska při pohledu shora, čtyři svobody kamene jsou očíslované", "caption": "Kapitola 2, Svobody: krok ke čtení." },
         "rules": { "alt": "Okno Pravidla hry go, karta Hra: střídání tahů, svobody a zajímání, s diagramy a odkazem na lekce 1 až 4", "caption": "Okno Pravidla hry go." },
-        "teaching": { "alt": "Výuková partie na 9 × 9: kartička „Tento tah ztrácí 5 bodů, KataGo hrálo E5“ a posloupnost KataGo očíslovaná na desce", "caption": "Výuková partie: zahraný tah, tah KataGo a jeho pokračování." }
+        "teaching": { "alt": "Výuková partie na 9 × 9: kartička „Tento tah ztrácí 4 body, KataGo hrálo F4“ a posloupnost KataGo očíslovaná na desce", "caption": "Výuková partie: zahraný tah, tah KataGo a jeho pokračování." }
       }
     },
     "play": {
@@ -69,7 +64,8 @@
         ["Pravidla", "Japonská, čínská, korejská, AGA, novozélandská nebo Tromp-Taylor."],
         ["Vyrovnání", "Nastavte komi nebo dejte handicap 2 až 9 kamenů."],
         ["Počítání", "KataGo označí mrtvé řetězce; kliknutím na řetězec ho označíte jako mrtvý nebo živý."],
-        ["Klávesnice", "Šipky posouvají kurzor po desce, Enter položí kámen, P znamená pas."]
+        ["Klávesnice", "Šipky posouvají kurzor po desce, Enter položí kámen, P znamená pas."],
+        ["Souřadnice", "Malé destičky kolem desky, zobrazené tlačítkem nebo klávesou C."]
       ],
       "figAlt": "Okno volné partie proti KataGo: velikost desky, úroveň, volba Výuková partie, barva, pravidla, komi a handicap",
       "figCaption": "Volná partie proti KataGo."
@@ -77,7 +73,7 @@
     "analysis": {
       "title": "Analýza",
       "link": "Prozkoumat partii",
-      "hints": ["Vyberte kámen v červeném kroužku a projděte postupně následující tři tahy.", "Posuňte jezdec a porovnejte desku s radami KataGo.", "Posuňte jezdec a uvidíte čajovnu ve dne i v noci."],
+      "hints": ["Vyberte kámen v červeném kroužku a projděte postupně následující tři tahy.", "Posuňte jezdec a porovnejte desku s radami KataGo."],
       "text": ["Sledujte křivku KataGo tah po tahu, jako šanci na výhru nebo v bodech. Najděte klíčové okamžiky a pokračujte ve hře proti KataGo z kterékoli pozice.", "KataGo odhaduje skóre, zóny vlivu a body, které ztrácí každý kandidátský tah. Najeďte myší na tah a uvidíte pokračování. Analýza se ukládá spolu s partií."],
       "fairPlay": "Na Online-Go.com jsou rady vypnuté, dokud hrajete nebo sledujete živou partii. Analyzovat ji můžete, jakmile skončí.",
       "preview": {
@@ -85,14 +81,13 @@
         "endHint": "Nyní porovnejte tahy, které KataGo navrhuje Černému.",
         "reviewTab": "Rozbor partie",
         "adviceTab": "Rady",
-        "roomTab": "Čajovna",
         "previous": "Předchozí tah",
         "next": "Další tah",
         "toAdvice": "Zobrazit rady KataGo",
         "move": "Tah {n} · {colour} {at}",
         "black": "Černý",
         "white": "Bílý",
-        "game": "Zaznamenaná partie proti KataGo (10 kyu), 13 × 13",
+        "game": "Ukázková partie, 13 × 13",
         "stone": "Další tah: {colour} {at}",
         "board": "Deska",
         "moves": "Kandidátské tahy",
@@ -101,10 +96,6 @@
         "influenceDetail": "Tah 16 · území a vliv podle odhadu KataGo",
         "showInfluence": "Zobrazit zóny vlivu",
         "showMoves": "Zobrazit kandidátské tahy",
-        "day": "Odpoledne",
-        "night": "Noc",
-        "roomTitle": "Odpoledne a noc",
-        "roomDetail": "Čajovna v létě",
         "compare": "Porovnat"
       }
     },
@@ -114,29 +105,73 @@
       "tabs": ["Seznam", "Rozbor", "Konec partie"],
       "descriptions": ["Najděte partii podle hráče nebo data a filtrujte seznam: proti KataGo, online nebo importované. Najeďte myší na partii a uvidíte její pozici, hráče, pravidla a počet tahů.", "Najděte klíčové okamžiky na křivce KataGo. Najeďte myší na tah a znovu uvidíte pozici, skóre a šanci na výhru.", "Když partie proti KataGo skončí, KataGo ji znovu přečte a ukáže tři tahy, kterými jste ztratili nejvíc, spolu s tahem, který by zahrálo samo. Kliknutím se otevře rozbor u tohoto tahu."],
       "shots": {
-        "list": { "alt": "Seznam partií a po najetí myší kartička partie na 9 × 9 proti KataGo: deska, stav, datum, hráči, velikost, pravidla, komi, handicap a 58 tahů", "caption": "Seznam partií a kartička partie po najetí myší." },
-        "timeline": { "alt": "Rozbor partie na 13 × 13: křivka KataGo, klíčové okamžiky rumělkově a bublina tahu 23, který ztrácí 7 bodů, s náskokem Bílého, šancí Černého na výhru a deskou", "caption": "Rozbor: křivka KataGo a klíčový okamžik." },
-        "summary": { "alt": "Kartička Tři tahy k novému prohlédnutí vedle desky: tahy 23, 25 a 29, ztracené body, tah KataGo a šance na výhru před tahem a po něm", "caption": "Konec partie: tři tahy k novému prohlédnutí." }
+        "list": { "alt": "Seznam partií a po najetí myší kartička partie na 9 × 9 proti KataGo: deska, stav, datum, hráči, velikost, pravidla, komi, handicap a 34 tahů", "caption": "Seznam partií a kartička partie po najetí myší." },
+        "timeline": { "alt": "Rozbor partie na 13 × 13: křivka KataGo, klíčové okamžiky rumělkově a bublina tahu 39, který ztrácí 10,5 bodu, s náskokem Bílého, šancí Černého na výhru a deskou", "caption": "Rozbor: křivka KataGo a klíčový okamžik." },
+        "summary": { "alt": "Kartička Tři tahy k novému prohlédnutí vedle desky: tahy 31, 39 a 47, ztracené body, tah KataGo a šance na výhru před tahem a po něm", "caption": "Konec partie: tři tahy k novému prohlédnutí." }
       }
     },
-    "room": {
-      "title": "Čajovna",
-      "text": "Partie se hrají v japonské čajovně ve 3D, otevřené do zahrady s javorem.",
-      "features": [
-        ["Roční období", "Nechte čtyři roční období plynout, nebo si ponechte své oblíbené."],
-        ["Světlo", "Den trvá 24 minut, nebo 6 či 12, pokud chcete. V noci se rozsvítí stropní lampa, andon a lucerny."],
-        ["Počasí", "Mrholení na podzim a sníh v zimě."],
-        ["Kamera", "Otáčejte se kolem desky, rozhlížejte se, klávesou T přepněte na pohled shora. V režimu fotografie (F9) se kamera pohybuje volně a fotografie se uloží do složky Obrázky › Goban."]
-      ],
-      "more": "S ročním obdobím a denní dobou se mění i další detaily."
+    "places": {
+      "choose": "Kde hrát?",
+      "names": { "tea": "Čajovna", "class": "Třída", "bar": "Noční bar" },
+      "scene": {
+        "alts": { "tea": "Partie na 19 × 19 · Čajovna", "class": "Partie go na desce 19×19 v učebně klubu go, vedle ní dvě misky ve tvaru koček.", "bar": "Partie go v nočním baru, za balkonem rozsvícená okna deštivého města, kočka na svém teplém přístroji." },
+        "pause": "Pozastavit animaci",
+        "play": "Pokračovat v animaci"
+      },
+      "title": "Tři místa",
+      "text": "Místo se vybírá v horní liště, kdykoli, i během partie. Mění se s ním i deska, kameny a misky.",
+      "day": { "label": "Den na každém místě", "hour": "Hodina", "seasons": "Roční období", "pause": "Zastavit hodiny", "play": "Nechat hodiny plynout" },
+      "items": {
+        "tea": {
+          "text": "Japonská čajovna otevřená do zahrady s javorem.",
+          "features": [
+            ["Roční období", "Čtyři roční období se střídají, nebo si necháte to, které máte rádi."],
+            ["Světlo", "Den trvá 24 minut, na výběr je i 6 nebo 12. Večer se rozsvítí lampy a lucerny."],
+            ["Počasí", "Na podzim mrholení, v zimě jinovatka a sníh."],
+            ["Deska", "Ze dřeva kaya, na čtyřech nohách, položená na tatami."]
+          ]
+        },
+        "class": {
+          "text": "Klub go v japonské škole po vyučování, nakreslený jako v manze.",
+          "features": [
+            ["Roční období", "Na jaře rozkvetlá třešeň; v zimě zůstávají ve sněhu stopy."],
+            ["Světlo", "Večer se na dvoře rozsvítí lampy a třídy jedna po druhé zhasínají."],
+            ["Počasí", "Drobný déšť, sníh, vítr v závěsech a ve stromech."],
+            ["Deska", "Nakreslená linkami jako celá třída. Misky se mění s každým spuštěním."]
+          ]
+        },
+        "bar": {
+          "text": "Noční bar vysoko nad městem, v dešti.",
+          "features": [
+            ["Hodiny", "Světlo venku se mění s hodinou. Bar nemá roční období."],
+            ["Město", "Neony, vlak a stroje, které míjejí balkon."],
+            ["Herní automat", "Vzadu v místnosti stojí automat, na kterém se dá hrát."],
+            ["Deska", "Ošoupaná dřevěná deska a omšelé kameny."]
+          ]
+        }
+      }
     },
     "visit": {
       "title": "Prohlídka",
-      "text": ["Tlačítko Prohlídka zvedne kameru: 60 až 90 sekund prochází místností a zahradou, zastaví se u několika předmětů a pak se vrátí k desce.", "Rozhraní zmizí; zaostření sleduje pohled. Kliknutí nebo klávesa vás vrátí k desce."],
-      "videoLabel": "Prohlídka v Gobanu: místnost v pozdním podzimním odpoledni, dveře otevřené k javoru, pak zahrada",
-      "caption": "Prohlídka, podzim, 16:50 · 20 sekund, bez zvuku.",
       "pause": "Pozastavit video",
-      "play": "Přehrát video"
+      "play": "Přehrát video",
+      "items": {
+        "tea": {
+          "text": ["Tlačítko Prohlídka zvedne kameru: 60 až 90 sekund prochází místností a zahradou, zastaví se u několika předmětů a pak se vrátí k desce.", "Rozhraní zmizí; zaostření sleduje pohled. Kliknutí nebo klávesa vás vrátí k desce."],
+          "label": "Prohlídka v Gobanu: místnost v pozdním podzimním odpoledni, dveře otevřené k javoru, pak zahrada",
+          "caption": "Prohlídka, podzim, 16:50 · 20 sekund, bez zvuku."
+        },
+        "class": {
+          "text": ["Ve třídě vede prohlídka oknem ven a kolem školy a jejích pozemků.", "Rozhraní zmizí; zaostření sleduje pohled. Kliknutí nebo klávesa vás vrátí k desce."],
+          "label": "Prohlídka v Gobanu: třída za jarního rána, potom školní dvůr",
+          "caption": "Prohlídka, jaro, 10:00 · 20 sekund, bez zvuku."
+        },
+        "bar": {
+          "text": ["Noční bar prohlídku nemá. V režimu fotografie (F9) se v něm kamera pohybuje volně."],
+          "label": "Noční bar natočený v režimu fotografie: deska, potom město v dešti",
+          "caption": "Režim fotografie, 22:30 · 20 sekund, bez zvuku."
+        }
+      }
     },
     "image": {
       "title": "Obraz a zvuk",
@@ -144,7 +179,7 @@
         ["Kvalita", "Při prvním spuštění Goban změří váš počítač a zvolí nastavení Lehká, Vyvážená nebo Krásná. Deska a kameny vypadají při každém nastavení stejně."],
         ["Osvětlení", "Slunce, měsíc a lampy vrhají měkké stíny."],
         ["Zaostření", "Hloubku ostrosti zapněte v celé hře, jen při prohlídce, nebo nikdy."],
-        ["Zvuk", "Kameny a misky, zahrada v průběhu ročních období a hodin. Žádná hudba, aby nic neodvádělo mysl od desky."]
+        ["Zvuk", "Kameny a misky, k tomu zahrada, škola nebo město v dešti podle místa a hodiny. Žádná hudba, aby nic neodvádělo pozornost od desky."]
       ],
       "figAlt": "Okno Grafika: nastavení Lehká, Vyvážená a Krásná, jejich plynulost a efekty zvoleného nastavení",
       "figCaption": "Okno Grafika."
@@ -163,11 +198,7 @@
         "languages": ["Jazyky hry", ""],
         "internet": ["Internet", "Volitelný: jen pro hru online"]
       },
-      "gameLanguages": {
-        "en": "angličtina", "fr": "francouzština", "ja": "japonština", "de": "němčina", "es": "španělština",
-        "it": "italština", "pt": "portugalština (Brazílie)", "pl": "polština", "cs": "čeština", "ru": "ruština",
-        "uk": "ukrajinština", "vi": "vietnamština", "ko": "korejština", "zh-Hans": "zjednodušená čínština", "zh-Hant": "tradiční čínština"
-      },
+      "gameLanguages": { "en": "angličtina", "fr": "francouzština", "ja": "japonština", "de": "němčina", "es": "španělština", "it": "italština", "pt": "portugalština (Brazílie)", "pl": "polština", "cs": "čeština", "ru": "ruština", "uk": "ukrajinština", "vi": "vietnamština", "ko": "korejština", "zh-Hans": "zjednodušená čínština", "zh-Hant": "tradiční čínština" },
       "languagesCount": "{count} jazyků",
       "gameLanguageSoon": "čeština v příští verzi"
     },
@@ -175,7 +206,12 @@
       "title": "Časté dotazy",
       "items": [
         { "q": "Potřebuji účet?", "a": "Ne. Bezplatný účet Online-Go.com je potřeba jen pro hru online. Přihlašujete se na stránce OGS ve svém prohlížeči: Goban vaše heslo nikdy nevidí." },
-        { "q": "Jaké údaje se shromažďují?", "a": "Ze strany itamago žádné. Partie proti KataGo zůstávají na vašem počítači; online dostává vaše tahy a výzvy jen OGS. Podrobnosti najdete v dokumentu ", "link": { "doc": "privacy", "text": "Zásady ochrany osobních údajů" }, "after": "." },
+        {
+          "q": "Jaké údaje se shromažďují?",
+          "a": "Ze strany itamago žádné. Partie proti KataGo zůstávají na vašem počítači; online dostává vaše tahy a výzvy jen OGS. Podrobnosti najdete v dokumentu ",
+          "link": { "doc": "privacy", "text": "Zásady ochrany osobních údajů" },
+          "after": "."
+        },
         { "q": "Je hra vhodná pro začátečníky?", "a": "Ano. Deset kapitol lekcí učí pravidla přímo na desce, poté se hrají dvě vedené partie proti KataGo, se čtyřmi kameny náskoku. Při prvním spuštění vás s rozhraním v devíti krocích seznámí První kroky." },
         { "q": "Jakou grafickou kartu potřebuji?", "a": "Kartu kompatibilní s DirectX 12. Minimální požadavky zatím nebyly změřeny; při prvním spuštění Goban zvolí nastavení vhodné pro daný počítač." },
         { "q": "Mac, Linux, Steam Deck?", "a": "Goban běží jen na Windows. Verze pro Mac ani Linux neexistuje a Steam Deck není podporován." }
@@ -210,12 +246,20 @@
       { "text": "Tento web nepoužívá soubory cookie, analytické nástroje ani reklamu." },
       { "text": "Písma a obrázky poskytuje itamago.com; z jiného webu se nic nenačítá." },
       { "text": "Zvolený jazyk se ukládá ve vašem prohlížeči (místní úložiště); nikdy se nikam neodesílá." },
-      { "text": "Poskytovatel hostingu GitHub dostává IP adresy návštěvníků, aby mohl stránky doručit; popisuje to jeho ", "link": { "href": "https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement", "text": "prohlášení o ochraně osobních údajů" }, "after": "." },
+      {
+        "text": "Poskytovatel hostingu GitHub dostává IP adresy návštěvníků, aby mohl stránky doručit; popisuje to jeho ",
+        "link": { "href": "https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement", "text": "prohlášení o ochraně osobních údajů" },
+        "after": "."
+      },
       { "text": "S jakoukoli otázkou, nebo pokud chcete uplatnit práva ke svým údajům: {contact}. Můžete také podat stížnost u svého orgánu pro ochranu osobních údajů; ve Francii je to CNIL." }
     ],
     "sitePrivacyCounted": [
       { "text": "Tento web nepoužívá soubory cookie ani reklamu." },
-      { "text": "Návštěvy počítá GoatCounter, nezávislá služba, aby bylo známo, které stránky se čtou. Počítá se stránka, web, ze kterého přicházíte, prohlížeč a systém, země nebo region a kliknutí na tlačítko Microsoft Store. Vaše IP adresa se uchovává v paměti nejvýše 8 hodin, aby byl každý návštěvník započítán jen jednou; nikdy se nezaznamenává. Statistiky jsou uloženy ve Finsku a v Německu. Podrobnosti najdete v dokumentu ", "link": { "href": "https://www.goatcounter.com/help/privacy", "text": "Zásady ochrany osobních údajů GoatCounter" }, "after": " (v angličtině). Prohlížeč, který žádá, aby nebyl sledován (Do Not Track nebo Global Privacy Control), se nezapočítává." }
+      {
+        "text": "Návštěvy počítá GoatCounter, nezávislá služba, aby bylo známo, které stránky se čtou. Počítá se stránka, web, ze kterého přicházíte, prohlížeč a systém, země nebo region a kliknutí na tlačítko Microsoft Store. Vaše IP adresa se uchovává v paměti nejvýše 8 hodin, aby byl každý návštěvník započítán jen jednou; nikdy se nezaznamenává. Statistiky jsou uloženy ve Finsku a v Německu. Podrobnosti najdete v dokumentu ",
+        "link": { "href": "https://www.goatcounter.com/help/privacy", "text": "Zásady ochrany osobních údajů GoatCounter" },
+        "after": " (v angličtině). Prohlížeč, který žádá, aby nebyl sledován (Do Not Track nebo Global Privacy Control), se nezapočítává."
+      }
     ],
     "trademarksTitle": "Ochranné známky"
   },

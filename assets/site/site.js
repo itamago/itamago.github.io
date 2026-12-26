@@ -1,6 +1,5 @@
 // itamago.com : the visitor's choice of language, kept in this browser only, and the choice made on the root page ; the count
-// of the visits ;
-// the banner of shots of Goban, and the video of the visit.
+// of the visits ; the tabs of the galleries and the captures enlarged. The places of Goban : places.js.
 (function () {
   "use strict";
   var KEY = "itamago.lang";
@@ -11,9 +10,6 @@
   }
   function save(code) {
     try { window.localStorage.setItem(KEY, code); } catch (error) { /* storage blocked : the choice is not kept */ }
-  }
-  function prefersStill() {
-    try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (error) { return false; }
   }
 
   // The count of the visits (GoatCounter, its documented /count address) : the page, and the site the visitor comes from. No
@@ -168,126 +164,5 @@
         resizeImage(false);
       });
     });
-  }
-
-  // The toggle of a reel or of the video : its label and its icon follow the state
-  function showPaused(button, paused) {
-    if (!button) return;
-    button.setAttribute("aria-label", button.getAttribute(paused ? "data-label-play" : "data-label-pause"));
-    button.classList.toggle("is-paused", paused);
-  }
-
-  // The banner : the shots one after the other, every data-seconds ; a shot is loaded one step before it shows.
-  function setupReel(reel) {
-    var slides = Array.prototype.slice.call(reel.querySelectorAll(".reel-img"));
-    var count = slides.length;
-    if (count < 2) return;
-    var seconds = parseFloat(reel.getAttribute("data-seconds")) || 6;
-    var caption = reel.querySelector("[data-reel-caption]");
-    var counter = reel.querySelector("[data-reel-count]");
-    var bars = reel.querySelectorAll("[data-reel-progress] span");
-    var toggle = reel.querySelector("[data-reel-toggle]");
-    var seasons = reel.querySelector(".seasons");
-    var visible = !("IntersectionObserver" in window);
-    var current = 0;
-    var paused = prefersStill();
-    var timer = null;
-
-    function load(i) {
-      var img = slides[i];
-      if (!img.hasAttribute("data-src")) return;
-      img.setAttribute("srcset", img.getAttribute("data-srcset"));
-      img.setAttribute("src", img.getAttribute("data-src"));
-      img.removeAttribute("data-srcset");
-      img.removeAttribute("data-src");
-    }
-    function following(step) {
-      return (current + step + count) % count;
-    }
-    function show(i) {
-      current = i;
-      load(current);
-      if (visible && !paused) load(following(1));
-      seasons.querySelectorAll("button").forEach(function (button) {
-        button.setAttribute("aria-pressed", String(button.dataset.season === slides[current].dataset.season));
-      });
-      slides.forEach(function (img, k) {
-        img.classList.toggle("is-current", k === current);
-        img.setAttribute("aria-hidden", k === current ? "false" : "true");
-      });
-      if (caption) caption.textContent = slides[current].getAttribute("data-caption");
-      if (counter) counter.textContent = (current + 1) + " / " + count;
-      Array.prototype.forEach.call(bars, function (bar, k) { bar.classList.toggle("is-current", k === current); });
-    }
-    function schedule() {
-      window.clearInterval(timer);
-      if (!paused && visible && !document.hidden) {
-        load(following(1));
-        timer = window.setInterval(function () { show(following(1)); }, seconds * 1000);
-      }
-      if (caption) caption.setAttribute("aria-live", paused ? "polite" : "off");
-      showPaused(toggle, paused);
-    }
-
-    reel.addEventListener("click", function (event) {
-      var target = event.target.closest ? event.target.closest("button") : null;
-      if (!target || !reel.contains(target)) return;
-      if (target.hasAttribute("data-reel-toggle")) {
-        paused = !paused;
-      } else {
-        paused = true;
-        reel.classList.add("is-manual");
-        if (target.hasAttribute("data-index")) show(Number(target.dataset.index));
-        else show(following(target.hasAttribute("data-reel-prev") ? -1 : 1));
-      }
-      if (!paused) reel.classList.remove("is-manual");
-      schedule();
-    });
-
-    Array.prototype.forEach.call(reel.querySelectorAll("[data-reel-controls]"), function (node) { node.hidden = false; });
-    seasons.hidden = false;
-    document.addEventListener("visibilitychange", schedule);
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        visible = entries[0].intersectionRatio >= 0.25;
-        schedule();
-      }, { threshold: 0.25 }).observe(reel.querySelector(".reel-frame"));
-    }
-    show(0);
-    schedule();
-  }
-  Array.prototype.forEach.call(document.querySelectorAll("[data-reel]"), setupReel);
-
-  // The video of the visit : without sound, in a loop, played only while half of it is in view ; never on its own when the
-  // visitor asks for less motion. The native controls stay when this script does not run.
-  var video = document.querySelector("[data-visit-video]");
-  if (video) {
-    var button = document.querySelector("[data-video-toggle]");
-    var stopped = prefersStill();
-    var visible = false;
-    video.removeAttribute("controls");
-    video.muted = true;
-    function update() {
-      if (!stopped && visible) {
-        var playing = video.play();
-        if (playing && playing.catch) playing.catch(function () { stopped = true; showPaused(button, true); });
-      } else {
-        video.pause();
-      }
-      showPaused(button, stopped);
-    }
-    if (button) {
-      button.hidden = false;
-      button.addEventListener("click", function () { stopped = !stopped; update(); });
-    }
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        visible = entries[0].isIntersecting;
-        update();
-      }, { threshold: 0.5 }).observe(video);
-    } else {
-      visible = true;
-      update();
-    }
   }
 })();
